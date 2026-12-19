@@ -1,0 +1,3047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Embassy Life Jukebox — Jeremy Peterson</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #14100d;
+      --bg-elev: #1d1713;
+      --card: #241c17;
+      --card-hover: #2e241d;
+      --border: #3d3026;
+      --brass: #d4a259;
+      --brass-light: #e8be7a;
+      --brass-dim: rgba(212, 162, 89, 0.16);
+      --cream: #f5efe6;
+      --muted: #b8aa98;
+      --subtle: #8c7d6b;
+      --radius: 16px;
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background:
+        radial-gradient(ellipse at top, rgba(212, 162, 89, 0.10), transparent 55%),
+        radial-gradient(ellipse at bottom right, rgba(139, 90, 43, 0.08), transparent 50%),
+        var(--bg);
+      color: var(--cream);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    a { color: var(--brass-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin: 0;
+      color: var(--cream);
+    }
+    .brand span { color: var(--brass); }
+    .tagline {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .header-meta {
+      font-size: 0.8rem;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Guide DJ Strip */
+    .dj-strip {
+      background: linear-gradient(135deg, rgba(212,162,89,0.12), rgba(36,28,23,0.92));
+      border: 1px solid rgba(212, 162, 89, 0.3);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .dj-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .dj-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brass-light);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dj-prompt {
+      margin: 0 0 12px;
+      font-size: 0.96rem;
+      color: var(--cream);
+    }
+    .dj-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .dj-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--cream);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .dj-pill:hover {
+      border-color: var(--brass);
+      background: var(--card-hover);
+      transform: translateY(-1px);
+    }
+    .dj-pill.active {
+      background: var(--brass);
+      color: #16110d;
+      border-color: var(--brass-light);
+      font-weight: 600;
+    }
+
+    /* Now Playing Two-Column Card */
+    .now-playing {
+      display: grid;
+      grid-template-columns: minmax(250px, 340px) 1fr;
+      gap: 26px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 4px);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    @media (max-width: 780px) {
+      .now-playing {
+        grid-template-columns: 1fr;
+        padding: 18px;
+        gap: 18px;
+      }
+    }
+
+    .cover-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #2d2219, #130f0c);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cover-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at center, rgba(212,162,89,0.22) 0 14%, transparent 15%),
+        repeating-radial-gradient(circle at center, #261e18 0 6px, #1a1410 6px 12px);
+    }
+    .cover-fallback .fb-album {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--brass-light);
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    }
+    .cover-fallback .fb-sub {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .np-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+    .np-kicker {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brass);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .np-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      line-height: 1.18;
+      margin: 0 0 8px;
+      color: var(--cream);
+    }
+    .np-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .chip.gold {
+      background: var(--brass-dim);
+      border-color: rgba(212,162,89,0.4);
+      color: var(--brass-light);
+    }
+
+    /* Audio & Transport */
+    .player-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    audio {
+      width: 100%;
+      height: 40px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      filter: sepia(22%) saturate(90%) brightness(95%);
+    }
+    .audio-notice {
+      display: none;
+      font-size: 0.78rem;
+      color: var(--brass-light);
+      background: var(--brass-dim);
+      border: 1px solid rgba(212,162,89,0.28);
+      padding: 7px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .audio-notice.visible { display: block; }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--cream);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background: var(--card-hover);
+      border-color: var(--brass);
+      text-decoration: none;
+    }
+    .btn.primary {
+      background: var(--brass);
+      color: #16110d;
+      border-color: var(--brass-light);
+    }
+    .btn.primary:hover {
+      background: var(--brass-light);
+    }
+    .btn.sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* Descriptions */
+    .desc-block {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 4px;
+      font-size: 0.91rem;
+      color: var(--cream);
+    }
+    .desc-label {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--subtle);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .song-summary { margin: 0 0 8px; color: var(--cream); }
+    .song-style { margin: 0 0 10px; font-size: 0.84rem; color: var(--muted); font-style: italic; }
+    .playlist-desc {
+      background: rgba(20, 16, 13, 0.55);
+      border-left: 3px solid var(--brass);
+      padding: 10px 12px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .playlist-desc strong { color: var(--cream); }
+    .expand-btn {
+      background: none;
+      border: none;
+      color: var(--brass-light);
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 4px 0 0;
+      font-weight: 600;
+    }
+    .expand-btn:hover { text-decoration: underline; }
+
+    /* Profile Links Bar */
+    .links-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .links-bar .lbl {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--subtle);
+      margin-right: 4px;
+    }
+    .link-pill {
+      font-size: 0.79rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      transition: all 0.15s ease;
+    }
+    .link-pill:hover {
+      border-color: var(--brass);
+      color: var(--brass-light);
+      text-decoration: none;
+    }
+
+    /* Queue panel */
+    .queue-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 26px;
+    }
+    .queue-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .queue-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      margin: 0;
+    }
+    .queue-list {
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 4px;
+    }
+    .queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.14s ease;
+    }
+    .queue-item:hover { background: var(--card); }
+    .queue-item.active {
+      background: var(--brass-dim);
+      border-color: rgba(212,162,89,0.45);
+    }
+    .qi-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .qi-num {
+      font-size: 0.78rem;
+      color: var(--subtle);
+      width: 24px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .queue-item.active .qi-num { color: var(--brass-light); font-weight: 700; }
+    .qi-text { min-width: 0; }
+    .qi-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .qi-sub {
+      font-size: 0.76rem;
+      color: var(--subtle);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .qi-right {
+      font-size: 0.78rem;
+      color: var(--subtle);
+      flex-shrink: 0;
+    }
+
+    /* Toggle & Grid */
+    .browse-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+    }
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .seg-btn.active {
+      background: var(--brass);
+      color: #16110d;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--brass);
+      background: var(--card-hover);
+    }
+    .tile.active {
+      border-color: var(--brass-light);
+      box-shadow: 0 0 0 1px var(--brass-light);
+    }
+    .tile-cover {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #1a1410;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tile-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tile h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.12rem;
+      margin: 0 0 5px;
+      color: var(--cream);
+    }
+    .tile p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .tile-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--brass-light);
+      font-weight: 600;
+    }
+
+    /* End-of-Playlist Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 6, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border: 1px solid rgba(212,162,89,0.5);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.65);
+    }
+    .modal h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.65rem;
+      margin: 0 0 6px;
+      color: var(--brass-light);
+    }
+    .modal-sub {
+      margin: 0 0 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 560px) {
+      .rec-grid { grid-template-columns: 1fr; }
+    }
+    .rec-card {
+      text-align: left;
+      appearance: none;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      color: var(--cream);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .rec-card:hover {
+      border-color: var(--brass-light);
+      background: var(--card-hover);
+      transform: translateY(-1px);
+    }
+    .rec-prompt {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--brass-light);
+      margin-bottom: 4px;
+    }
+    .rec-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.02rem;
+      margin-bottom: 4px;
+    }
+    .rec-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--subtle);
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div>
+        <h1 class="brand">Embassy Life <span>Jukebox</span></h1>
+        <p class="tagline" id="site-tagline">Songs from inside the diplomatic life — honest, weird, bureaucratic, and occasionally joyful.</p>
+      </div>
+      <div class="header-meta" id="header-meta">5 Albums • 75 Tracks • 9 Playlists</div>
+    </header>
+
+    <!-- Audience / Mood Tap-Through Guide DJ -->
+    <section class="dj-strip" aria-label="Guide DJ">
+      <div class="dj-header">
+        <div class="dj-title">🎙️ Lounge DJ Guide — Start Here</div>
+      </div>
+      <p class="dj-prompt" id="dj-prompt">Not sure where to drop the needle? Pick the mood that fits today:</p>
+      <div class="dj-pills" id="dj-pills"></div>
+    </section>
+
+    <!-- Two-Column Now Playing Card -->
+    <section class="now-playing" aria-label="Now Playing">
+      <div class="cover-wrap">
+        <div class="cover-fallback" id="cover-fallback">
+          <div class="fb-album" id="fb-album">Embassy Life</div>
+          <div class="fb-sub">Now Spinning</div>
+        </div>
+        <img id="np-cover" alt="Album cover art" src="" />
+      </div>
+
+      <div class="np-right">
+        <div>
+          <div class="np-kicker" id="np-kicker">Now Playing</div>
+          <h2 class="np-title" id="np-title">Select a track</h2>
+          <div class="np-meta" id="np-meta"></div>
+
+          <div class="player-box">
+            <div class="audio-notice" id="audio-notice">
+              Audio file not found at this path yet — once MP3s are uploaded to <code>mp3/</code> on GitHub Pages, playback and downloads work automatically.
+            </div>
+            <audio id="audio-player" controls preload="metadata"></audio>
+            <div class="controls-row">
+              <div class="btn-group">
+                <button class="btn" id="btn-prev" type="button">⏮ Prev</button>
+                <button class="btn primary" id="btn-play" type="button">▶ Play</button>
+                <button class="btn" id="btn-next" type="button">Next ⏭</button>
+                <button class="btn sm" id="btn-shuffle" type="button">🔀 Shuffle: Off</button>
+              </div>
+              <div class="btn-group">
+                <a class="btn sm" id="btn-download" href="#" download>⬇ Download MP3</a>
+                <a class="btn sm" id="btn-yt" href="#" target="_blank" rel="noopener">▶ YouTube</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="desc-block">
+            <div class="desc-label">About This Song</div>
+            <p class="song-summary" id="np-summary"></p>
+            <p class="song-style" id="np-style"></p>
+            <div class="playlist-desc" id="np-context-desc"></div>
+          </div>
+        </div>
+
+        <div class="links-bar" id="links-bar"></div>
+      </div>
+    </section>
+
+    <!-- Active Queue -->
+    <section class="queue-card" aria-label="Up Next Queue">
+      <div class="queue-head">
+        <h3 class="queue-title" id="queue-title">Up Next</h3>
+        <div class="btn-group">
+          <span class="chip" id="queue-count">0 tracks</span>
+          <button class="btn sm" id="btn-test-end" type="button" title="Preview what pops up when a playlist finishes">Preview End-of-Playlist Popup</button>
+        </div>
+      </div>
+      <div class="queue-list" id="queue-list"></div>
+    </section>
+
+    <!-- Playlists | Albums Toggle -->
+    <section aria-label="Browse Playlists and Albums">
+      <div class="browse-header">
+        <div class="segmented" role="tablist">
+          <button class="seg-btn active" id="tab-playlists" type="button" role="tab" aria-selected="true">Playlists</button>
+          <button class="seg-btn" id="tab-albums" type="button" role="tab" aria-selected="false">Albums</button>
+        </div>
+        <div class="chip" id="browse-summary"></div>
+      </div>
+      <div class="grid" id="browse-grid"></div>
+    </section>
+
+    <footer>
+      Embassy Life Jukebox • Free MP3 streaming & downloads • Built for <strong>JPeteDev/Jukebox</strong>
+    </footer>
+  </div>
+
+  <!-- End-of-Playlist 4 Random Recommendations Modal -->
+  <div class="modal-backdrop" id="end-modal" role="dialog" aria-modal="true" aria-labelledby="end-modal-title">
+    <div class="modal">
+      <h2 id="end-modal-title">End of Playlist — What's Next?</h2>
+      <p class="modal-sub" id="end-modal-sub">Pick another spin from the Embassy Life Lounge:</p>
+      <div class="rec-grid" id="rec-grid"></div>
+      <div class="modal-actions">
+        <button class="btn" id="btn-replay" type="button">↻ Replay This One</button>
+        <button class="btn" id="btn-close-modal" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_DATA = {
+  "meta": {
+    "title": "Embassy Life Jukebox",
+    "artist": "Jeremy Peterson (Embassy Life)",
+    "tagline": "Songs from inside the diplomatic life — honest, weird, bureaucratic, and occasionally joyful.",
+    "repo": "JPeteDev/Jukebox",
+    "generatedDate": "2026-12-19",
+    "totalAlbums": 5,
+    "totalTracks": 75,
+    "totalPlaylists": 9
+  },
+  "links": {
+    "spotify": "https://open.spotify.com/artist/3zRRkfnjNeurjYxfG54Tft",
+    "appleMusic": "https://music.apple.com/us/artist/jeremy-peterson/6776807845",
+    "itunes": "https://music.apple.com/us/artist/jeremy-peterson/6776807845?itscg=30200&itsct=music_box_link&ls=1&app=music&mttnsubad=6776807845",
+    "amazonMusic": "https://amazon.com/music/player/artists/B0044ETO64/jeremy-peterson?marketplaceId=ATVPDKIKX0DER&musicTerritory=US&ref=dm_sh_kQtnah88vucLRZkCcKKEWIxKY",
+    "pandora": "https://www.pandora.com/artist/jeremy-peterson/ARdPj5ck5jbbvdV",
+    "youtubeMusic": "https://music.youtube.com/@EmbassyLifeUS",
+    "youtubeVideos": "https://www.youtube.com/@EmbassyLifeUS",
+    "facebook": "https://www.facebook.com/jeremy.peterson.9047506/"
+  },
+  "albums": [
+    {
+      "id": "origins",
+      "slug": "origins",
+      "title": "Embassy Life Origins",
+      "shortTitle": "Origins",
+      "cover": "covers/origins.jpg",
+      "releaseOrder": 1,
+      "trackCount": 15,
+      "tracks": [
+        "origins-01-hello-mom",
+        "origins-02-rich-adjacent",
+        "origins-03-all-on-the-table",
+        "origins-04-dont-make-me-move-again",
+        "origins-05-my-kids-might-hate-me",
+        "origins-06-ill-try-t-c-k",
+        "origins-07-7200-lbs",
+        "origins-08-everyday-emergency",
+        "origins-09-im-a-star-my-e-e-r",
+        "origins-10-fishbowl-embassy",
+        "origins-11-it-depends",
+        "origins-12-hola-n-f-a-t-c-goodbye-f-s-i",
+        "origins-13-home-leave-this-is-america",
+        "origins-14-remember-me-im-a-diplomat",
+        "origins-15-end-or-begin"
+      ]
+    },
+    {
+      "id": "july",
+      "slug": "july",
+      "title": "Culture Shock: JULY",
+      "shortTitle": "July",
+      "cover": "covers/july.jpg",
+      "releaseOrder": 2,
+      "trackCount": 14,
+      "tracks": [
+        "july-01-f-s-life-is-complex-july",
+        "july-02-2-year-sprint-july",
+        "july-03-excited-and-scared-july",
+        "july-04-whats-that-july",
+        "july-05-m-a-r-c-h-just-the-basics-july",
+        "july-06-first-tour-july",
+        "july-07-grateful-july",
+        "july-08-duck-and-cover-july",
+        "july-09-sky-high-july",
+        "july-10-fire-inside-july",
+        "july-11-i-cost-constructed-july",
+        "july-12-sleep-when-im-dead-july",
+        "july-13-i-love-state-july",
+        "july-14-i-speak-state-july"
+      ]
+    },
+    {
+      "id": "mission-essential",
+      "slug": "mission-essential",
+      "title": "Embassy Life: Mission Essential",
+      "shortTitle": "Mission Essential",
+      "cover": "covers/mission-essential.jpg",
+      "releaseOrder": 3,
+      "trackCount": 20,
+      "tracks": [
+        "mission-essential-01-at-the-embassy",
+        "mission-essential-02-clo",
+        "mission-essential-03-dto",
+        "mission-essential-04-go-ask-the-posho",
+        "mission-essential-05-who-is-gso",
+        "mission-essential-06-housing",
+        "mission-essential-07-motorpool",
+        "mission-essential-08-procurement",
+        "mission-essential-09-fmo",
+        "mission-essential-10-gso-or-facilities-2020",
+        "mission-essential-11-warehouse-or-facilities",
+        "mission-essential-12-visitors-and-conferences",
+        "mission-essential-13-shipping-and-customs",
+        "mission-essential-14-travel",
+        "mission-essential-15-travel-or-transport",
+        "mission-essential-16-goaskallowances",
+        "mission-essential-17-we-see-you",
+        "mission-essential-18-privacyhelp",
+        "mission-essential-19-mgt",
+        "mission-essential-20-dip-notes-been-served"
+      ]
+    },
+    {
+      "id": "sept",
+      "slug": "sept",
+      "title": "Culture Shock: SEPT",
+      "shortTitle": "Sept",
+      "cover": "covers/sept.jpg",
+      "releaseOrder": 4,
+      "trackCount": 13,
+      "tracks": [
+        "sept-01-culture-shock-sept",
+        "sept-02-reconsidering-priorities-sept",
+        "sept-03-dont-be-an-exception-sept",
+        "sept-04-the-solution-i-fear-sept",
+        "sept-05-cables-crossed-sept",
+        "sept-06-waiting-on-a-handshake-sept",
+        "sept-07-come-to-my-window-sept",
+        "sept-08-msg-sept",
+        "sept-09-im-sensitive-but-unclassified-sept",
+        "sept-10-ive-got-questions-sept",
+        "sept-11-not-worth-meeting-sept",
+        "sept-12-imposter-syndrome-sept",
+        "sept-13-bridge-im-not-a-chameleon-sept"
+      ]
+    },
+    {
+      "id": "nov",
+      "slug": "nov",
+      "title": "Culture Shock: NOV",
+      "shortTitle": "Nov",
+      "cover": "covers/nov.jpg",
+      "releaseOrder": 5,
+      "trackCount": 13,
+      "tracks": [
+        "nov-01-whats-normal",
+        "nov-02-give-me-a-moment",
+        "nov-03-just-acting",
+        "nov-04-im-so-impressed",
+        "nov-05-almost-every-day",
+        "nov-06-yeah-i-wanna",
+        "nov-07-bugs",
+        "nov-08-coco-with-donuts",
+        "nov-09-where-im-at",
+        "nov-10-i-wouldnt-change-it",
+        "nov-11-remember-me-im-a-diplomat",
+        "nov-12-embassy-life-my-f-s-life",
+        "nov-13-maybe-i-am-a-chameleon"
+      ]
+    }
+  ],
+  "playlists": [
+    {
+      "id": "most-popular",
+      "title": "Most Popular",
+      "shortDescription": "The most played streamed or downloaded songs",
+      "description": "This covers a variety of genres and singer types and emotions, whatever hit hardest for people that made them come back to listen again. It's a great primer for the variety that's here and decide what to dive further into.",
+      "buttonPrompt": "Listen to the top songs",
+      "playMode": "ordered",
+      "trackCount": 12,
+      "tracks": [
+        "origins-02-rich-adjacent",
+        "origins-10-fishbowl-embassy",
+        "nov-09-where-im-at",
+        "origins-07-7200-lbs",
+        "origins-06-ill-try-t-c-k",
+        "origins-03-all-on-the-table",
+        "july-12-sleep-when-im-dead-july",
+        "mission-essential-03-dto",
+        "mission-essential-16-goaskallowances",
+        "sept-01-culture-shock-sept",
+        "nov-10-i-wouldnt-change-it",
+        "origins-14-remember-me-im-a-diplomat"
+      ]
+    },
+    {
+      "id": "marine-ball-playlist",
+      "title": "Marine Ball Playlist 🕺",
+      "shortDescription": "The upbeat dancable beats you can boogie to on the dance floor at the annual Marine ball, if you're invited.",
+      "description": "It's for a dance party, what explanation is there?",
+      "buttonPrompt": "Get out on the dance floor",
+      "playMode": "ordered",
+      "trackCount": 7,
+      "tracks": [
+        "july-08-duck-and-cover-july",
+        "july-10-fire-inside-july",
+        "origins-02-rich-adjacent",
+        "july-05-m-a-r-c-h-just-the-basics-july",
+        "nov-05-almost-every-day",
+        "nov-12-embassy-life-my-f-s-life",
+        "july-03-excited-and-scared-july"
+      ]
+    },
+    {
+      "id": "the-not-so-fun-parts",
+      "title": "The Not-So-Fun Parts 🥺",
+      "shortDescription": "Peek behind the curtain to see more than the enviable instagram posts",
+      "description": "",
+      "buttonPrompt": "Ponder the difficulties",
+      "playMode": "ordered",
+      "trackCount": 20,
+      "tracks": [
+        "origins-01-hello-mom",
+        "sept-01-culture-shock-sept",
+        "origins-04-dont-make-me-move-again",
+        "origins-05-my-kids-might-hate-me",
+        "origins-06-ill-try-t-c-k",
+        "origins-09-im-a-star-my-e-e-r",
+        "sept-12-imposter-syndrome-sept",
+        "sept-11-not-worth-meeting-sept",
+        "sept-05-cables-crossed-sept",
+        "sept-06-waiting-on-a-handshake-sept",
+        "sept-02-reconsidering-priorities-sept",
+        "july-11-i-cost-constructed-july",
+        "july-06-first-tour-july",
+        "sept-09-im-sensitive-but-unclassified-sept",
+        "sept-10-ive-got-questions-sept",
+        "nov-04-im-so-impressed",
+        "nov-09-where-im-at",
+        "nov-02-give-me-a-moment",
+        "sept-11-not-worth-meeting-sept",
+        "sept-08-msg-sept"
+      ]
+    },
+    {
+      "id": "why-you-should-do-this-job",
+      "title": "Why You Should Do This Job! 🥳",
+      "shortDescription": "A mix of my initial reaction when starting out, along with my embracing this life for what it is 15 years into it.",
+      "description": "Leaving out any doubts or sadness for another time so you can get pumped while riding the bus to work or jogging through town when done for the day. These songs are for the recruitment fare at college when you're telling young idealist why they should choose this life over something that pays better or is more familiar. Embrace the chaos and adventure of life in an Embassy community overseas.",
+      "buttonPrompt": "Go all in!",
+      "playMode": "ordered",
+      "trackCount": 13,
+      "tracks": [
+        "july-01-f-s-life-is-complex-july",
+        "july-02-2-year-sprint-july",
+        "nov-06-yeah-i-wanna",
+        "nov-07-bugs",
+        "nov-08-coco-with-donuts",
+        "july-09-sky-high-july",
+        "july-10-fire-inside-july",
+        "nov-09-where-im-at",
+        "nov-10-i-wouldnt-change-it",
+        "origins-14-remember-me-im-a-diplomat",
+        "nov-12-embassy-life-my-f-s-life",
+        "july-07-grateful-july",
+        "origins-13-home-leave-this-is-america"
+      ]
+    },
+    {
+      "id": "bureaucratic-overload",
+      "title": "Bureaucratic Overload 🗐",
+      "shortDescription": "If you know, you know.",
+      "description": "For the unfamiliar, these may sound like gibberish. We've got an overload of acronyms and an office for every problem, if you can only remember which one to ask and where on earth they are located amidst the Byzantine labyrinth of bureaucracy. Includes the first song I wrote to try and explain to people to ask someone else because it wasn't my job 😂",
+      "buttonPrompt": "Endless Offices",
+      "playMode": "ordered",
+      "trackCount": 30,
+      "tracks": [
+        "mission-essential-02-clo",
+        "mission-essential-03-dto",
+        "mission-essential-04-go-ask-the-posho",
+        "mission-essential-05-who-is-gso",
+        "mission-essential-06-housing",
+        "mission-essential-07-motorpool",
+        "mission-essential-08-procurement",
+        "mission-essential-09-fmo",
+        "mission-essential-10-gso-or-facilities-2020",
+        "origins-03-all-on-the-table",
+        "origins-09-im-a-star-my-e-e-r",
+        "origins-11-it-depends",
+        "origins-12-hola-n-f-a-t-c-goodbye-f-s-i",
+        "july-06-first-tour-july",
+        "july-11-i-cost-constructed-july",
+        "july-13-i-love-state-july",
+        "mission-essential-11-warehouse-or-facilities",
+        "mission-essential-12-visitors-and-conferences",
+        "mission-essential-13-shipping-and-customs",
+        "mission-essential-14-travel",
+        "mission-essential-15-travel-or-transport",
+        "mission-essential-16-goaskallowances",
+        "july-14-i-speak-state-july",
+        "sept-03-dont-be-an-exception-sept",
+        "sept-05-cables-crossed-sept",
+        "origins-10-fishbowl-embassy",
+        "mission-essential-17-we-see-you",
+        "mission-essential-18-privacyhelp",
+        "mission-essential-19-mgt",
+        "mission-essential-20-dip-notes-been-served"
+      ]
+    },
+    {
+      "id": "culture-shock-story-arc",
+      "title": "Culture Shock Story Arc",
+      "shortDescription": "It's starts out amazing, then the beauracratic grind and confusion hits and it gets you down, and eventually you level back out and realize on the whole it's an amazing life that still has some very tough parts.",
+      "description": "This is a shortened playlist reduced to about 2 discs worth of the most poignant points beginning with relation of starting this all, realizing reality can beat that enjoyment out of you, and finding a way through to accept it all and persevere and perhaps love it in the end. An extended version exists I don't imagine too many will listen to all at once, but definitely has some more fun memorable hits about different aspects of this life.",
+      "buttonPrompt": "Ride the Culture Shock rollercoaster",
+      "playMode": "ordered",
+      "trackCount": 28,
+      "tracks": [
+        "july-02-2-year-sprint-july",
+        "july-03-excited-and-scared-july",
+        "july-09-sky-high-july",
+        "july-12-sleep-when-im-dead-july",
+        "july-13-i-love-state-july",
+        "july-06-first-tour-july",
+        "mission-essential-16-goaskallowances",
+        "mission-essential-04-go-ask-the-posho",
+        "mission-essential-05-who-is-gso",
+        "sept-06-waiting-on-a-handshake-sept",
+        "sept-01-culture-shock-sept",
+        "sept-05-cables-crossed-sept",
+        "origins-05-my-kids-might-hate-me",
+        "origins-09-im-a-star-my-e-e-r",
+        "sept-11-not-worth-meeting-sept",
+        "sept-08-msg-sept",
+        "sept-12-imposter-syndrome-sept",
+        "nov-02-give-me-a-moment",
+        "nov-06-yeah-i-wanna",
+        "nov-07-bugs",
+        "origins-10-fishbowl-embassy",
+        "origins-13-home-leave-this-is-america",
+        "nov-08-coco-with-donuts",
+        "nov-09-where-im-at",
+        "nov-10-i-wouldnt-change-it",
+        "origins-14-remember-me-im-a-diplomat",
+        "nov-12-embassy-life-my-f-s-life",
+        "nov-13-maybe-i-am-a-chameleon"
+      ]
+    },
+    {
+      "id": "extended-culture-shock-arc",
+      "title": "Extended Culture Shock Arc",
+      "shortDescription": "4 albums worth of music with interludes covering the classic culture shock process",
+      "description": "Culture Shock is the theme of almost everything I've written about life in an Embassy. You are taught about it before going to your first post, and naively think you're stronger than that or the exception. In the beginning everything is amazing and you're riding a high of new everything, but it's a drug that wears off. It can be caused by anything. Here I've used an entire album worth of songs about different offices, some you will see are circular the same way it's hard to find who does what in a massive beauracracy. Whatever eventually rubs the shiny veneer of the new off eventually leads to you realizing there are plenty of problems in this new place you initially loved so much. It's not familiar and comfortable, friends and family are missing from your life, and you have plenty of time to overthink all your life choices and question them. Assuming it doesn't drive you to leave, you figure out some way to get through it. Maybe you find things you love that outweigh the tough parts, you might find enough meaning in the calling and work to decide you'll just deal with it, or you just embrace the craziness of life and commit to enjoying the ride for what it is. The albums are labeled to mirror a typical transfer to a new post in  July, the essential parts of the mission start to drag you down, and by September it can get pretty low. Hopefully you're back to solid ground by November and continue on with life. It's never that predictable or straightforward. It's also not limited to just each move. Your whole career sees a longer slower culture shock arc as you love the first few years/tours, get bogged down in the mid-level doldrums where you start to question your life choices and how they're affecting g family. Again, if you don't leave for other pursuits, you hopefully find a way to make it through and enjoy it enough to continue, and perhaps even embrace it and thrive. This playlist is decided to guide you through that and is largely 4 albums back to back, with some songs interspersed as they fit the arc and a few narrative guideposts reflecting on how they're process is going. It's a lot to take in and I'm not sure anyone is going to listen to this straight through.",
+      "buttonPrompt": "Extended deep dive tour through everything",
+      "playMode": "ordered",
+      "trackCount": 60,
+      "tracks": [
+        "july-01-f-s-life-is-complex-july",
+        "july-02-2-year-sprint-july",
+        "july-03-excited-and-scared-july",
+        "july-04-whats-that-july",
+        "july-05-m-a-r-c-h-just-the-basics-july",
+        "july-06-first-tour-july",
+        "july-07-grateful-july",
+        "july-08-duck-and-cover-july",
+        "july-09-sky-high-july",
+        "july-10-fire-inside-july",
+        "july-11-i-cost-constructed-july",
+        "july-12-sleep-when-im-dead-july",
+        "july-13-i-love-state-july",
+        "july-14-i-speak-state-july",
+        "mission-essential-01-at-the-embassy",
+        "mission-essential-02-clo",
+        "mission-essential-03-dto",
+        "mission-essential-04-go-ask-the-posho",
+        "mission-essential-05-who-is-gso",
+        "mission-essential-06-housing",
+        "mission-essential-07-motorpool",
+        "mission-essential-08-procurement",
+        "mission-essential-09-fmo",
+        "mission-essential-10-gso-or-facilities-2020",
+        "mission-essential-11-warehouse-or-facilities",
+        "mission-essential-12-visitors-and-conferences",
+        "mission-essential-13-shipping-and-customs",
+        "mission-essential-14-travel",
+        "mission-essential-15-travel-or-transport",
+        "mission-essential-16-goaskallowances",
+        "mission-essential-17-we-see-you",
+        "mission-essential-18-privacyhelp",
+        "mission-essential-19-mgt",
+        "mission-essential-20-dip-notes-been-served",
+        "sept-01-culture-shock-sept",
+        "sept-02-reconsidering-priorities-sept",
+        "sept-03-dont-be-an-exception-sept",
+        "sept-04-the-solution-i-fear-sept",
+        "sept-05-cables-crossed-sept",
+        "sept-06-waiting-on-a-handshake-sept",
+        "sept-07-come-to-my-window-sept",
+        "sept-08-msg-sept",
+        "sept-09-im-sensitive-but-unclassified-sept",
+        "sept-10-ive-got-questions-sept",
+        "sept-11-not-worth-meeting-sept",
+        "sept-12-imposter-syndrome-sept",
+        "sept-13-bridge-im-not-a-chameleon-sept",
+        "nov-01-whats-normal",
+        "nov-02-give-me-a-moment",
+        "nov-03-just-acting",
+        "nov-04-im-so-impressed",
+        "nov-05-almost-every-day",
+        "nov-06-yeah-i-wanna",
+        "nov-07-bugs",
+        "nov-08-coco-with-donuts",
+        "nov-09-where-im-at",
+        "nov-10-i-wouldnt-change-it",
+        "nov-11-remember-me-im-a-diplomat",
+        "nov-12-embassy-life-my-f-s-life",
+        "nov-13-maybe-i-am-a-chameleon"
+      ]
+    },
+    {
+      "id": "how-this-hits-for-family",
+      "title": "How this Hits for Family",
+      "shortDescription": "This career affects far more than the officer, not always in amazing ways.",
+      "description": "The inital reaction anyone who hears about living overseas is that it's such an amazing opportunity for your kids and family. Just don't say that to them unless you're ready to duck a blow or icy stare. Yes, great parts are undenaiable, but there's a lot of difficulty families live through that most people don't experience in the same way.",
+      "buttonPrompt": "Hear from the families",
+      "playMode": "ordered",
+      "trackCount": 12,
+      "tracks": [
+        "origins-04-dont-make-me-move-again",
+        "origins-05-my-kids-might-hate-me",
+        "origins-06-ill-try-t-c-k",
+        "sept-02-reconsidering-priorities-sept",
+        "origins-07-7200-lbs",
+        "sept-04-the-solution-i-fear-sept",
+        "sept-05-cables-crossed-sept",
+        "origins-01-hello-mom",
+        "july-04-whats-that-july",
+        "july-03-excited-and-scared-july",
+        "sept-10-ive-got-questions-sept",
+        "nov-02-give-me-a-moment"
+      ]
+    },
+    {
+      "id": "trivia-night-background-music",
+      "title": "Trivia night background music",
+      "shortDescription": "Shuffle mode through it all",
+      "description": "Great as a background option for a gathering, CLO event, or trivia night. All the styles and moods in no order, discover your new favorite along with familiar friends.",
+      "buttonPrompt": "Shuffle everything",
+      "playMode": "shuffle",
+      "trackCount": 75,
+      "tracks": [
+        "origins-01-hello-mom",
+        "origins-02-rich-adjacent",
+        "origins-03-all-on-the-table",
+        "origins-04-dont-make-me-move-again",
+        "origins-05-my-kids-might-hate-me",
+        "origins-06-ill-try-t-c-k",
+        "origins-07-7200-lbs",
+        "origins-08-everyday-emergency",
+        "origins-09-im-a-star-my-e-e-r",
+        "origins-10-fishbowl-embassy",
+        "origins-11-it-depends",
+        "origins-12-hola-n-f-a-t-c-goodbye-f-s-i",
+        "origins-13-home-leave-this-is-america",
+        "origins-14-remember-me-im-a-diplomat",
+        "origins-15-end-or-begin",
+        "july-01-f-s-life-is-complex-july",
+        "july-02-2-year-sprint-july",
+        "july-03-excited-and-scared-july",
+        "july-04-whats-that-july",
+        "july-05-m-a-r-c-h-just-the-basics-july",
+        "july-06-first-tour-july",
+        "july-07-grateful-july",
+        "july-08-duck-and-cover-july",
+        "july-09-sky-high-july",
+        "july-10-fire-inside-july",
+        "july-11-i-cost-constructed-july",
+        "july-12-sleep-when-im-dead-july",
+        "july-13-i-love-state-july",
+        "july-14-i-speak-state-july",
+        "mission-essential-01-at-the-embassy",
+        "mission-essential-02-clo",
+        "mission-essential-03-dto",
+        "mission-essential-04-go-ask-the-posho",
+        "mission-essential-05-who-is-gso",
+        "mission-essential-06-housing",
+        "mission-essential-07-motorpool",
+        "mission-essential-08-procurement",
+        "mission-essential-09-fmo",
+        "mission-essential-10-gso-or-facilities-2020",
+        "mission-essential-11-warehouse-or-facilities",
+        "mission-essential-12-visitors-and-conferences",
+        "mission-essential-13-shipping-and-customs",
+        "mission-essential-14-travel",
+        "mission-essential-15-travel-or-transport",
+        "mission-essential-16-goaskallowances",
+        "mission-essential-17-we-see-you",
+        "mission-essential-18-privacyhelp",
+        "mission-essential-19-mgt",
+        "mission-essential-20-dip-notes-been-served",
+        "sept-01-culture-shock-sept",
+        "sept-02-reconsidering-priorities-sept",
+        "sept-03-dont-be-an-exception-sept",
+        "sept-04-the-solution-i-fear-sept",
+        "sept-05-cables-crossed-sept",
+        "sept-06-waiting-on-a-handshake-sept",
+        "sept-07-come-to-my-window-sept",
+        "sept-08-msg-sept",
+        "sept-09-im-sensitive-but-unclassified-sept",
+        "sept-10-ive-got-questions-sept",
+        "sept-11-not-worth-meeting-sept",
+        "sept-12-imposter-syndrome-sept",
+        "sept-13-bridge-im-not-a-chameleon-sept",
+        "nov-01-whats-normal",
+        "nov-02-give-me-a-moment",
+        "nov-03-just-acting",
+        "nov-04-im-so-impressed",
+        "nov-05-almost-every-day",
+        "nov-06-yeah-i-wanna",
+        "nov-07-bugs",
+        "nov-08-coco-with-donuts",
+        "nov-09-where-im-at",
+        "nov-10-i-wouldnt-change-it",
+        "nov-11-remember-me-im-a-diplomat",
+        "nov-12-embassy-life-my-f-s-life",
+        "nov-13-maybe-i-am-a-chameleon"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "origins-01-hello-mom",
+      "album": "origins",
+      "albumTitle": "Embassy Life Origins",
+      "trackNumber": 1,
+      "title": "Hello Mom",
+      "isrc": "ushm82690448",
+      "length": "3:24",
+      "singer": "Helen Maude",
+      "style": "Dark asmr techno, honest and depressing and strong, about missing family while abraod, feeling unseen and not sure they miss her too",
+      "video": "photo scenes of being overseas, dark and moody",
+      "youtubeUrl": "https://music.youtube.com/watch?v=hTRu5-qVmIM&si=8NNKqUfeS7OeT4QC&drli=1",
+      "summary": "Living overseas isn't only shiny instagram updates",
+      "story": "",
+      "mp3": "mp3/origins-01-hello-mom.mp3",
+      "cover": "covers/origins.jpg",
+      "sourceWav": "01 - Hello Mom (Are you missing me_).wav"
+    },
+    {
+      "id": "origins-02-rich-adjacent",
+      "album": "origins",
+      "albumTitle": "Embassy Life Origins",
+      "trackNumber": 2,
+      "title": "Rich Adjacent",
+      "isrc": "ushm82690449",
+      "length": "2:51",
+      "singer": "Richard Jason",
+      "style": "2000s midwest rap, joyous and raucous about living next to rich people by staying in his parents basement on home leave",
+      "video": "upbeat photo collage of being rich adjacent",
+      "youtubeUrl": "https://music.youtube.com/watch?v=x0ULeIONMpw&si=MbQQiAd6FuyqLLFd&drli=1",
+      "summary": "We definitely live well, next to some people that live exceptionally well",
+      "story": "",
+      "mp3": "mp3/origins-02-rich-adjacent.mp3",
+      "cover": "covers/origins.jpg",
+      "sourceWav": "02 - Rich Adjacent.wav"
+    },
+    {
+      "id": "origins-03-all-on-the-table",
+      "album": "origins",
+      "albumTitle": "Embassy Life Origins",
+      "trackNumber": 3,
+      "title": "All on the Table",
+      "isrc": "ushm82690450",
+      "length": "3:29",
+      "singer": "Jim Wilde",
+      "style": "earnest singer song writer with emotional guitar crushed by the thought he could go anywhere because he signed for world wide availabililty",
+      "video": "side by side changes of different places as they consider them, followed by swirling flags when overwhelmed",
+      "youtubeUrl": "https://music.youtube.com/watch?v=7KnDsg5sFco&si=EyCp2_2bDWHp5z9b&drli=1",
+      "summary": "It can be overwhelming trying to hold so many possiblities in your head at once",
+      "story": "",
+      "mp3": "mp3/origins-03-all-on-the-table.mp3",
+      "cover": "covers/origins.jpg",
+      "sourceWav": "03 - All On the Table.wav"
+    },
+    {
+      "id": "origins-04-dont-make-me-move-again",
+      "album": "origins",
+      "albumTitle": "Embassy Life Origins",
+      "trackNumber": 4,
+      "title": "Don't Make Me Move Again!",
+      "isrc": "ushm82690451",
+      "length": "1:00",
+      "singer": "Tina",
+      "style": "Whiny angsty teen rebelion pouting about not wanting to leave again",
+      "video": "",
+      "youtubeUrl": "https://music.youtube.com/watch?v=x55xfsxP0Q0&si=LifFnjJ6-g9jxLua&drli=1",
+      "summary": "Whether spoken or not, this emotion is brought up by many members of most families",
+      "story": "",
+      "mp3": "mp3/origins-04-dont-make-me-move-again.mp3",
+      "cover": "covers/origins.jpg",
+      "sourceWav": "04 - Don't Make Me Move Again.wav"
+    },
+    {
+      "id": "origins-05-my-kids-might-hate-me",
+      "album": "origins",
+      "albumTitle": "Embassy Life Origins",
+      "trackNumber": 5,
+      "title": "My Kids Might Hate Me",
+      "isrc": "ushm82690452",
+      "length": "3:38",
+      "singer": "Ana",
+      "style": "sad piano ballad with soaring emotional vocals about her kids hating her because she makes them move and leave friends",
+      "video": "pics of woman at piano, then kids yelling at parents, then age prgressed and kids reconcile",
+      "youtubeUrl": "https://music.youtube.com/watch?v=Wbr6seyKgrY&si=ZNqvy-Da1GLgir82&drli=1",
+      "summary": "Love and hate are another example of the extremes common in this lifestyle",
+      "story": "",
+      "mp3": "mp3/origins-05-my-kids-might-hate-me.mp3",
+      "cover": "covers/origins.jpg",
+      "sourceWav": "05 - My Kids Might Hate Me.wav"
+    },
+    {
+      "id": "origins-06-ill-try-t-c-k",
+      "album": "origins",
+      "albumTitle": "Embassy Life Origins",
+      "trackNumber": 6,
+      "title": "I'll Try (T.C.K.)",
+      "isrc": "ushm82690453",
+      "length": "3:03",
+      "singer": "Ty Hardy",
+      "style": "bent but not broken teen powering on with a solo guitar, sad to leave firends, but will keep trying",
+      "video": "pics of kids struggling with changing to new country",
+      "youtubeUrl": "https://music.youtube.com/watch?v=cmJSaEQ_bUo&si=tEYmuLy7rarX0-aB&drli=1",
+      "summary": "There are some incredible kids who persevere through challenges in this life to become amazing people",
+      "story": "",
+      "mp3": "mp3/origins-06-ill-try-t-c-k.mp3",
+      "cover": "covers/origins.jpg",
+      "sourceWav": "06 - I’ll try (Third Country Kid) (1).wav"
+    },
+    {
+      "id": "origins-07-7200-lbs",
+      "album": "origins",
+      "albumTitle": "Embassy Life Origins",
+      "trackNumber": 7,
+      "title": "7200 Lbs",
+      "isrc": "ushm82690454",
+      "length": "3:24",
+      "singer": "",
+      "style": "more of a country singer like john cougar mellancamp about losing your stuff when it's packed and moved around the world all the time",
+      "video": "",
+      "youtubeUrl": "https://music.youtube.com/watch?v=8jK1blbc6M0&si=1OJttrJBeyPdAHKB&drli=1",
+      "summary": "Anyone who is attached to anything they own (everyone?) is going to experience some pain every few years",
+      "story": "",
+      "mp3": "mp3/origins-07-7200-lbs.mp3",
+      "cover": "covers/origins.jpg",
+      "sourceWav": "07 - 7200 pounds.wav"
+    },
+    {
+      "id": "origins-08-everyday-emergency",
+      "album": "origins",
+      "albumTitle": "Embassy Life Origins",
+      "trackNumber": 8,
+      "title": "Everyday Emergency",
+      "isrc": "ushm82690455",
+      "length": "2:35",
+      "singer": "ana",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://music.youtube.com/watch?v=Emxsg_wXKCc&si=2CMPWMHoVGXPaoIb&drli=1",
+      "summary": "Being in a constant state of crises and emergency becomes  less urgent when it never lets up",
+      "story": "",
+      "mp3": "mp3/origins-08-everyday-emergency.mp3",
+      "cover": "covers/origins.jpg",
+      "sourceWav": "08 - everyday emergency.wav"
+    },
+    {
+      "id": "origins-09-im-a-star-my-e-e-r",
+      "album": "origins",
+      "albumTitle": "Embassy Life Origins",
+      "trackNumber": 9,
+      "title": "I'm a Star (My E.E.R.)",
+      "isrc": "ushm82690456",
+      "length": "2:39",
+      "singer": "Jim Wilde",
+      "style": "earnest singer song writer with emotional guitar giving up on life at times and frusterated by the annual review process",
+      "video": "shows EER process and everything the guys hates about it",
+      "youtubeUrl": "https://music.youtube.com/watch?v=yL4nQFeZMVk&si=jK5krEB1NUFIlzbP&drli=1",
+      "summary": "It's time for your annual performance review, that you have to write yourself",
+      "story": "",
+      "mp3": "mp3/origins-09-im-a-star-my-e-e-r.mp3",
+      "cover": "covers/origins.jpg",
+      "sourceWav": "09 - Im a star - my eer.wav"
+    },
+    {
+      "id": "origins-10-fishbowl-embassy",
+      "album": "origins",
+      "albumTitle": "Embassy Life Origins",
+      "trackNumber": 10,
+      "title": "Fishbowl Embassy",
+      "isrc": "ushm82690457",
+      "length": "3:11",
+      "singer": "Frank",
+      "style": "funky pop with random beats and upbeat about how small the embassy community connections are and everyone sees you",
+      "video": "pans and zooms around an embassy in a fishbowl, claymation, no movement, but camera creates movement, shows different connections",
+      "youtubeUrl": "https://music.youtube.com/watch?v=swg8BgQrqOc&si=kC3fIYizLqfoJXY0&drli=1",
+      "summary": "This life is not for anyone who values their privacy or is trying to hide something",
+      "story": "",
+      "mp3": "mp3/origins-10-fishbowl-embassy.mp3",
+      "cover": "covers/origins.jpg",
+      "sourceWav": "10 - Life in a Fishbowl.wav"
+    },
+    {
+      "id": "origins-11-it-depends",
+      "album": "origins",
+      "albumTitle": "Embassy Life Origins",
+      "trackNumber": 11,
+      "title": "It Depends",
+      "isrc": "ushm82690458",
+      "length": "3:54",
+      "singer": "",
+      "style": "mid range alternative guitar female singer talking about how diplomats never pick sides",
+      "video": "",
+      "youtubeUrl": "https://music.youtube.com/watch?v=KQssE0MS4Po&si=Nz53KLzOwy3_RsEJ&drli=1",
+      "summary": "The official unofficial motto and irritating answer you will hear to almost any difficult question",
+      "story": "",
+      "mp3": "mp3/origins-11-it-depends.mp3",
+      "cover": "covers/origins.jpg",
+      "sourceWav": "11 - It Depends.wav"
+    },
+    {
+      "id": "origins-12-hola-n-f-a-t-c-goodbye-f-s-i",
+      "album": "origins",
+      "albumTitle": "Embassy Life Origins",
+      "trackNumber": 12,
+      "title": "Hola N.F.A.T.C. (Goodbye F.S.I.)",
+      "isrc": "ushm82690459",
+      "length": "1:09",
+      "singer": "Jammin JP",
+      "style": "silly saying goodbye in upbeat hip hop to office that changes names",
+      "video": "words only",
+      "youtubeUrl": "https://music.youtube.com/watch?v=Thkt_zzFvhM&si=HjS1Iq_5HfgRcCq7&drli=1",
+      "summary": "Name changes happen all the time, learn to love it",
+      "story": "",
+      "mp3": "mp3/origins-12-hola-n-f-a-t-c-goodbye-f-s-i.mp3",
+      "cover": "covers/origins.jpg",
+      "sourceWav": "12 - Hola NFATC - Goodbye FSI.wav"
+    },
+    {
+      "id": "origins-13-home-leave-this-is-america",
+      "album": "origins",
+      "albumTitle": "Embassy Life Origins",
+      "trackNumber": 13,
+      "title": "Home Leave (This Is America)",
+      "isrc": "ushm82690460",
+      "length": "2:59",
+      "singer": "Walt Houze",
+      "style": "joyous country trap song about loving america on home leave",
+      "video": "real pics and clips of america and wild outdoors",
+      "youtubeUrl": "https://music.youtube.com/watch?v=uAFQwlBXwuw&si=s8EkmSWqKZQFinb-&drli=1",
+      "summary": "A super odd phenomenom you will hate parts of and never be able to explain to family or friends",
+      "story": "",
+      "mp3": "mp3/origins-13-home-leave-this-is-america.mp3",
+      "cover": "covers/origins.jpg",
+      "sourceWav": "13 - Home Leave (This is America).wav"
+    },
+    {
+      "id": "origins-14-remember-me-im-a-diplomat",
+      "album": "origins",
+      "albumTitle": "Embassy Life Origins",
+      "trackNumber": 14,
+      "title": "Remember Me (I'm a Diplomat)",
+      "isrc": "ushm82690461",
+      "length": "3:38",
+      "singer": "Me",
+      "style": "90's power ballad about unabashadly being a diplomat, helping people, and wanting people to know what we do, while living an absurd life where I lived in a van for a year and was on the corner during a driveby",
+      "video": "dark background, large bold words",
+      "youtubeUrl": "https://music.youtube.com/watch?v=0YlbpnqXHGA&si=mjsvh5-pAaOX-J_O&drli=1",
+      "summary": "Perhaps the most personal reflection about a particular year of my life",
+      "story": "",
+      "mp3": "mp3/origins-14-remember-me-im-a-diplomat.mp3",
+      "cover": "covers/origins.jpg",
+      "sourceWav": "14 - Remember Me (I'm a Diplomat).wav"
+    },
+    {
+      "id": "origins-15-end-or-begin",
+      "album": "origins",
+      "albumTitle": "Embassy Life Origins",
+      "trackNumber": 15,
+      "title": "End or Begin",
+      "isrc": "ushm82690462",
+      "length": "0:49",
+      "singer": "Chill Rick",
+      "style": "flippant hip hop stream of consciousness rhyme about having so much in my mind i can't stop wrighting and this is the just the beginning",
+      "video": "",
+      "youtubeUrl": "https://music.youtube.com/watch?v=sxCNKGo3aDY&si=lOQ_YrlvmD4ksGD1&drli=1",
+      "summary": "After publishing the first album I wasn't sure if I'd written everything on my mind and perhaps would move on and be done",
+      "story": "",
+      "mp3": "mp3/origins-15-end-or-begin.mp3",
+      "cover": "covers/origins.jpg",
+      "sourceWav": "15 - End or Begin.wav"
+    },
+    {
+      "id": "july-01-f-s-life-is-complex-july",
+      "album": "july",
+      "albumTitle": "Culture Shock: JULY",
+      "trackNumber": 1,
+      "title": "F.S. Life Is Complex (July)",
+      "isrc": "",
+      "length": "1:19",
+      "singer": "Jammin JP",
+      "style": "upbeat hip hop verse about how this life is weird and hard to explain and if you don't get it then i won't see you at my next post",
+      "video": "",
+      "youtubeUrl": "https://music.youtube.com/watch?v=8Kd0vcFTXDY&si=BMXff87i3gcIpPJx&drli=1",
+      "summary": "Introduction to the frantic craziness and oddities of moving abraod so often",
+      "story": "",
+      "mp3": "mp3/july-01-f-s-life-is-complex-july.mp3",
+      "cover": "covers/july.jpg",
+      "sourceWav": "01-Life is Complex.wav"
+    },
+    {
+      "id": "july-02-2-year-sprint-july",
+      "album": "july",
+      "albumTitle": "Culture Shock: JULY",
+      "trackNumber": 2,
+      "title": "2 Year Sprint (July)",
+      "isrc": "",
+      "length": "2:31",
+      "singer": "Walt Houze",
+      "style": "upbeat punk anthem about running out every day into the great excitement that is a new post and doing it all",
+      "video": "sped up fast motion live footage of me going out door in morning and doing everything in chisinau and then collapsing on couch at end",
+      "youtubeUrl": "https://youtube.com/shorts/OoORHUzKkC8?si=Kw3vpOwOeqhUOFkY",
+      "summary": "If only this emotion could last forever",
+      "story": "",
+      "mp3": "mp3/july-02-2-year-sprint-july.mp3",
+      "cover": "covers/july.jpg",
+      "sourceWav": "02-Two Year Sprint.wav"
+    },
+    {
+      "id": "july-03-excited-and-scared-july",
+      "album": "july",
+      "albumTitle": "Culture Shock: JULY",
+      "trackNumber": 3,
+      "title": "Excited and Scared (July)",
+      "isrc": "",
+      "length": "3:22",
+      "singer": "",
+      "style": "dance beat, repeats refrain a lot of being excited and scared, ready but not prepared, woman singer",
+      "video": "",
+      "youtubeUrl": "https://music.youtube.com/watch?v=2WcFJ8y7dU8&si=hfK1HFxEm282zKaS&drli=1",
+      "summary": "Definitely a good definition of how you'll hold multiple emotions within yourself about one thing",
+      "story": "",
+      "mp3": "mp3/july-03-excited-and-scared-july.mp3",
+      "cover": "covers/july.jpg",
+      "sourceWav": "03-Excited and Scared.wav"
+    },
+    {
+      "id": "july-04-whats-that-july",
+      "album": "july",
+      "albumTitle": "Culture Shock: JULY",
+      "trackNumber": 4,
+      "title": "What's That! (July)",
+      "isrc": "",
+      "length": "1:53",
+      "singer": "Tina",
+      "style": "angsty teen saying she won't eat food and then asks for the recipe in the end, punk style and fast",
+      "video": "",
+      "youtubeUrl": "https://music.youtube.com/watch?v=vq0izeXEfWg&si=tQs2sTHedJjzG49U&drli=1",
+      "summary": "If only all food troubles were solved so easily",
+      "story": "",
+      "mp3": "mp3/july-04-whats-that-july.mp3",
+      "cover": "covers/july.jpg",
+      "sourceWav": "04-What's that_!.wav"
+    },
+    {
+      "id": "july-05-m-a-r-c-h-just-the-basics-july",
+      "album": "july",
+      "albumTitle": "Culture Shock: JULY",
+      "trackNumber": 5,
+      "title": "M.A.R.C.H.-Just the Basics (July)",
+      "isrc": "",
+      "length": "1:32",
+      "singer": "",
+      "style": "shouted rap song with trumpets about how to do field expedient first aide to the acronym MARCH",
+      "video": "lego guy slide show doing the procedures",
+      "youtubeUrl": "https://music.youtube.com/watch?v=Ur62f0tZ414&si=RExN0GRCQ5bFuW2K&drli=1",
+      "summary": "Learn how to save a life by learning the MARCH acronym",
+      "story": "",
+      "mp3": "mp3/july-05-m-a-r-c-h-just-the-basics-july.mp3",
+      "cover": "covers/july.jpg",
+      "sourceWav": "05-MARCH (Just the Basics).wav"
+    },
+    {
+      "id": "july-06-first-tour-july",
+      "album": "july",
+      "albumTitle": "Culture Shock: JULY",
+      "trackNumber": 6,
+      "title": "First Tour (July)",
+      "isrc": "",
+      "length": "1:52",
+      "singer": "Ty Hardy",
+      "style": "Overwhelemed and timid first tour officer in awe of it all and finally finding his place",
+      "video": "",
+      "youtubeUrl": "https://music.youtube.com/watch?v=BXABF33z9ts&si=xoEC4M230kQB2mUy&drli=1",
+      "summary": "It's time to begin and ship off to your first tour",
+      "story": "",
+      "mp3": "mp3/july-06-first-tour-july.mp3",
+      "cover": "covers/july.jpg",
+      "sourceWav": "06-First Tour.wav"
+    },
+    {
+      "id": "july-07-grateful-july",
+      "album": "july",
+      "albumTitle": "Culture Shock: JULY",
+      "trackNumber": 7,
+      "title": "Grateful (July)",
+      "isrc": "",
+      "length": "2:33",
+      "singer": "Mack",
+      "style": "joyous anthem with gospel sung chorus backing a male rapper talking about how grateful he is for what he has and is still fighting",
+      "video": "",
+      "youtubeUrl": "https://music.youtube.com/watch?v=-O0I-DkSQHY&si=1PKAbAlnDkaYKwsF&drli=1",
+      "summary": "This is how you'll feel on your best days",
+      "story": "",
+      "mp3": "mp3/july-07-grateful-july.mp3",
+      "cover": "covers/july.jpg",
+      "sourceWav": "07-Grateful.wav"
+    },
+    {
+      "id": "july-08-duck-and-cover-july",
+      "album": "july",
+      "albumTitle": "Culture Shock: JULY",
+      "trackNumber": 8,
+      "title": "Duck and Cover (July)",
+      "isrc": "",
+      "length": "3:01",
+      "singer": "Richard Jason",
+      "style": "southern dance hip hop about ducking and covering for an embassy drill, very dancable",
+      "video": "did green army guys, it was ok but wish now I'd made them lifesize, kind of a chaotic fiml",
+      "youtubeUrl": "https://music.youtube.com/watch?v=aNbhxtWgrA4&si=rCkBfA7gUAYP-nwE&drli=1",
+      "summary": "The PA system will never be this fun to dance to",
+      "story": "",
+      "mp3": "mp3/july-08-duck-and-cover-july.mp3",
+      "cover": "covers/july.jpg",
+      "sourceWav": "08-Duck and Cover.wav"
+    },
+    {
+      "id": "july-09-sky-high-july",
+      "album": "july",
+      "albumTitle": "Culture Shock: JULY",
+      "trackNumber": 9,
+      "title": "Sky High (July)",
+      "isrc": "",
+      "length": "2:39",
+      "singer": "",
+      "style": "chill hip hop free flow about staying high above everything and floating blissfully by",
+      "video": "none, maybe just clouds and beautiful zoomed out scenes with words",
+      "youtubeUrl": "https://music.youtube.com/watch?v=KNxK6dUCFWk&si=yDCZGkYeBfsIE8aI&drli=1",
+      "summary": "For the days when it's all coming together and nothing can bring you down",
+      "story": "",
+      "mp3": "mp3/july-09-sky-high-july.mp3",
+      "cover": "covers/july.jpg",
+      "sourceWav": "09-Sky High.wav"
+    },
+    {
+      "id": "july-10-fire-inside-july",
+      "album": "july",
+      "albumTitle": "Culture Shock: JULY",
+      "trackNumber": 10,
+      "title": "Fire Inside (July)",
+      "isrc": "",
+      "length": "3:00",
+      "singer": "Walt Houze",
+      "style": "Dance beat about having fire inside and being ready to blaze, building drums",
+      "video": "",
+      "youtubeUrl": "https://music.youtube.com/watch?v=egubbLg55Gs&si=BJ-3UYERXot0DivY&drli=1",
+      "summary": "Whether it's a big win or just finishing a to-do list, it feels good to celebrate sometimes",
+      "story": "",
+      "mp3": "mp3/july-10-fire-inside-july.mp3",
+      "cover": "covers/july.jpg",
+      "sourceWav": "10-Fire Inside.wav"
+    },
+    {
+      "id": "july-11-i-cost-constructed-july",
+      "album": "july",
+      "albumTitle": "Culture Shock: JULY",
+      "trackNumber": 11,
+      "title": "I Cost Constructed (July)",
+      "isrc": "",
+      "length": "2:04",
+      "singer": "",
+      "style": "girl r&B power anthem about cost constructing and getting burned by the process",
+      "video": "photo realistic slideshow of the lounge, and then a turn to things being horrible",
+      "youtubeUrl": "https://music.youtube.com/watch?v=GV15yaayYJg&si=Yk1Lso1qHKiI4KI-&drli=1",
+      "summary": "Things can go gloriously, or they can crash and burn when you cost construct and get creative",
+      "story": "",
+      "mp3": "mp3/july-11-i-cost-constructed-july.mp3",
+      "cover": "covers/july.jpg",
+      "sourceWav": "11-I Cost Constructed.wav"
+    },
+    {
+      "id": "july-12-sleep-when-im-dead-july",
+      "album": "july",
+      "albumTitle": "Culture Shock: JULY",
+      "trackNumber": 12,
+      "title": "Sleep When I'm Dead (July)",
+      "isrc": "",
+      "length": "1:39",
+      "singer": "",
+      "style": "punk anthem about not needing sleep and how everyone says you can sleep when you're dead, work all day and report to DC at night",
+      "video": "",
+      "youtubeUrl": "https://music.youtube.com/watch?v=PqmRVOq4K3o&si=2jW6cC-xwpEakVa_&drli=1",
+      "summary": "Who needs sleep? There's too much to do in this life",
+      "story": "",
+      "mp3": "mp3/july-12-sleep-when-im-dead-july.mp3",
+      "cover": "covers/july.jpg",
+      "sourceWav": "12-Sleep’s for the weak.wav"
+    },
+    {
+      "id": "july-13-i-love-state-july",
+      "album": "july",
+      "albumTitle": "Culture Shock: JULY",
+      "trackNumber": 13,
+      "title": "I Love State (July)",
+      "isrc": "",
+      "length": "2:18",
+      "singer": "",
+      "style": "ironic song sung tongue in cheek too ernestly",
+      "video": "eager face?",
+      "youtubeUrl": "https://music.youtube.com/watch?v=BjCTC8K9tlc&si=hHBlMkvL1nft-_B_&drli=1",
+      "summary": "Perhaps a little hard to sing this believable always, and the veneer is starting to crack",
+      "story": "",
+      "mp3": "mp3/july-13-i-love-state-july.mp3",
+      "cover": "covers/july.jpg",
+      "sourceWav": "13-I love State!.wav"
+    },
+    {
+      "id": "july-14-i-speak-state-july",
+      "album": "july",
+      "albumTitle": "Culture Shock: JULY",
+      "trackNumber": 14,
+      "title": "I Speak State (July)",
+      "isrc": "",
+      "length": "2:36",
+      "singer": "Adam",
+      "style": "fun song about the weird acronyms we use at state and speaking it fluently",
+      "video": "solid background with words and definitons underneath?",
+      "youtubeUrl": "https://music.youtube.com/watch?v=-9E0-xZcdEM&si=lSrjs6jLocxNuTJz&drli=1",
+      "summary": "Don't drown in the sea of acronyms",
+      "story": "",
+      "mp3": "mp3/july-14-i-speak-state-july.mp3",
+      "cover": "covers/july.jpg",
+      "sourceWav": "14-I Speak State.wav"
+    },
+    {
+      "id": "mission-essential-01-at-the-embassy",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 1,
+      "title": "At the Embassy",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/YmHaQr6fHRA?si=YKRmW8fP4xc0SxKX",
+      "summary": "Welcome to the Embassy and a brief overview",
+      "story": "",
+      "mp3": "mp3/mission-essential-01-at-the-embassy.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "01 - At the Embassy.wav"
+    },
+    {
+      "id": "mission-essential-02-clo",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 2,
+      "title": "CLO",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/_8cpgtmms0o?si=VvoYVdNDJYqNbQBw",
+      "summary": "An officer responsible for liasoning with the community you say? Tell me more!",
+      "story": "",
+      "mp3": "mp3/mission-essential-02-clo.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "02 - CLO.wav"
+    },
+    {
+      "id": "mission-essential-03-dto",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 3,
+      "title": "DTO",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "70's disco beat",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/t-9ei9AX8PE?si=Km3D2CKSRvxkZvTU",
+      "summary": "If everyone did this we'd all be so much better off",
+      "story": "",
+      "mp3": "mp3/mission-essential-03-dto.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "03 - DTO.wav"
+    },
+    {
+      "id": "mission-essential-04-go-ask-the-posho",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 4,
+      "title": "Go ask the POSHO",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/lgCzGCeSxcA?si=tgqaoNuQvzasLJou",
+      "summary": "Don't try to figure it out yourself, just go ask for help if it's about safety",
+      "story": "",
+      "mp3": "mp3/mission-essential-04-go-ask-the-posho.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "04 - Go Ask the POSHO.wav"
+    },
+    {
+      "id": "mission-essential-05-who-is-gso",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 5,
+      "title": "Who is GSO?",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/U40TD_lC6rw?si=q38Hl3mHovcjxxrI",
+      "summary": "What is this office of general services and what do they do?",
+      "story": "",
+      "mp3": "mp3/mission-essential-05-who-is-gso.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "05 - Who is GSO_.wav"
+    },
+    {
+      "id": "mission-essential-06-housing",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 6,
+      "title": "Housing",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/30qO-79oG_I?si=jmIK2GXcpPrwbx7H",
+      "summary": "I get free housing?! oh, let me tell you exactly what I want",
+      "story": "",
+      "mp3": "mp3/mission-essential-06-housing.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "06 - Housing.wav"
+    },
+    {
+      "id": "mission-essential-07-motorpool",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 7,
+      "title": "Motorpool",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "barber shop quartet",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/5I-R5ELTJss?si=bgZQzXqdwI7bZvoX",
+      "summary": "A chauffear? nice!",
+      "story": "",
+      "mp3": "mp3/mission-essential-07-motorpool.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "07 - MotorPool KM.wav"
+    },
+    {
+      "id": "mission-essential-08-procurement",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 8,
+      "title": "Procurement",
+      "isrc": "",
+      "length": "",
+      "singer": "Jammin JP",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/Q2XwlND1gjs?si=sCqIQOKcxSh9sOhb",
+      "summary": "I need something to get our office work done, who's gonna help me?",
+      "story": "",
+      "mp3": "mp3/mission-essential-08-procurement.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "08 - Procurement.wav"
+    },
+    {
+      "id": "mission-essential-09-fmo",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 9,
+      "title": "FMO",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/h465NHUpFEc?si=TLho9cHMK1VNN6TR",
+      "summary": "So who approves all the amazing ideas I have...and finances them?",
+      "story": "",
+      "mp3": "mp3/mission-essential-09-fmo.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "09 - FMO.wav"
+    },
+    {
+      "id": "mission-essential-10-gso-or-facilities-2020",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 10,
+      "title": "GSO or Facilities (2020)",
+      "isrc": "",
+      "length": "",
+      "singer": "Me",
+      "style": "made with garage band and my voice, pretty bad, but really an ear worm and spread around the world to maybe 5000 views, and people remember it years later",
+      "video": "powerpoint, randome phone clips and text overlays to main points",
+      "youtubeUrl": "https://youtu.be/IhEiNcVpoi0?si=wNkjZ1srGnAaGpgR",
+      "summary": "Who helps me with stuff I need help with?",
+      "story": "",
+      "mp3": "mp3/mission-essential-10-gso-or-facilities-2020.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "10 - GSO or Facilities (2020).wav"
+    },
+    {
+      "id": "mission-essential-11-warehouse-or-facilities",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 11,
+      "title": "Warehouse or Facilities",
+      "isrc": "",
+      "length": "",
+      "singer": "Walt Houze",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/ZvFTs3JRfFs?si=50pVHNcCVY_xqZlU",
+      "summary": "Everyone here is so helpful but i don't know who does what!",
+      "story": "",
+      "mp3": "mp3/mission-essential-11-warehouse-or-facilities.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "11 - Warehouse or Facilities.wav"
+    },
+    {
+      "id": "mission-essential-12-visitors-and-conferences",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 12,
+      "title": "Visitors and Conferences",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/h1g2y3J2SX4?si=rH2jOli9xehhk3Bo",
+      "summary": "How do I host my special event?",
+      "story": "",
+      "mp3": "mp3/mission-essential-12-visitors-and-conferences.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "12 - Visitors and Conferences.wav"
+    },
+    {
+      "id": "mission-essential-13-shipping-and-customs",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 13,
+      "title": "Shipping & Customs",
+      "isrc": "",
+      "length": "",
+      "singer": "Walt Houze",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/96Zc3obUt2Y?si=Ff24Cf4iQCDX9y4E",
+      "summary": "Where are all my things?",
+      "story": "",
+      "mp3": "mp3/mission-essential-13-shipping-and-customs.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "13 - Shipping & Customs.wav"
+    },
+    {
+      "id": "mission-essential-14-travel",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 14,
+      "title": "Travel",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/ZwUE5zRM2u4?si=q12kp5RtSuk0bBAq",
+      "summary": "I need to get out of here",
+      "story": "",
+      "mp3": "mp3/mission-essential-14-travel.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "14 - Travel office.wav"
+    },
+    {
+      "id": "mission-essential-15-travel-or-transport",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 15,
+      "title": "Travel or Transport",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/-kpcsruq8Q0?si=nw4HI2i4IVZ_vf54",
+      "summary": "Who exactly helps me with moving or shipping?",
+      "story": "",
+      "mp3": "mp3/mission-essential-15-travel-or-transport.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "15 - Transport or Travel.wav"
+    },
+    {
+      "id": "mission-essential-16-goaskallowances",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 16,
+      "title": "Goaskallowances",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/s9FqupVFbvE?si=NHs4dpUbdskXmQVh",
+      "summary": "I know there are some benfits I'm missing out on",
+      "story": "",
+      "mp3": "mp3/mission-essential-16-goaskallowances.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "16 - GoAskAllowances.wav"
+    },
+    {
+      "id": "mission-essential-17-we-see-you",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 17,
+      "title": "We See You",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/lB6uE2Um0J8?si=T7fRn6u4FVGifXPN",
+      "summary": "Maybe nobody will notice if I....",
+      "story": "",
+      "mp3": "mp3/mission-essential-17-we-see-you.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "16 - We See You.wav"
+    },
+    {
+      "id": "mission-essential-18-privacyhelp",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 18,
+      "title": "PrivacyHelp",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/o5uVX077SN0?si=mSsgqz0wtwcdh1Bk",
+      "summary": "What do I do with Personally Identifiable Information?",
+      "story": "",
+      "mp3": "mp3/mission-essential-18-privacyhelp.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "17 - PrivacyHelp.wav"
+    },
+    {
+      "id": "mission-essential-19-mgt",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 19,
+      "title": "MGT",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/BlEMSJ5LxHo?si=Hp771-_iWBEBqxDU",
+      "summary": "Isn't there like one place I can go to just solve everything?",
+      "story": "",
+      "mp3": "mp3/mission-essential-19-mgt.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "19 - MGT.wav"
+    },
+    {
+      "id": "mission-essential-20-dip-notes-been-served",
+      "album": "mission-essential",
+      "albumTitle": "Embassy Life: Mission Essential",
+      "trackNumber": 20,
+      "title": "Dip Note's been served",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/e6rA2zXA4aA?si=otDgH6IWCSlkI-Lv",
+      "summary": "Holy cow, those offices were rude!",
+      "story": "",
+      "mp3": "mp3/mission-essential-20-dip-notes-been-served.mp3",
+      "cover": "covers/mission-essential.jpg",
+      "sourceWav": "20 - Outro - dip Note's been served.wav"
+    },
+    {
+      "id": "sept-01-culture-shock-sept",
+      "album": "sept",
+      "albumTitle": "Culture Shock: SEPT",
+      "trackNumber": 1,
+      "title": "Culture Shock (SEPT)",
+      "isrc": "",
+      "length": "",
+      "singer": "Shawn",
+      "style": "Hard hitting funeral durge with deep melancholy slow vocals about not fining any joy in life and culture shock finally knocking you down like he was told it would, and not knowing waht to do",
+      "video": "black rain images, with raining words",
+      "youtubeUrl": "https://music.youtube.com/watch?v=I6c4SYhojIA&si=FmLlp2s6wORSOeVc&drli=1",
+      "summary": "I'm not sure about this anymore",
+      "story": "",
+      "mp3": "mp3/sept-01-culture-shock-sept.mp3",
+      "cover": "covers/sept.jpg",
+      "sourceWav": "01-Culture Shock.wav"
+    },
+    {
+      "id": "sept-02-reconsidering-priorities-sept",
+      "album": "sept",
+      "albumTitle": "Culture Shock: SEPT",
+      "trackNumber": 2,
+      "title": "Reconsidering Priorities (SEPT)",
+      "isrc": "",
+      "length": "",
+      "singer": "Duet",
+      "style": "Duet singing about how this life isn't all they thought and are now reconsidering whether to stay in it",
+      "video": "",
+      "youtubeUrl": "https://music.youtube.com/watch?v=pNjNsHnNVQY&si=S3OPR0wqAK1ccYhH&drli=1",
+      "summary": "What are our options at this point?",
+      "story": "",
+      "mp3": "mp3/sept-02-reconsidering-priorities-sept.mp3",
+      "cover": "covers/sept.jpg",
+      "sourceWav": "02-Reconsidering Priorities.wav"
+    },
+    {
+      "id": "sept-03-dont-be-an-exception-sept",
+      "album": "sept",
+      "albumTitle": "Culture Shock: SEPT",
+      "trackNumber": 3,
+      "title": "Don't Be an Exception (SEPT)",
+      "isrc": "",
+      "length": "",
+      "singer": "Jim Wilde",
+      "style": "mellow song about realizxing familty doesn't love this life anymore and not knowing what to do",
+      "video": "",
+      "youtubeUrl": "https://music.youtube.com/watch?v=KSHDgH0Sa8E&si=C8as0Y06Fj3047gf&drli=1",
+      "summary": "Can't someone grant me an exception because of my special circumstances?",
+      "story": "",
+      "mp3": "mp3/sept-03-dont-be-an-exception-sept.mp3",
+      "cover": "covers/sept.jpg",
+      "sourceWav": "03-Don't be an exception.wav"
+    },
+    {
+      "id": "sept-04-the-solution-i-fear-sept",
+      "album": "sept",
+      "albumTitle": "Culture Shock: SEPT",
+      "trackNumber": 4,
+      "title": "The Solution I Fear (SEPT)",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "Warning not to be an exception since it will leave you hurt and the beauracry doesn't care about you",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/O-PULpr-K0M?si=4TLSaY0mOtu9F9Au",
+      "summary": "What if I don't want to go live in [Random Post Overseas]?",
+      "story": "",
+      "mp3": "mp3/sept-04-the-solution-i-fear-sept.mp3",
+      "cover": "covers/sept.jpg",
+      "sourceWav": "04-The Solution I Fear.wav"
+    },
+    {
+      "id": "sept-05-cables-crossed-sept",
+      "album": "sept",
+      "albumTitle": "Culture Shock: SEPT",
+      "trackNumber": 5,
+      "title": "Cables Crossed (SEPT)",
+      "isrc": "",
+      "length": "",
+      "singer": "Duet",
+      "style": "tandem couple morning the difficulty of finding a posting together",
+      "video": "couple on split screen trying to get together",
+      "youtubeUrl": "https://youtu.be/W6yTjjcP-Mo?si=cMe1UzKmmg6V_xaA",
+      "summary": "I bet the State Department would save a ton of money if my spouse worked here too!",
+      "story": "",
+      "mp3": "mp3/sept-05-cables-crossed-sept.mp3",
+      "cover": "covers/sept.jpg",
+      "sourceWav": "05-Cables Crossed.wav"
+    },
+    {
+      "id": "sept-06-waiting-on-a-handshake-sept",
+      "album": "sept",
+      "albumTitle": "Culture Shock: SEPT",
+      "trackNumber": 6,
+      "title": "Waiting on a Handshake (SEPT)",
+      "isrc": "",
+      "length": "",
+      "singer": "Walt Houze",
+      "style": "hard angry song in rock anthem style about waiting to hear on a job, and talking smack about a friend to try and get it",
+      "video": "nervous anticipation slowly fade in and out of restlessly being in different areas of the same room",
+      "youtubeUrl": "https://youtu.be/lx1aJl-AZKg?si=1kWu2hpJXIGDUnTF",
+      "summary": "I thought I already went through a grueling process to get hired into this job.",
+      "story": "",
+      "mp3": "mp3/sept-06-waiting-on-a-handshake-sept.mp3",
+      "cover": "covers/sept.jpg",
+      "sourceWav": "06-Waiting On A Handshake ft Walt Houze.wav"
+    },
+    {
+      "id": "sept-07-come-to-my-window-sept",
+      "album": "sept",
+      "albumTitle": "Culture Shock: SEPT",
+      "trackNumber": 7,
+      "title": "Come to My Window (SEPT)",
+      "isrc": "",
+      "length": "",
+      "singer": "Ana",
+      "style": "emotional break up song about not knowing if someone will come back, that's really about interviewing consular applicants wondering if they'll travel appropriately and return home",
+      "video": "ai image of a consular window and longing for connection",
+      "youtubeUrl": "https://youtu.be/iAjTPnh2LIY?si=zvNnS6RpJTgG2qOc",
+      "summary": "How do I know if they're lying to me?",
+      "story": "",
+      "mp3": "mp3/sept-07-come-to-my-window-sept.mp3",
+      "cover": "covers/sept.jpg",
+      "sourceWav": "07-Come To My Window.wav"
+    },
+    {
+      "id": "sept-08-msg-sept",
+      "album": "sept",
+      "albumTitle": "Culture Shock: SEPT",
+      "trackNumber": 8,
+      "title": "MSG (SEPT)",
+      "isrc": "",
+      "length": "",
+      "singer": "Ty Hardy",
+      "style": "slow song about not wanting to be a socail butterfly and talk to other people, referenceing the marking sensitive but unclassified used in state department",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/DDf-ys61hsU?si=EwzDpeip0LmhQhtM",
+      "summary": "How is the door opening before I even swipe my badge?",
+      "story": "",
+      "mp3": "mp3/sept-08-msg-sept.mp3",
+      "cover": "covers/sept.jpg",
+      "sourceWav": "08 - MSG.wav"
+    },
+    {
+      "id": "sept-09-im-sensitive-but-unclassified-sept",
+      "album": "sept",
+      "albumTitle": "Culture Shock: SEPT",
+      "trackNumber": 9,
+      "title": "I'm Sensitive but Unclassified (SEPT)",
+      "isrc": "",
+      "length": "",
+      "singer": "Ana",
+      "style": "Slow dirgy song about how if you aren't sticking around you aren't worth meeting since we all rotate so quickly",
+      "video": "",
+      "youtubeUrl": "https://music.youtube.com/watch?v=-3VtrxlHhTc&si=s1bDC2REbPXrUDSw&drli=1",
+      "summary": "What if I tatooed my classification on my forehead?",
+      "story": "",
+      "mp3": "mp3/sept-09-im-sensitive-but-unclassified-sept.mp3",
+      "cover": "covers/sept.jpg",
+      "sourceWav": "09-I'm Sensitive (But Unclassified) ft Helen.wav"
+    },
+    {
+      "id": "sept-10-ive-got-questions-sept",
+      "album": "sept",
+      "albumTitle": "Culture Shock: SEPT",
+      "trackNumber": 10,
+      "title": "I've Got Questions (SEPT)",
+      "isrc": "",
+      "length": "",
+      "singer": "Jim Wilde",
+      "style": "vulnerable young state employee singing about feeling like an imposter but ending with saying we all belong",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/i-vrEenAwU0?si=jWSYAXnhMODKmXhM",
+      "summary": "Who do I ask my real questions to?",
+      "story": "",
+      "mp3": "mp3/sept-10-ive-got-questions-sept.mp3",
+      "cover": "covers/sept.jpg",
+      "sourceWav": "10 - I've Got Questions.wav"
+    },
+    {
+      "id": "sept-11-not-worth-meeting-sept",
+      "album": "sept",
+      "albumTitle": "Culture Shock: SEPT",
+      "trackNumber": 11,
+      "title": "Not Worth Meeting (SEPT)",
+      "isrc": "",
+      "length": "",
+      "singer": "Shawn",
+      "style": "chill hip hop stream of consciousness about me having lots of sides and I'll keep singing them unless people stop listening",
+      "video": "",
+      "youtubeUrl": "https://music.youtube.com/watch?v=qpXIkNcnBnY&si=KJ7ATkpYcYwhf1YJ&drli=1",
+      "summary": "How am I going to keep track of everyone I just met here?",
+      "story": "",
+      "mp3": "mp3/sept-11-not-worth-meeting-sept.mp3",
+      "cover": "covers/sept.jpg",
+      "sourceWav": "11-Are You Worth Meeting ft Shawn Curtis.wav"
+    },
+    {
+      "id": "sept-12-imposter-syndrome-sept",
+      "album": "sept",
+      "albumTitle": "Culture Shock: SEPT",
+      "trackNumber": 12,
+      "title": "Imposter Syndrome (SEPT)",
+      "isrc": "",
+      "length": "",
+      "singer": "Ty Hardy",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/bRaZldJrSOQ?si=c0KydpTl1-dDAZcB",
+      "summary": "I didn't feel this early on, and then was surprised to get sidestruck with it later in my career.",
+      "story": "",
+      "mp3": "mp3/sept-12-imposter-syndrome-sept.mp3",
+      "cover": "covers/sept.jpg",
+      "sourceWav": "12 - Imposter Syndrome.wav"
+    },
+    {
+      "id": "sept-13-bridge-im-not-a-chameleon-sept",
+      "album": "sept",
+      "albumTitle": "Culture Shock: SEPT",
+      "trackNumber": 13,
+      "title": "(Bridge) I'm Not a Chameleon (SEPT)",
+      "isrc": "",
+      "length": "",
+      "singer": "Chill Rick",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/eiCtWF130rc?si=qe2qr1U_PM4pyusk",
+      "summary": "Each of these songs reflect my sliver of who I am.",
+      "story": "",
+      "mp3": "mp3/sept-13-bridge-im-not-a-chameleon-sept.mp3",
+      "cover": "covers/sept.jpg",
+      "sourceWav": "13-Bridge (Not a Chameleon).wav"
+    },
+    {
+      "id": "nov-01-whats-normal",
+      "album": "nov",
+      "albumTitle": "Culture Shock: NOV",
+      "trackNumber": 1,
+      "title": "What's normal?",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/lWCt3F-wdkM?si=LYOLUBviPmJImv2R",
+      "summary": "So if I quit who's going to hire me with this work experience?",
+      "story": "",
+      "mp3": "mp3/nov-01-whats-normal.mp3",
+      "cover": "covers/nov.jpg",
+      "sourceWav": "what's normal_.wav"
+    },
+    {
+      "id": "nov-02-give-me-a-moment",
+      "album": "nov",
+      "albumTitle": "Culture Shock: NOV",
+      "trackNumber": 2,
+      "title": "Give Me a Moment",
+      "isrc": "",
+      "length": "",
+      "singer": "Jim Wilde",
+      "style": "Gritty confession that I'm not ok, but I will be if you give me a moment, and I don't need suggestions, just some time",
+      "video": "",
+      "youtubeUrl": "https://music.youtube.com/watch?v=bopU8e55GyA&si=hX-wQYH7mMv-wvKY&drli=1",
+      "summary": "When asked if they were ok with something difficult that had just happened, someone I admire deeply said \"I will be\" as they walked away",
+      "story": "",
+      "mp3": "mp3/nov-02-give-me-a-moment.mp3",
+      "cover": "covers/nov.jpg",
+      "sourceWav": "01-Give Me a Moment.wav"
+    },
+    {
+      "id": "nov-03-just-acting",
+      "album": "nov",
+      "albumTitle": "Culture Shock: NOV",
+      "trackNumber": 3,
+      "title": "Just Acting",
+      "isrc": "",
+      "length": "",
+      "singer": "Ty Hardy",
+      "style": "poppy jest about serving in a bosses role for a little while and considering leaving but admitting would never do it",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/wfEvL6cZOt8?si=fFipZoTcCrmZ4Q8U",
+      "summary": "Training to do your bosses job? What for?",
+      "story": "",
+      "mp3": "mp3/nov-03-just-acting.mp3",
+      "cover": "covers/nov.jpg",
+      "sourceWav": "02-Just Acting ft Ty Hardy.wav"
+    },
+    {
+      "id": "nov-04-im-so-impressed",
+      "album": "nov",
+      "albumTitle": "Culture Shock: NOV",
+      "trackNumber": 4,
+      "title": "I’m so Impressed",
+      "isrc": "",
+      "length": "",
+      "singer": "Chill Rick",
+      "style": "flippant stream of consiousness person at party trying uncessefully to convince people there that he's so impressed with everything about them, and finally begs to be allowed to leave",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/MM4IzYPwQ50?si=RDT0WMukmAwIoo96",
+      "summary": "I may no longer be invited to parties if everyone heard what song I sing in my head while there",
+      "story": "",
+      "mp3": "mp3/nov-04-im-so-impressed.mp3",
+      "cover": "covers/nov.jpg",
+      "sourceWav": "04-I'm So Impressed.wav"
+    },
+    {
+      "id": "nov-05-almost-every-day",
+      "album": "nov",
+      "albumTitle": "Culture Shock: NOV",
+      "trackNumber": 5,
+      "title": "Almost Every Day",
+      "isrc": "",
+      "length": "",
+      "singer": "Walt Houze",
+      "style": "admitting that every day has pain but some joy too, country trap singer",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/sLYGXhaxg8w?si=SlJyyLeU2vYNkXZe",
+      "summary": "It's never one or the other, every single day is filled with pain and hardship and beauty.",
+      "story": "",
+      "mp3": "mp3/nov-05-almost-every-day.mp3",
+      "cover": "covers/nov.jpg",
+      "sourceWav": "03-Almost Every Day (Walt).wav"
+    },
+    {
+      "id": "nov-06-yeah-i-wanna",
+      "album": "nov",
+      "albumTitle": "Culture Shock: NOV",
+      "trackNumber": 6,
+      "title": "Yeah, I wanna",
+      "isrc": "",
+      "length": "",
+      "singer": "Wally Walker",
+      "style": "fun upbeat person who starts talking about leaving the grey behind, to find a new experience, and ends up eating iguana",
+      "video": "claymation or some type of animation poppy style",
+      "youtubeUrl": "https://youtu.be/HdprYqVqDOo?si=FcefnOc5klhy5FGp",
+      "summary": "Food consistantly brings me joy in this life, and sometimes it comes in unexpected ways",
+      "story": "",
+      "mp3": "mp3/nov-06-yeah-i-wanna.mp3",
+      "cover": "covers/nov.jpg",
+      "sourceWav": "05-Yeah, I Wanna (NOV).wav"
+    },
+    {
+      "id": "nov-07-bugs",
+      "album": "nov",
+      "albumTitle": "Culture Shock: NOV",
+      "trackNumber": 7,
+      "title": "Bugs",
+      "isrc": "",
+      "length": "",
+      "singer": "Trey Withers",
+      "style": "amazing upbeat anthem with sung vocals about hating bugs all around me, until I gave up and ate up and put them in cookies and other examples where I ate them",
+      "video": "real images of gross bugs and the ones I ate overseas",
+      "youtubeUrl": "https://youtu.be/lWCt3F-wdkM?si=LYOLUBviPmJImv2R",
+      "summary": "If you can't beat them, join them, or something like that",
+      "story": "",
+      "mp3": "mp3/nov-07-bugs.mp3",
+      "cover": "covers/nov.jpg",
+      "sourceWav": "06-Bugs ft Trey Withers.wav"
+    },
+    {
+      "id": "nov-08-coco-with-donuts",
+      "album": "nov",
+      "albumTitle": "Culture Shock: NOV",
+      "trackNumber": 8,
+      "title": "Coco with Donuts",
+      "isrc": "",
+      "length": "",
+      "singer": "Walt Houze",
+      "style": "country trap man in 40s talking about how great it was to meet a friend from a long time ago over coco and donuts",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/lnvhBNloTpM?si=i7ZD6H0m4iz_YSn2",
+      "summary": "I wrote this for a friend on a Saturday morning after meeting them unexpectadly",
+      "story": "",
+      "mp3": "mp3/nov-08-coco-with-donuts.mp3",
+      "cover": "covers/nov.jpg",
+      "sourceWav": "07-Coco with Donuts.wav"
+    },
+    {
+      "id": "nov-09-where-im-at",
+      "album": "nov",
+      "albumTitle": "Culture Shock: NOV",
+      "trackNumber": 9,
+      "title": "Where I'm At",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/Rr_wg35C3U8?si=_b3-WXCNq4vLMPBo",
+      "summary": "I've been accused of being a robot with no feelings because I wasn't currently emotionally devestated by a move, and this was my reply",
+      "story": "",
+      "mp3": "mp3/nov-09-where-im-at.mp3",
+      "cover": "covers/nov.jpg",
+      "sourceWav": "Where I'm At.wav"
+    },
+    {
+      "id": "nov-10-i-wouldnt-change-it",
+      "album": "nov",
+      "albumTitle": "Culture Shock: NOV",
+      "trackNumber": 10,
+      "title": "I wouldn't Change it",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/lWCt3F-wdkM?si=LYOLUBviPmJImv2R",
+      "summary": "I'm not one to dwell on imagining what could have been different in the past, and try to just accept it and move forward",
+      "story": "",
+      "mp3": "mp3/nov-10-i-wouldnt-change-it.mp3",
+      "cover": "covers/nov.jpg",
+      "sourceWav": "I Wouldn't Change It (1).wav"
+    },
+    {
+      "id": "nov-11-remember-me-im-a-diplomat",
+      "album": "nov",
+      "albumTitle": "Culture Shock: NOV",
+      "trackNumber": 11,
+      "title": "Remember Me (I'm a Diplomat)",
+      "isrc": "ushm82690461",
+      "length": "",
+      "singer": "Me",
+      "style": "90's power ballad about unabashadly being a diplomat, helping people, and wanting people to know what we do, while living an absurd life where I lived in a van for a year and was on the corner during a driveby",
+      "video": "bold words on dark background",
+      "youtubeUrl": "https://youtu.be/0YlbpnqXHGA?si=LWdZMD9xxcG39t8Z",
+      "summary": "Perhaps the most personal reflection about a particular year of my life",
+      "story": "",
+      "mp3": "mp3/nov-11-remember-me-im-a-diplomat.mp3",
+      "cover": "covers/nov.jpg",
+      "sourceWav": "08-Remember Me (I'm a Diplomat).wav"
+    },
+    {
+      "id": "nov-12-embassy-life-my-f-s-life",
+      "album": "nov",
+      "albumTitle": "Culture Shock: NOV",
+      "trackNumber": 12,
+      "title": "Embassy Life (My F.S. Life)",
+      "isrc": "",
+      "length": "",
+      "singer": "Adam",
+      "style": "Joyous declaration in stadium chant style about despite the ups and downs, I'd never trade the FS life and we love it",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/i7zx6uzrw5k?si=u2w9nwqTJMnRDZhp",
+      "summary": "Written for a friend becoming an officer who was already married to an officer going through onboarding and reflecting on how crazy things were",
+      "story": "",
+      "mp3": "mp3/nov-12-embassy-life-my-f-s-life.mp3",
+      "cover": "covers/nov.jpg",
+      "sourceWav": "09-Embassy Life (My F.S. Life).wav"
+    },
+    {
+      "id": "nov-13-maybe-i-am-a-chameleon",
+      "album": "nov",
+      "albumTitle": "Culture Shock: NOV",
+      "trackNumber": 13,
+      "title": "Maybe I am a Chameleon",
+      "isrc": "",
+      "length": "",
+      "singer": "Chill Rick",
+      "style": "stream of consiousness song about how we conceal our feelings but maybe we could share them more and let it out, and how I think we can do better",
+      "video": "",
+      "youtubeUrl": "https://youtu.be/Wtvmit9Qxbk?si=PYa3qVTkrZVPXgP4",
+      "summary": "This sums up why I bother sharing these songs after writing them, I've been humbled by the shared emotion from near strangers reaching out living these same things across the world.",
+      "story": "",
+      "mp3": "mp3/nov-13-maybe-i-am-a-chameleon.mp3",
+      "cover": "covers/nov.jpg",
+      "sourceWav": "10-Outro (Maybe I am a Chameleon).wav"
+    }
+  ]
+};
+
+    let DATA = FALLBACK_DATA;
+    let trackById = {};
+    let albumById = {};
+    let playlistById = {};
+
+    let state = {
+      view: 'playlists',        // 'playlists' | 'albums'
+      activeType: 'playlist',   // 'playlist' | 'album'
+      activeId: null,
+      queue: [],
+      queueIndex: 0,
+      shuffle: false,
+      showFullContextDesc: false,
+    };
+
+    const el = (id) => document.getElementById(id);
+    const audio = el('audio-player');
+
+    function indexData(data) {
+      DATA = data;
+      trackById = {};
+      albumById = {};
+      playlistById = {};
+      data.tracks.forEach(t => { trackById[t.id] = t; });
+      data.albums.forEach(a => { albumById[a.id] = a; });
+      data.playlists.forEach(p => { playlistById[p.id] = p; });
+    }
+
+    function shuffleCopy(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function renderHeaderAndLinks() {
+      el('site-tagline').textContent = DATA.meta.tagline || '';
+      el('header-meta').textContent =
+        `${DATA.meta.totalAlbums} Albums • ${DATA.meta.totalTracks} Tracks • ${DATA.meta.totalPlaylists} Playlists`;
+
+      const linkDefs = [
+        ['spotify', 'Spotify'],
+        ['appleMusic', 'Apple Music'],
+        ['itunes', 'iTunes'],
+        ['amazonMusic', 'Amazon Music'],
+        ['pandora', 'Pandora'],
+        ['youtubeMusic', 'YouTube Music'],
+        ['youtubeVideos', 'YouTube Videos'],
+        ['facebook', 'Facebook'],
+      ];
+      const bar = el('links-bar');
+      bar.innerHTML = '<span class="lbl">Listen everywhere:</span>';
+      linkDefs.forEach(([key, label]) => {
+        const url = DATA.links && DATA.links[key];
+        if (!url) return;
+        const a = document.createElement('a');
+        a.className = 'link-pill';
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = label;
+        bar.appendChild(a);
+      });
+    }
+
+    function renderDjGuide() {
+      const pills = el('dj-pills');
+      pills.innerHTML = '';
+      DATA.playlists.forEach(pl => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dj-pill' + (state.activeType === 'playlist' && state.activeId === pl.id ? ' active' : '');
+        btn.textContent = pl.buttonPrompt || pl.title;
+        btn.title = pl.title + (pl.shortDescription ? ' — ' + pl.shortDescription : '');
+        btn.addEventListener('click', () => loadCollection('playlist', pl.id, true));
+        pills.appendChild(btn);
+      });
+    }
+
+    function loadCollection(type, id, autoPlay = false) {
+      state.activeType = type;
+      state.activeId = id;
+      state.showFullContextDesc = false;
+
+      if (type === 'playlist') {
+        const pl = playlistById[id];
+        if (!pl) return;
+        const tracks = pl.tracks.slice();
+        state.shuffle = pl.playMode === 'shuffle';
+        state.queue = state.shuffle ? shuffleCopy(tracks) : tracks;
+      } else {
+        const alb = albumById[id];
+        if (!alb) return;
+        state.shuffle = false;
+        state.queue = alb.tracks.slice();
+      }
+      state.queueIndex = 0;
+      el('btn-shuffle').textContent = `🔀 Shuffle: ${state.shuffle ? 'On' : 'Off'}`;
+      renderDjGuide();
+      renderBrowseGrid();
+      renderTrack(autoPlay);
+      renderQueue();
+    }
+
+    function renderTrack(autoPlay = false) {
+      const tid = state.queue[state.queueIndex];
+      const t = trackById[tid];
+      if (!t) return;
+
+      const ctxObj = state.activeType === 'playlist' ? playlistById[state.activeId] : albumById[state.activeId];
+      el('np-kicker').textContent = ctxObj
+        ? `${state.activeType === 'playlist' ? 'Playlist' : 'Album'}: ${ctxObj.title} • Track ${state.queueIndex + 1} of ${state.queue.length}`
+        : `Track ${t.trackNumber}`;
+      el('np-title').textContent = t.title;
+
+      // Cover art with graceful fallback
+      el('fb-album').textContent = t.albumTitle;
+      const img = el('np-cover');
+      el('cover-fallback').style.display = 'flex';
+      img.style.opacity = '0';
+      img.onload = () => {
+        img.style.opacity = '1';
+        el('cover-fallback').style.display = 'none';
+      };
+      img.onerror = () => {
+        img.style.opacity = '0';
+        el('cover-fallback').style.display = 'flex';
+      };
+      img.src = t.cover;
+      img.alt = `${t.albumTitle} cover`;
+
+      // Meta chips
+      const meta = el('np-meta');
+      meta.innerHTML = '';
+      const addChip = (txt, gold = false) => {
+        if (!txt) return;
+        const span = document.createElement('span');
+        span.className = 'chip' + (gold ? ' gold' : '');
+        span.textContent = txt;
+        meta.appendChild(span);
+      };
+      addChip(t.albumTitle, true);
+      if (t.singer) addChip(`Vocals: ${t.singer}`);
+      if (t.length) addChip(t.length);
+      addChip(`#${String(t.trackNumber).padStart(2, '0')}`);
+
+      // Audio source & download
+      el('audio-notice').classList.remove('visible');
+      audio.src = t.mp3;
+      const dl = el('btn-download');
+      dl.href = t.mp3;
+      dl.setAttribute('download', t.mp3.split('/').pop());
+
+      const yt = el('btn-yt');
+      if (t.youtubeUrl) {
+        yt.href = t.youtubeUrl;
+        yt.style.display = 'inline-flex';
+      } else {
+        yt.style.display = 'none';
+      }
+
+      // Descriptions
+      el('np-summary').textContent = t.summary || 'No track summary added yet.';
+      el('np-style').textContent = t.style ? `Vibe: ${t.style}` : '';
+
+      const ctxEl = el('np-context-desc');
+      ctxEl.innerHTML = '';
+      if (state.activeType === 'playlist' && ctxObj) {
+        const shortText = ctxObj.shortDescription || '';
+        const longText = ctxObj.description || '';
+        const p = document.createElement('div');
+        p.innerHTML = `<strong>${escapeHtml(ctxObj.title)}:</strong> ${escapeHtml(state.showFullContextDesc && longText ? longText : (shortText || longText))}`;
+        ctxEl.appendChild(p);
+        if (longText && longText !== shortText) {
+          const tog = document.createElement('button');
+          tog.type = 'button';
+          tog.className = 'expand-btn';
+          tog.textContent = state.showFullContextDesc ? 'Show less' : 'Read full playlist story';
+          tog.addEventListener('click', () => {
+            state.showFullContextDesc = !state.showFullContextDesc;
+            renderTrack(false);
+          });
+          ctxEl.appendChild(tog);
+        }
+      } else if (state.activeType === 'album' && ctxObj) {
+        ctxEl.innerHTML = `<strong>Album:</strong> ${escapeHtml(ctxObj.title)} (${ctxObj.trackCount} tracks)`;
+      }
+
+      if (autoPlay) {
+        audio.play().catch(() => {
+          // Autoplay may be blocked by browser or missing MP3 in preview
+        });
+      }
+      updatePlayBtn();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function updatePlayBtn() {
+      el('btn-play').textContent = audio.paused ? '▶ Play' : '⏸ Pause';
+    }
+
+    function renderQueue() {
+      const ctxObj = state.activeType === 'playlist' ? playlistById[state.activeId] : albumById[state.activeId];
+      el('queue-title').textContent = ctxObj ? ctxObj.title : 'Up Next';
+      el('queue-count').textContent = `${state.queue.length} tracks`;
+
+      const list = el('queue-list');
+      list.innerHTML = '';
+      state.queue.forEach((tid, idx) => {
+        const t = trackById[tid];
+        if (!t) return;
+        const row = document.createElement('div');
+        row.className = 'queue-item' + (idx === state.queueIndex ? ' active' : '');
+        row.innerHTML = `
+          <div class="qi-left">
+            <div class="qi-num">${idx === state.queueIndex ? '▶' : idx + 1}</div>
+            <div class="qi-text">
+              <div class="qi-title">${escapeHtml(t.title)}</div>
+              <div class="qi-sub">${escapeHtml(t.albumTitle)}${t.singer ? ' • ' + escapeHtml(t.singer) : ''}</div>
+            </div>
+          </div>
+          <div class="qi-right">${escapeHtml(t.length || '')}</div>
+        `;
+        row.addEventListener('click', () => {
+          state.queueIndex = idx;
+          renderTrack(true);
+          renderQueue();
+        });
+        list.appendChild(row);
+      });
+    }
+
+    function renderBrowseGrid() {
+      const isPl = state.view === 'playlists';
+      el('tab-playlists').classList.toggle('active', isPl);
+      el('tab-playlists').setAttribute('aria-selected', String(isPl));
+      el('tab-albums').classList.toggle('active', !isPl);
+      el('tab-albums').setAttribute('aria-selected', String(!isPl));
+
+      const grid = el('browse-grid');
+      grid.innerHTML = '';
+      if (isPl) {
+        el('browse-summary').textContent = `${DATA.playlists.length} curated playlists`;
+        DATA.playlists.forEach(pl => {
+          const tile = document.createElement('div');
+          tile.className = 'tile' + (state.activeType === 'playlist' && state.activeId === pl.id ? ' active' : '');
+          tile.innerHTML = `
+            <div>
+              <h3>${escapeHtml(pl.title)}</h3>
+              <p>${escapeHtml(pl.shortDescription || '')}</p>
+            </div>
+            <div class="tile-foot">
+              <span>${pl.trackCount} tracks</span>
+              <span>${escapeHtml(pl.buttonPrompt || 'Play')} →</span>
+            </div>
+          `;
+          tile.addEventListener('click', () => {
+            loadCollection('playlist', pl.id, true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+          grid.appendChild(tile);
+        });
+      } else {
+        el('browse-summary').textContent = `${DATA.albums.length} published albums`;
+        DATA.albums.forEach(alb => {
+          const tile = document.createElement('div');
+          tile.className = 'tile' + (state.activeType === 'album' && state.activeId === alb.id ? ' active' : '');
+          tile.innerHTML = `
+            <div>
+              <div class="tile-cover">
+                <span class="fb-album" style="font-family:'Playfair Display',serif;color:#e8be7a;font-size:1.05rem;padding:12px;text-align:center;">${escapeHtml(alb.title)}</span>
+                <img src="${escapeHtml(alb.cover)}" alt="${escapeHtml(alb.title)}" style="position:absolute;inset:0;opacity:0;" onload="this.style.opacity='1';" onerror="this.remove();" />
+              </div>
+              <h3 style="margin-top:12px;">${escapeHtml(alb.title)}</h3>
+              <p>Release #${alb.releaseOrder} • ${alb.trackCount} tracks</p>
+            </div>
+            <div class="tile-foot">
+              <span>Play album</span>
+              <span>→</span>
+            </div>
+          `;
+          tile.addEventListener('click', () => {
+            loadCollection('album', alb.id, true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+          grid.appendChild(tile);
+        });
+      }
+    }
+
+    function openEndOfPlaylistModal() {
+      const others = DATA.playlists.filter(pl => !(state.activeType === 'playlist' && pl.id === state.activeId));
+      const picks = shuffleCopy(others).slice(0, 4);
+      const grid = el('rec-grid');
+      grid.innerHTML = '';
+      picks.forEach(pl => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rec-card';
+        btn.innerHTML = `
+          <div class="rec-prompt">${escapeHtml(pl.buttonPrompt || pl.title)}</div>
+          <div class="rec-name">${escapeHtml(pl.title)}</div>
+          <div class="rec-desc">${escapeHtml(pl.shortDescription || '')}</div>
+        `;
+        btn.addEventListener('click', () => {
+          closeModal();
+          loadCollection('playlist', pl.id, true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        grid.appendChild(btn);
+      });
+      const current = state.activeType === 'playlist' ? playlistById[state.activeId] : albumById[state.activeId];
+      el('end-modal-sub').textContent = current
+        ? `You finished "${current.title}." Ready for another vibe?`
+        : 'Ready for another playlist?';
+      el('end-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      el('end-modal').classList.remove('open');
+    }
+
+    function nextTrack() {
+      if (state.queueIndex + 1 < state.queue.length) {
+        state.queueIndex += 1;
+        renderTrack(true);
+        renderQueue();
+      } else {
+        openEndOfPlaylistModal();
+      }
+    }
+
+    function prevTrack() {
+      if (state.queueIndex > 0) {
+        state.queueIndex -= 1;
+        renderTrack(true);
+        renderQueue();
+      } else {
+        audio.currentTime = 0;
+      }
+    }
+
+    // Wire events
+    el('btn-play').addEventListener('click', () => {
+      if (audio.paused) audio.play().catch(() => el('audio-notice').classList.add('visible'));
+      else audio.pause();
+    });
+    el('btn-next').addEventListener('click', nextTrack);
+    el('btn-prev').addEventListener('click', prevTrack);
+    el('btn-shuffle').addEventListener('click', () => {
+      state.shuffle = !state.shuffle;
+      el('btn-shuffle').textContent = `🔀 Shuffle: ${state.shuffle ? 'On' : 'Off'}`;
+      const currentId = state.queue[state.queueIndex];
+      const base = state.activeType === 'playlist'
+        ? playlistById[state.activeId].tracks.slice()
+        : albumById[state.activeId].tracks.slice();
+      if (state.shuffle) {
+        const rest = shuffleCopy(base.filter(id => id !== currentId));
+        state.queue = currentId ? [currentId, ...rest] : rest;
+        state.queueIndex = 0;
+      } else {
+        state.queue = base;
+        state.queueIndex = Math.max(0, state.queue.indexOf(currentId));
+      }
+      renderQueue();
+    });
+
+    audio.addEventListener('play', updatePlayBtn);
+    audio.addEventListener('pause', updatePlayBtn);
+    audio.addEventListener('ended', nextTrack);
+    audio.addEventListener('error', () => {
+      el('audio-notice').classList.add('visible');
+    });
+
+    el('tab-playlists').addEventListener('click', () => { state.view = 'playlists'; renderBrowseGrid(); });
+    el('tab-albums').addEventListener('click', () => { state.view = 'albums'; renderBrowseGrid(); });
+    el('btn-test-end').addEventListener('click', openEndOfPlaylistModal);
+    el('btn-close-modal').addEventListener('click', closeModal);
+    el('btn-replay').addEventListener('click', () => {
+      closeModal();
+      state.queueIndex = 0;
+      renderTrack(true);
+      renderQueue();
+    });
+    el('end-modal').addEventListener('click', (e) => {
+      if (e.target === el('end-modal')) closeModal();
+    });
+
+    async function init() {
+      let loaded = FALLBACK_DATA;
+      try {
+        const res = await fetch('./tracks.json', { cache: 'no-store' });
+        if (res.ok) loaded = await res.json();
+      } catch (err) {
+        // Use embedded fallback when previewing standalone / file://
+      }
+      indexData(loaded);
+      renderHeaderAndLinks();
+      if (DATA.playlists.length > 0) {
+        loadCollection('playlist', DATA.playlists[0].id, false);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
