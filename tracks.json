@@ -4,11 +4,11 @@
     "artist": "Jeremy Peterson (Embassy Life)",
     "tagline": "Songs from inside the diplomatic life — honest, weird, bureaucratic, and occasionally joyful.",
     "repo": "JPeteDev/Jukebox",
-    "version": "3.0",
+    "version": "4.0",
     "generatedDate": "2026-12-21",
     "totalAlbums": 5,
     "totalTracks": 75,
-    "totalUnpublishedTracks": 40,
+    "totalUnpublishedTracks": 39,
     "totalPlaylists": 9,
     "totalHiddenPlaylists": 3
   },
@@ -208,7 +208,7 @@
       "shortTitle": "J:PETE",
       "cover": "covers/UAB.png",
       "releaseOrder": 7,
-      "trackCount": 10,
+      "trackCount": 9,
       "tracks": [
         "jpete-31-the-stadium",
         "jpete-32-astral",
@@ -216,7 +216,6 @@
         "jpete-34-waiting-room",
         "jpete-35-twilight-stroll",
         "jpete-36-toy-shop",
-        "jpete-37-cancun",
         "jpete-38-deep",
         "jpete-39-quarantine",
         "jpete-40-split"
@@ -247,25 +246,6 @@
         "sept-01-culture-shock-sept",
         "nov-10-i-wouldnt-change-it",
         "origins-14-remember-me-im-a-diplomat"
-      ],
-      "hidden": false
-    },
-    {
-      "id": "marine-ball-playlist",
-      "title": "Marine Ball Playlist🕺",
-      "shortDescription": "The upbeat dancable beats you can boogie to on the dance floor at the annual Marine ball, if you're invited.",
-      "description": "It's for a dance party, what explanation is there?",
-      "buttonPrompt": "Hit the dance floor🕺",
-      "playMode": "ordered",
-      "trackCount": 7,
-      "tracks": [
-        "july-08-duck-and-cover-july",
-        "july-10-fire-inside-july",
-        "origins-02-rich-adjacent",
-        "july-05-m-a-r-c-h-just-the-basics-july",
-        "nov-05-almost-every-day",
-        "nov-12-embassy-life-my-f-s-life",
-        "july-03-excited-and-scared-july"
       ],
       "hidden": false
     },
@@ -380,10 +360,10 @@
     },
     {
       "id": "culture-shock",
-      "title": "Culture Shock 🥳😱👌",
+      "title": "Culture Shock",
       "shortDescription": "It's starts out amazing, then the beauracratic grind and confusion hits, and eventually you level out and make peace with it all",
       "description": "This is a shortened playlist reduced to about 2 discs worth of the most poignant points beginning with relation of starting this all, realizing reality can beat that enjoyment out of you, and finding a way through to accept it all and persevere and perhaps love it in the end. An extended version exists I don't imagine too many will listen to all at once, but definitely has some more fun memorable hits about different aspects of this life.",
-      "buttonPrompt": "Culture Shock 🥳😱👌",
+      "buttonPrompt": "Culture Shock",
       "playMode": "ordered",
       "trackCount": 29,
       "tracks": [
@@ -440,6 +420,25 @@
         "july-03-excited-and-scared-july",
         "sept-10-ive-got-questions-sept",
         "nov-02-give-me-a-moment"
+      ],
+      "hidden": false
+    },
+    {
+      "id": "marine-ball-playlist",
+      "title": "Marine Ball Playlist🕺",
+      "shortDescription": "The upbeat dancable beats you can boogie to on the dance floor at the annual Marine ball, if you're invited.",
+      "description": "It's for a dance party, what explanation is there?",
+      "buttonPrompt": "Hit the dance floor🕺",
+      "playMode": "ordered",
+      "trackCount": 7,
+      "tracks": [
+        "july-08-duck-and-cover-july",
+        "july-10-fire-inside-july",
+        "origins-02-rich-adjacent",
+        "july-05-m-a-r-c-h-just-the-basics-july",
+        "nov-05-almost-every-day",
+        "nov-12-embassy-life-my-f-s-life",
+        "july-03-excited-and-scared-july"
       ],
       "hidden": false
     },
@@ -577,7 +576,7 @@
     {
       "id": "analee",
       "title": "Analee 😘",
-      "shortDescription": "It's too hard to share shes as one-off mp3's that don't connect anywhere, but not sure anyone else wants to hear them enough to publish",
+      "shortDescription": "It's too hard to share these as one-off mp3's that don't connect anywhere, but not sure anyone else wants to hear them enough to publish",
       "description": "Now you don't have to search whatsapp for unnamed mp3 files anymore. I love you sweetheart",
       "buttonPrompt": "Analee 😘",
       "playMode": "ordered",
@@ -601,7 +600,7 @@
       "description": "While driving my daughter an hour away to fencing practice it made no sense to drive home so I waited in the car while she stabbed people, and I discovered Garage Band and loops and had some creative fun during covid. I published it as J:PETE, but didn't pay the annual fee to keep it alive, so perhaps will republish with CDBaby at some point",
       "buttonPrompt": "J:PETE",
       "playMode": "ordered",
-      "trackCount": 10,
+      "trackCount": 9,
       "tracks": [
         "jpete-31-the-stadium",
         "jpete-32-astral",
