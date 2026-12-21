@@ -4,10 +4,13 @@
     "artist": "Jeremy Peterson (Embassy Life)",
     "tagline": "Songs from inside the diplomatic life — honest, weird, bureaucratic, and occasionally joyful.",
     "repo": "JPeteDev/Jukebox",
-    "generatedDate": "2026-12-19",
+    "version": "3.0",
+    "generatedDate": "2026-12-21",
     "totalAlbums": 5,
     "totalTracks": 75,
-    "totalPlaylists": 8
+    "totalUnpublishedTracks": 40,
+    "totalPlaylists": 9,
+    "totalHiddenPlaylists": 3
   },
   "links": {
     "spotify": "https://open.spotify.com/artist/3zRRkfnjNeurjYxfG54Tft",
@@ -44,7 +47,8 @@
         "origins-13-home-leave-this-is-america",
         "origins-14-remember-me-im-a-diplomat",
         "origins-15-end-or-begin"
-      ]
+      ],
+      "unpublished": false
     },
     {
       "id": "july",
@@ -69,7 +73,8 @@
         "july-12-sleep-when-im-dead-july",
         "july-13-i-love-state-july",
         "july-14-i-speak-state-july"
-      ]
+      ],
+      "unpublished": false
     },
     {
       "id": "mission-essential",
@@ -100,7 +105,8 @@
         "mission-essential-18-privacyhelp",
         "mission-essential-19-mgt",
         "mission-essential-20-dip-notes-been-served"
-      ]
+      ],
+      "unpublished": false
     },
     {
       "id": "sept",
@@ -124,7 +130,8 @@
         "sept-11-not-worth-meeting-sept",
         "sept-12-imposter-syndrome-sept",
         "sept-13-bridge-im-not-a-chameleon-sept"
-      ]
+      ],
+      "unpublished": false
     },
     {
       "id": "nov",
@@ -148,7 +155,74 @@
         "nov-11-remember-me-im-a-diplomat",
         "nov-12-embassy-life-my-f-s-life",
         "nov-13-maybe-i-am-a-chameleon"
-      ]
+      ],
+      "unpublished": false
+    },
+    {
+      "id": "uab",
+      "slug": "uab",
+      "title": "Unaccompanied Baggage (Bootlegs)",
+      "shortTitle": "UAB",
+      "cover": "covers/UAB.png",
+      "releaseOrder": 6,
+      "trackCount": 30,
+      "tracks": [
+        "uab-01-forestry-legion",
+        "uab-02-international-bureacrat",
+        "uab-03-diplomacy",
+        "uab-04-tower-of-babel",
+        "uab-05-go-america-do-what",
+        "uab-06-imposter-syndrom-ty-remix",
+        "uab-07-worth-the-price",
+        "uab-08-you-can-love-a-mountain",
+        "uab-09-3-point-25",
+        "uab-10-a-little-more-help",
+        "uab-11-5-01-im-done",
+        "uab-12-whats-a-vacation",
+        "uab-13-please-dont-call-me",
+        "uab-14-silent-departure",
+        "uab-15-sleepwalking",
+        "uab-16-waking-up",
+        "uab-17-best-laid-plans",
+        "uab-18-breaking-free",
+        "uab-19-better-than-this",
+        "uab-20-hey-you",
+        "uab-21-20th-anniversary",
+        "uab-22-analee",
+        "uab-23-stuck-like-glue",
+        "uab-24-my-whole-world",
+        "uab-25-goodbye-i-love-you",
+        "uab-26-my-dear-girl",
+        "uab-27-simple-questions",
+        "uab-28-are-we-hiding",
+        "uab-29-i-remember-the-90s",
+        "uab-30-icass-reform"
+      ],
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "jpete",
+      "slug": "jpete",
+      "title": "J:PETE (GarageBand LoFi)",
+      "shortTitle": "J:PETE",
+      "cover": "covers/UAB.png",
+      "releaseOrder": 7,
+      "trackCount": 10,
+      "tracks": [
+        "jpete-31-the-stadium",
+        "jpete-32-astral",
+        "jpete-33-conveyor-belt",
+        "jpete-34-waiting-room",
+        "jpete-35-twilight-stroll",
+        "jpete-36-toy-shop",
+        "jpete-37-cancun",
+        "jpete-38-deep",
+        "jpete-39-quarantine",
+        "jpete-40-split"
+      ],
+      "unpublished": true,
+      "unlockTier": 2
     }
   ],
   "playlists": [
@@ -173,7 +247,8 @@
         "sept-01-culture-shock-sept",
         "nov-10-i-wouldnt-change-it",
         "origins-14-remember-me-im-a-diplomat"
-      ]
+      ],
+      "hidden": false
     },
     {
       "id": "marine-ball-playlist",
@@ -191,7 +266,8 @@
         "nov-05-almost-every-day",
         "nov-12-embassy-life-my-f-s-life",
         "july-03-excited-and-scared-july"
-      ]
+      ],
+      "hidden": false
     },
     {
       "id": "the-not-so-fun-parts",
@@ -222,7 +298,8 @@
         "nov-02-give-me-a-moment",
         "sept-11-not-worth-meeting-sept",
         "sept-08-msg-sept"
-      ]
+      ],
+      "hidden": false
     },
     {
       "id": "why-you-should-do-this-job",
@@ -246,7 +323,8 @@
         "nov-12-embassy-life-my-f-s-life",
         "july-07-grateful-july",
         "origins-13-home-leave-this-is-america"
-      ]
+      ],
+      "hidden": false
     },
     {
       "id": "bureaucratic-overload",
@@ -255,12 +333,18 @@
       "description": "For the unfamiliar, these may sound like gibberish. We've got an overload of acronyms and an office for every problem, if you can only remember which one to ask and where on earth they are located amidst the Byzantine labyrinth of bureaucracy. Includes the first song I wrote to try and explain to people to ask someone else because it wasn't my job 😂",
       "buttonPrompt": "Endless Offices 🗐",
       "playMode": "ordered",
-      "trackCount": 30,
+      "trackCount": 40,
       "tracks": [
+        "uab-01-forestry-legion",
+        "mission-essential-01-at-the-embassy",
         "mission-essential-02-clo",
         "mission-essential-03-dto",
         "mission-essential-04-go-ask-the-posho",
         "mission-essential-05-who-is-gso",
+        "uab-09-3-point-25",
+        "uab-10-a-little-more-help",
+        "uab-11-5-01-im-done",
+        "uab-12-whats-a-vacation",
         "mission-essential-06-housing",
         "mission-essential-07-motorpool",
         "mission-essential-08-procurement",
@@ -280,6 +364,10 @@
         "mission-essential-15-travel-or-transport",
         "mission-essential-16-goaskallowances",
         "july-14-i-speak-state-july",
+        "uab-02-international-bureacrat",
+        "uab-03-diplomacy",
+        "sept-07-come-to-my-window-sept",
+        "uab-05-go-america-do-what",
         "sept-03-dont-be-an-exception-sept",
         "sept-05-cables-crossed-sept",
         "origins-10-fishbowl-embassy",
@@ -287,7 +375,8 @@
         "mission-essential-18-privacyhelp",
         "mission-essential-19-mgt",
         "mission-essential-20-dip-notes-been-served"
-      ]
+      ],
+      "hidden": false
     },
     {
       "id": "culture-shock",
@@ -296,7 +385,7 @@
       "description": "This is a shortened playlist reduced to about 2 discs worth of the most poignant points beginning with relation of starting this all, realizing reality can beat that enjoyment out of you, and finding a way through to accept it all and persevere and perhaps love it in the end. An extended version exists I don't imagine too many will listen to all at once, but definitely has some more fun memorable hits about different aspects of this life.",
       "buttonPrompt": "Culture Shock 🥳😱👌",
       "playMode": "ordered",
-      "trackCount": 28,
+      "trackCount": 29,
       "tracks": [
         "july-02-2-year-sprint-july",
         "july-03-excited-and-scared-july",
@@ -313,6 +402,7 @@
         "origins-05-my-kids-might-hate-me",
         "origins-09-im-a-star-my-e-e-r",
         "sept-11-not-worth-meeting-sept",
+        "uab-14-silent-departure",
         "sept-08-msg-sept",
         "sept-12-imposter-syndrome-sept",
         "nov-02-give-me-a-moment",
@@ -326,7 +416,8 @@
         "origins-14-remember-me-im-a-diplomat",
         "nov-12-embassy-life-my-f-s-life",
         "nov-13-maybe-i-am-a-chameleon"
-      ]
+      ],
+      "hidden": false
     },
     {
       "id": "family-impact",
@@ -349,7 +440,8 @@
         "july-03-excited-and-scared-july",
         "sept-10-ive-got-questions-sept",
         "nov-02-give-me-a-moment"
-      ]
+      ],
+      "hidden": false
     },
     {
       "id": "background-mode",
@@ -435,7 +527,95 @@
         "nov-11-remember-me-im-a-diplomat",
         "nov-12-embassy-life-my-f-s-life",
         "nov-13-maybe-i-am-a-chameleon"
-      ]
+      ],
+      "hidden": false
+    },
+    {
+      "id": "mid-level-life",
+      "title": "Mid-Level Life 😐",
+      "shortDescription": "Drifting from work into more general",
+      "description": "The genesis for a huge chunk of these was walking around Shanghai while on TDY during Covid in the evenings. I'd lived their 2 times and seen most of what I had any interest in specificly seeking out, but I enjoyed wandering aimlessly through the city for hours down back alleys and out of the way paths and started sketching out lyrics on my phone. They sat for years until I dug them out after finding suno and now I enjoy listening occasionally when I need to remind myself to stop wallowing and be more appreciative and active.",
+      "buttonPrompt": "Mid-Level Life 😐",
+      "playMode": "ordered",
+      "trackCount": 17,
+      "tracks": [
+        "uab-28-are-we-hiding",
+        "uab-15-sleepwalking",
+        "uab-16-waking-up",
+        "uab-17-best-laid-plans",
+        "uab-18-breaking-free",
+        "uab-19-better-than-this",
+        "uab-20-hey-you",
+        "uab-27-simple-questions",
+        "uab-29-i-remember-the-90s",
+        "nov-08-coco-with-donuts",
+        "nov-09-where-im-at",
+        "nov-10-i-wouldnt-change-it",
+        "nov-13-maybe-i-am-a-chameleon",
+        "july-02-2-year-sprint-july",
+        "july-09-sky-high-july",
+        "july-10-fire-inside-july",
+        "july-07-grateful-july"
+      ],
+      "hidden": false
+    },
+    {
+      "id": "hidden-fmo-list",
+      "title": "Hidden FMO list 💵",
+      "shortDescription": "Super niche",
+      "description": "Some truly obscure ones that may never get published or enjoyed beyond a handful of people in a classroom at a given moment.",
+      "buttonPrompt": "FMO 💵",
+      "playMode": "ordered",
+      "trackCount": 1,
+      "tracks": [
+        "uab-30-icass-reform"
+      ],
+      "hidden": true,
+      "unlockTier": 1,
+      "triggerNote": "! sign in the FMO song"
+    },
+    {
+      "id": "analee",
+      "title": "Analee 😘",
+      "shortDescription": "It's too hard to share shes as one-off mp3's that don't connect anywhere, but not sure anyone else wants to hear them enough to publish",
+      "description": "Now you don't have to search whatsapp for unnamed mp3 files anymore. I love you sweetheart",
+      "buttonPrompt": "Analee 😘",
+      "playMode": "ordered",
+      "trackCount": 6,
+      "tracks": [
+        "uab-22-analee",
+        "uab-21-20th-anniversary",
+        "uab-23-stuck-like-glue",
+        "uab-24-my-whole-world",
+        "uab-25-goodbye-i-love-you",
+        "uab-26-my-dear-girl"
+      ],
+      "hidden": true,
+      "unlockTier": 2,
+      "triggerNote": "😢emoji at the end of the description for the song 7200"
+    },
+    {
+      "id": "j-pete",
+      "title": "J:PETE",
+      "shortDescription": "LoFi Beats from Garage Band",
+      "description": "While driving my daughter an hour away to fencing practice it made no sense to drive home so I waited in the car while she stabbed people, and I discovered Garage Band and loops and had some creative fun during covid. I published it as J:PETE, but didn't pay the annual fee to keep it alive, so perhaps will republish with CDBaby at some point",
+      "buttonPrompt": "J:PETE",
+      "playMode": "ordered",
+      "trackCount": 10,
+      "tracks": [
+        "jpete-31-the-stadium",
+        "jpete-32-astral",
+        "jpete-33-conveyor-belt",
+        "jpete-34-waiting-room",
+        "jpete-35-twilight-stroll",
+        "jpete-36-toy-shop",
+        "jpete-38-deep",
+        "jpete-39-quarantine",
+        "jpete-40-split"
+      ],
+      "hidden": true,
+      "unlockTier": 2,
+      "triggerNote": "Triple click the word jukebox on the main title"
     }
   ],
   "tracks": [
@@ -455,7 +635,8 @@
       "story": "",
       "mp3": "mp3/origins-01-hello-mom.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "01 - Hello Mom (Are you missing me_).wav"
+      "sourceWav": "01 - Hello Mom (Are you missing me_).wav",
+      "unpublished": false
     },
     {
       "id": "origins-02-rich-adjacent",
@@ -473,7 +654,8 @@
       "story": "",
       "mp3": "mp3/origins-02-rich-adjacent.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "02 - Rich Adjacent.wav"
+      "sourceWav": "02 - Rich Adjacent.wav",
+      "unpublished": false
     },
     {
       "id": "origins-03-all-on-the-table",
@@ -491,7 +673,8 @@
       "story": "",
       "mp3": "mp3/origins-03-all-on-the-table.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "03 - All On the Table.wav"
+      "sourceWav": "03 - All On the Table.wav",
+      "unpublished": false
     },
     {
       "id": "origins-04-dont-make-me-move-again",
@@ -509,7 +692,8 @@
       "story": "",
       "mp3": "mp3/origins-04-dont-make-me-move-again.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "04 - Don't Make Me Move Again.wav"
+      "sourceWav": "04 - Don't Make Me Move Again.wav",
+      "unpublished": false
     },
     {
       "id": "origins-05-my-kids-might-hate-me",
@@ -527,7 +711,8 @@
       "story": "",
       "mp3": "mp3/origins-05-my-kids-might-hate-me.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "05 - My Kids Might Hate Me.wav"
+      "sourceWav": "05 - My Kids Might Hate Me.wav",
+      "unpublished": false
     },
     {
       "id": "origins-06-ill-try-t-c-k",
@@ -545,7 +730,8 @@
       "story": "",
       "mp3": "mp3/origins-06-ill-try-t-c-k.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "06 - I’ll try (Third Country Kid) (1).wav"
+      "sourceWav": "06 - I’ll try (Third Country Kid) (1).wav",
+      "unpublished": false
     },
     {
       "id": "origins-07-7200-lbs",
@@ -556,14 +742,15 @@
       "isrc": "ushm82690454",
       "length": "3:24",
       "singer": "",
-      "style": "Melloncollie guitar song",
+      "style": "Melloncoly guitar song",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=8jK1blbc6M0&si=1OJttrJBeyPdAHKB&drli=1",
-      "summary": "Anyone who is attached to anything they own (everyone?) is going to experience some pain every few years",
+      "summary": "Anyone who is attached to anything they own (everyone?) is going to experience some pain every few years 😢",
       "story": "",
       "mp3": "mp3/origins-07-7200-lbs.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "07 - 7200 pounds.wav"
+      "sourceWav": "07 - 7200 pounds.wav",
+      "unpublished": false
     },
     {
       "id": "origins-08-everyday-emergency",
@@ -581,7 +768,8 @@
       "story": "",
       "mp3": "mp3/origins-08-everyday-emergency.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "08 - everyday emergency.wav"
+      "sourceWav": "08 - everyday emergency.wav",
+      "unpublished": false
     },
     {
       "id": "origins-09-im-a-star-my-e-e-r",
@@ -599,7 +787,8 @@
       "story": "",
       "mp3": "mp3/origins-09-im-a-star-my-e-e-r.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "09 - Im a star - my eer.wav"
+      "sourceWav": "09 - Im a star - my eer.wav",
+      "unpublished": false
     },
     {
       "id": "origins-10-fishbowl-embassy",
@@ -617,7 +806,8 @@
       "story": "",
       "mp3": "mp3/origins-10-fishbowl-embassy.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "10 - Life in a Fishbowl.wav"
+      "sourceWav": "10 - Life in a Fishbowl.wav",
+      "unpublished": false
     },
     {
       "id": "origins-11-it-depends",
@@ -635,7 +825,8 @@
       "story": "",
       "mp3": "mp3/origins-11-it-depends.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "11 - It Depends.wav"
+      "sourceWav": "11 - It Depends.wav",
+      "unpublished": false
     },
     {
       "id": "origins-12-hola-n-f-a-t-c-goodbye-f-s-i",
@@ -653,7 +844,8 @@
       "story": "",
       "mp3": "mp3/origins-12-hola-n-f-a-t-c-goodbye-f-s-i.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "12 - Hola NFATC - Goodbye FSI.wav"
+      "sourceWav": "12 - Hola NFATC - Goodbye FSI.wav",
+      "unpublished": false
     },
     {
       "id": "origins-13-home-leave-this-is-america",
@@ -671,7 +863,8 @@
       "story": "",
       "mp3": "mp3/origins-13-home-leave-this-is-america.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "13 - Home Leave (This is America).wav"
+      "sourceWav": "13 - Home Leave (This is America).wav",
+      "unpublished": false
     },
     {
       "id": "origins-14-remember-me-im-a-diplomat",
@@ -689,7 +882,8 @@
       "story": "",
       "mp3": "mp3/origins-14-remember-me-im-a-diplomat.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "14 - Remember Me (I'm a Diplomat).wav"
+      "sourceWav": "14 - Remember Me (I'm a Diplomat).wav",
+      "unpublished": false
     },
     {
       "id": "origins-15-end-or-begin",
@@ -707,7 +901,8 @@
       "story": "",
       "mp3": "mp3/origins-15-end-or-begin.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "15 - End or Begin.wav"
+      "sourceWav": "15 - End or Begin.wav",
+      "unpublished": false
     },
     {
       "id": "july-01-f-s-life-is-complex-july",
@@ -725,7 +920,8 @@
       "story": "",
       "mp3": "mp3/july-01-f-s-life-is-complex-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "01-Life is Complex.wav"
+      "sourceWav": "01-Life is Complex.wav",
+      "unpublished": false
     },
     {
       "id": "july-02-2-year-sprint-july",
@@ -743,7 +939,8 @@
       "story": "",
       "mp3": "mp3/july-02-2-year-sprint-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "02-Two Year Sprint.wav"
+      "sourceWav": "02-Two Year Sprint.wav",
+      "unpublished": false
     },
     {
       "id": "july-03-excited-and-scared-july",
@@ -761,7 +958,8 @@
       "story": "",
       "mp3": "mp3/july-03-excited-and-scared-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "03-Excited and Scared.wav"
+      "sourceWav": "03-Excited and Scared.wav",
+      "unpublished": false
     },
     {
       "id": "july-04-whats-that-july",
@@ -779,7 +977,8 @@
       "story": "",
       "mp3": "mp3/july-04-whats-that-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "04-What's that_!.wav"
+      "sourceWav": "04-What's that_!.wav",
+      "unpublished": false
     },
     {
       "id": "july-05-m-a-r-c-h-just-the-basics-july",
@@ -797,7 +996,8 @@
       "story": "",
       "mp3": "mp3/july-05-m-a-r-c-h-just-the-basics-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "05-MARCH (Just the Basics).wav"
+      "sourceWav": "05-MARCH (Just the Basics).wav",
+      "unpublished": false
     },
     {
       "id": "july-06-first-tour-july",
@@ -815,7 +1015,8 @@
       "story": "",
       "mp3": "mp3/july-06-first-tour-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "06-First Tour.wav"
+      "sourceWav": "06-First Tour.wav",
+      "unpublished": false
     },
     {
       "id": "july-07-grateful-july",
@@ -833,7 +1034,8 @@
       "story": "",
       "mp3": "mp3/july-07-grateful-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "07-Grateful.wav"
+      "sourceWav": "07-Grateful.wav",
+      "unpublished": false
     },
     {
       "id": "july-08-duck-and-cover-july",
@@ -851,7 +1053,8 @@
       "story": "",
       "mp3": "mp3/july-08-duck-and-cover-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "08-Duck and Cover.wav"
+      "sourceWav": "08-Duck and Cover.wav",
+      "unpublished": false
     },
     {
       "id": "july-09-sky-high-july",
@@ -869,7 +1072,8 @@
       "story": "",
       "mp3": "mp3/july-09-sky-high-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "09-Sky High.wav"
+      "sourceWav": "09-Sky High.wav",
+      "unpublished": false
     },
     {
       "id": "july-10-fire-inside-july",
@@ -887,7 +1091,8 @@
       "story": "",
       "mp3": "mp3/july-10-fire-inside-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "10-Fire Inside.wav"
+      "sourceWav": "10-Fire Inside.wav",
+      "unpublished": false
     },
     {
       "id": "july-11-i-cost-constructed-july",
@@ -905,7 +1110,8 @@
       "story": "",
       "mp3": "mp3/july-11-i-cost-constructed-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "11-I Cost Constructed.wav"
+      "sourceWav": "11-I Cost Constructed.wav",
+      "unpublished": false
     },
     {
       "id": "july-12-sleep-when-im-dead-july",
@@ -923,7 +1129,8 @@
       "story": "",
       "mp3": "mp3/july-12-sleep-when-im-dead-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "12-Sleep’s for the weak.wav"
+      "sourceWav": "12-Sleep’s for the weak.wav",
+      "unpublished": false
     },
     {
       "id": "july-13-i-love-state-july",
@@ -941,7 +1148,8 @@
       "story": "",
       "mp3": "mp3/july-13-i-love-state-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "13-I love State!.wav"
+      "sourceWav": "13-I love State!.wav",
+      "unpublished": false
     },
     {
       "id": "july-14-i-speak-state-july",
@@ -959,7 +1167,8 @@
       "story": "",
       "mp3": "mp3/july-14-i-speak-state-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "14-I Speak State.wav"
+      "sourceWav": "14-I Speak State.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-01-at-the-embassy",
@@ -977,7 +1186,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-01-at-the-embassy.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "01 - At the Embassy.wav"
+      "sourceWav": "01 - At the Embassy.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-02-clo",
@@ -995,7 +1205,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-02-clo.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "02 - CLO.wav"
+      "sourceWav": "02 - CLO.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-03-dto",
@@ -1013,7 +1224,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-03-dto.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "03 - DTO.wav"
+      "sourceWav": "03 - DTO.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-04-go-ask-the-posho",
@@ -1031,7 +1243,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-04-go-ask-the-posho.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "04 - Go Ask the POSHO.wav"
+      "sourceWav": "04 - Go Ask the POSHO.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-05-who-is-gso",
@@ -1049,7 +1262,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-05-who-is-gso.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "05 - Who is GSO_.wav"
+      "sourceWav": "05 - Who is GSO_.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-06-housing",
@@ -1067,7 +1281,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-06-housing.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "06 - Housing.wav"
+      "sourceWav": "06 - Housing.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-07-motorpool",
@@ -1085,7 +1300,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-07-motorpool.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "07 - MotorPool KM.wav"
+      "sourceWav": "07 - MotorPool KM.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-08-procurement",
@@ -1103,7 +1319,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-08-procurement.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "08 - Procurement.wav"
+      "sourceWav": "08 - Procurement.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-09-fmo",
@@ -1117,11 +1334,12 @@
       "style": "80's synth pop",
       "video": "",
       "youtubeUrl": "https://youtu.be/h465NHUpFEc?si=TLho9cHMK1VNN6TR",
-      "summary": "So who approves all the amazing ideas I have...and finances them?",
+      "summary": "So who approves all the amazing ideas I have...and finances them? Massive shoutout to my FMO instructors for encouraging me to share these songs more widely!",
       "story": "",
       "mp3": "mp3/mission-essential-09-fmo.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "09 - FMO.wav"
+      "sourceWav": "09 - FMO.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-10-gso-or-facilities-2020",
@@ -1139,7 +1357,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-10-gso-or-facilities-2020.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "10 - GSO or Facilities (2020).wav"
+      "sourceWav": "10 - GSO or Facilities (2020).wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-11-warehouse-or-facilities",
@@ -1157,7 +1376,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-11-warehouse-or-facilities.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "11 - Warehouse or Facilities.wav"
+      "sourceWav": "11 - Warehouse or Facilities.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-12-visitors-and-conferences",
@@ -1175,7 +1395,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-12-visitors-and-conferences.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "12 - Visitors and Conferences.wav"
+      "sourceWav": "12 - Visitors and Conferences.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-13-shipping-and-customs",
@@ -1193,7 +1414,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-13-shipping-and-customs.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "13 - Shipping & Customs.wav"
+      "sourceWav": "13 - Shipping & Customs.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-14-travel",
@@ -1211,7 +1433,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-14-travel.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "14 - Travel office.wav"
+      "sourceWav": "14 - Travel office.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-15-travel-or-transport",
@@ -1229,7 +1452,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-15-travel-or-transport.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "15 - Transport or Travel.wav"
+      "sourceWav": "15 - Transport or Travel.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-16-goaskallowances",
@@ -1247,7 +1471,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-16-goaskallowances.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "16 - GoAskAllowances.wav"
+      "sourceWav": "16 - GoAskAllowances.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-17-we-see-you",
@@ -1265,7 +1490,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-17-we-see-you.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "16 - We See You.wav"
+      "sourceWav": "16 - We See You.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-18-privacyhelp",
@@ -1283,7 +1509,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-18-privacyhelp.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "17 - PrivacyHelp.wav"
+      "sourceWav": "17 - PrivacyHelp.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-19-mgt",
@@ -1301,7 +1528,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-19-mgt.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "19 - MGT.wav"
+      "sourceWav": "19 - MGT.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-20-dip-notes-been-served",
@@ -1319,7 +1547,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-20-dip-notes-been-served.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "20 - Outro - dip Note's been served.wav"
+      "sourceWav": "20 - Outro - dip Note's been served.wav",
+      "unpublished": false
     },
     {
       "id": "sept-01-culture-shock-sept",
@@ -1337,7 +1566,8 @@
       "story": "",
       "mp3": "mp3/sept-01-culture-shock-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "01-Culture Shock.wav"
+      "sourceWav": "01-Culture Shock.wav",
+      "unpublished": false
     },
     {
       "id": "sept-02-reconsidering-priorities-sept",
@@ -1355,7 +1585,8 @@
       "story": "",
       "mp3": "mp3/sept-02-reconsidering-priorities-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "02-Reconsidering Priorities.wav"
+      "sourceWav": "02-Reconsidering Priorities.wav",
+      "unpublished": false
     },
     {
       "id": "sept-03-dont-be-an-exception-sept",
@@ -1373,7 +1604,8 @@
       "story": "",
       "mp3": "mp3/sept-03-dont-be-an-exception-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "03-Don't be an exception.wav"
+      "sourceWav": "03-Don't be an exception.wav",
+      "unpublished": false
     },
     {
       "id": "sept-04-the-solution-i-fear-sept",
@@ -1391,7 +1623,8 @@
       "story": "",
       "mp3": "mp3/sept-04-the-solution-i-fear-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "04-The Solution I Fear.wav"
+      "sourceWav": "04-The Solution I Fear.wav",
+      "unpublished": false
     },
     {
       "id": "sept-05-cables-crossed-sept",
@@ -1409,7 +1642,8 @@
       "story": "",
       "mp3": "mp3/sept-05-cables-crossed-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "05-Cables Crossed.wav"
+      "sourceWav": "05-Cables Crossed.wav",
+      "unpublished": false
     },
     {
       "id": "sept-06-waiting-on-a-handshake-sept",
@@ -1427,7 +1661,8 @@
       "story": "",
       "mp3": "mp3/sept-06-waiting-on-a-handshake-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "06-Waiting On A Handshake ft Walt Houze.wav"
+      "sourceWav": "06-Waiting On A Handshake ft Walt Houze.wav",
+      "unpublished": false
     },
     {
       "id": "sept-07-come-to-my-window-sept",
@@ -1445,7 +1680,8 @@
       "story": "",
       "mp3": "mp3/sept-07-come-to-my-window-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "07-Come To My Window.wav"
+      "sourceWav": "07-Come To My Window.wav",
+      "unpublished": false
     },
     {
       "id": "sept-08-msg-sept",
@@ -1463,7 +1699,8 @@
       "story": "",
       "mp3": "mp3/sept-08-msg-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "08 - MSG.wav"
+      "sourceWav": "08 - MSG.wav",
+      "unpublished": false
     },
     {
       "id": "sept-09-im-sensitive-but-unclassified-sept",
@@ -1481,7 +1718,8 @@
       "story": "",
       "mp3": "mp3/sept-09-im-sensitive-but-unclassified-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "09-I'm Sensitive (But Unclassified) ft Helen.wav"
+      "sourceWav": "09-I'm Sensitive (But Unclassified) ft Helen.wav",
+      "unpublished": false
     },
     {
       "id": "sept-10-ive-got-questions-sept",
@@ -1499,7 +1737,8 @@
       "story": "",
       "mp3": "mp3/sept-10-ive-got-questions-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "10 - I've Got Questions.wav"
+      "sourceWav": "10 - I've Got Questions.wav",
+      "unpublished": false
     },
     {
       "id": "sept-11-not-worth-meeting-sept",
@@ -1517,7 +1756,8 @@
       "story": "",
       "mp3": "mp3/sept-11-not-worth-meeting-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "11-Are You Worth Meeting ft Shawn Curtis.wav"
+      "sourceWav": "11-Are You Worth Meeting ft Shawn Curtis.wav",
+      "unpublished": false
     },
     {
       "id": "sept-12-imposter-syndrome-sept",
@@ -1535,7 +1775,8 @@
       "story": "",
       "mp3": "mp3/sept-12-imposter-syndrome-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "12 - Imposter Syndrome.wav"
+      "sourceWav": "12 - Imposter Syndrome.wav",
+      "unpublished": false
     },
     {
       "id": "sept-13-bridge-im-not-a-chameleon-sept",
@@ -1553,7 +1794,8 @@
       "story": "",
       "mp3": "mp3/sept-13-bridge-im-not-a-chameleon-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "13-Bridge (Not a Chameleon).wav"
+      "sourceWav": "13-Bridge (Not a Chameleon).wav",
+      "unpublished": false
     },
     {
       "id": "nov-01-whats-normal",
@@ -1571,7 +1813,8 @@
       "story": "",
       "mp3": "mp3/nov-01-whats-normal.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "what's normal_.wav"
+      "sourceWav": "what's normal_.wav",
+      "unpublished": false
     },
     {
       "id": "nov-02-give-me-a-moment",
@@ -1585,11 +1828,12 @@
       "style": "Gritty confession that I'm not ok, but I will be if you give me a moment, and I don't need suggestions, just some time",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=bopU8e55GyA&si=hX-wQYH7mMv-wvKY&drli=1",
-      "summary": "When asked if they were ok with something difficult that had just happened, someone I admire deeply said \"I will be\" as they walked away",
+      "summary": "When asked if they were ok with something difficult that had just happened, someone I admire deeply said \"I will be\" as they walked away. More general songs 😐",
       "story": "",
       "mp3": "mp3/nov-02-give-me-a-moment.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "01-Give Me a Moment.wav"
+      "sourceWav": "01-Give Me a Moment.wav",
+      "unpublished": false
     },
     {
       "id": "nov-03-just-acting",
@@ -1607,7 +1851,8 @@
       "story": "",
       "mp3": "mp3/nov-03-just-acting.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "02-Just Acting ft Ty Hardy.wav"
+      "sourceWav": "02-Just Acting ft Ty Hardy.wav",
+      "unpublished": false
     },
     {
       "id": "nov-04-im-so-impressed",
@@ -1625,7 +1870,8 @@
       "story": "",
       "mp3": "mp3/nov-04-im-so-impressed.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "04-I'm So Impressed.wav"
+      "sourceWav": "04-I'm So Impressed.wav",
+      "unpublished": false
     },
     {
       "id": "nov-05-almost-every-day",
@@ -1643,7 +1889,8 @@
       "story": "",
       "mp3": "mp3/nov-05-almost-every-day.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "03-Almost Every Day (Walt).wav"
+      "sourceWav": "03-Almost Every Day (Walt).wav",
+      "unpublished": false
     },
     {
       "id": "nov-06-yeah-i-wanna",
@@ -1661,7 +1908,8 @@
       "story": "",
       "mp3": "mp3/nov-06-yeah-i-wanna.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "05-Yeah, I Wanna (NOV).wav"
+      "sourceWav": "05-Yeah, I Wanna (NOV).wav",
+      "unpublished": false
     },
     {
       "id": "nov-07-bugs",
@@ -1679,7 +1927,8 @@
       "story": "",
       "mp3": "mp3/nov-07-bugs.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "06-Bugs ft Trey Withers.wav"
+      "sourceWav": "06-Bugs ft Trey Withers.wav",
+      "unpublished": false
     },
     {
       "id": "nov-08-coco-with-donuts",
@@ -1697,7 +1946,8 @@
       "story": "",
       "mp3": "mp3/nov-08-coco-with-donuts.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "07-Coco with Donuts.wav"
+      "sourceWav": "07-Coco with Donuts.wav",
+      "unpublished": false
     },
     {
       "id": "nov-09-where-im-at",
@@ -1715,7 +1965,8 @@
       "story": "",
       "mp3": "mp3/nov-09-where-im-at.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "Where I'm At.wav"
+      "sourceWav": "Where I'm At.wav",
+      "unpublished": false
     },
     {
       "id": "nov-10-i-wouldnt-change-it",
@@ -1733,7 +1984,8 @@
       "story": "",
       "mp3": "mp3/nov-10-i-wouldnt-change-it.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "I Wouldn't Change It (1).wav"
+      "sourceWav": "I Wouldn't Change It (1).wav",
+      "unpublished": false
     },
     {
       "id": "nov-11-remember-me-im-a-diplomat",
@@ -1751,7 +2003,8 @@
       "story": "",
       "mp3": "mp3/nov-11-remember-me-im-a-diplomat.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "08-Remember Me (I'm a Diplomat).wav"
+      "sourceWav": "08-Remember Me (I'm a Diplomat).wav",
+      "unpublished": false
     },
     {
       "id": "nov-12-embassy-life-my-f-s-life",
@@ -1769,7 +2022,8 @@
       "story": "",
       "mp3": "mp3/nov-12-embassy-life-my-f-s-life.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "09-Embassy Life (My F.S. Life).wav"
+      "sourceWav": "09-Embassy Life (My F.S. Life).wav",
+      "unpublished": false
     },
     {
       "id": "nov-13-maybe-i-am-a-chameleon",
@@ -1787,7 +2041,788 @@
       "story": "",
       "mp3": "mp3/nov-13-maybe-i-am-a-chameleon.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "10-Outro (Maybe I am a Chameleon).wav"
+      "sourceWav": "10-Outro (Maybe I am a Chameleon).wav",
+      "unpublished": false
+    },
+    {
+      "id": "uab-01-forestry-legion",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 1,
+      "title": "Forestry Legion",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "[Me] 😁 [You] 🤔🤷‍♂️",
+      "story": "I still don't have a great way to answer this question the first time someone asks. So much depends on who's asking and my guess of how familiar they may be with the Foreign Service. Often I default to saying I work at the Embassy, but in invariably leads to more questions...",
+      "mp3": "mp3/uab-01-forestry-legion.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-02-international-bureacrat",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 2,
+      "title": "International Bureacrat",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "Management Coned Foreign Service Officer Generalist, technically",
+      "story": "My job is not entirely internal and I do interact with the local government officials on some matters, however the main focus of what I do is managing all the support we provide to everyone at the embassy with an external facing mission. If they weren't there, there'd be no reason for me to be.",
+      "mp3": "mp3/uab-02-international-bureacrat.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-03-diplomacy",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 3,
+      "title": "Diplomacy",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "Someone has to keep everyone from fighting",
+      "story": "\"A diplomat is a person who can tell you to go to hell in such a way that you actually look forward to the trip.\" - Popularized by American writer Caskie Stinnett. NOT Winston Churchill apparantly.",
+      "mp3": "mp3/uab-03-diplomacy.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-04-tower-of-babel",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 4,
+      "title": "Tower of Babel",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "Maybe too soon",
+      "story": "Events can resembled circuses during planning and then be executed flawlessly, and they can be exhausting.",
+      "mp3": "mp3/uab-04-tower-of-babel.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-05-go-america-do-what",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 5,
+      "title": "Go America Do What",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "Simple opening line...",
+      "story": "...that leads to infinite interesting interviews, and some crazy tales as well.",
+      "mp3": "mp3/uab-05-go-america-do-what.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-06-imposter-syndrom-ty-remix",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 6,
+      "title": "Imposter Syndrom (Ty Remix)",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "[Darker Remix]",
+      "story": "I think I like this version better as I ultimately don't like wallowing too long and feel like this has a stronger finish to it. But the acoustic version fit the album better at that time. I originally wrote it thinking about a fellow classmate who had a ton of experience and was amazingly poised to be a great foreign service officer, but confided they felt like an imposter since they didn't have what they thought of as the \"typical\" background. I didn't understand very well at the time, or relate to the feeling, until I was asked to fill a role I felt completely unqualified for surrounded by people FAR more experienced, and now it's become a lot more relateable to me personally.",
+      "mp3": "mp3/uab-06-imposter-syndrom-ty-remix.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-07-worth-the-price",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 7,
+      "title": "Worth the Price?",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "It seems whenever I'm alone, especially when traveling alone, the songs lean more introspective. That was certainly the case on this one where I was taking a slower cheaper option to get somewhere on a train and could look around and see more than clouds outside a plane window. It also came on the end of multiple trips where I would have preferred to be home rather than traveling alone again.",
+      "mp3": "mp3/uab-07-worth-the-price.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-08-you-can-love-a-mountain",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 8,
+      "title": "You Can Love a Mountain",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "Not my quote, reshared at a conference",
+      "story": "Candidate for the initial onboarding class to appropriately set expectations",
+      "mp3": "mp3/uab-08-you-can-love-a-mountain.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-09-3-point-25",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 9,
+      "title": "3 point 25",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "2027 EER update",
+      "story": "Never a dull moment as we power through some long needed changes",
+      "mp3": "mp3/uab-09-3-point-25.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-10-a-little-more-help",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 10,
+      "title": "A Little More Help",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "by request",
+      "story": "Arose from an email exchange after which a colleague flippantly joked I should write a song about it.",
+      "mp3": "mp3/uab-10-a-little-more-help.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-11-5-01-im-done",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 11,
+      "title": "5:01 (I'm done)",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "Perhaps aspirational, but we all gotta have goals, right?",
+      "story": "Work/life balance has varied widely across different positions I've held. At one post this literally was me to the point when I stepped into my boss's office at 5:02 to ask a question one day their immediate response was \"What are you still doing here?\"",
+      "mp3": "mp3/uab-11-5-01-im-done.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-12-whats-a-vacation",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 12,
+      "title": "What's a Vacation?",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "100% real",
+      "story": "Daughter listening said \"Oh, that's sad\" and then \"oh, was that when we went to [X]?\" so must have nailed it 🫤",
+      "mp3": "mp3/uab-12-whats-a-vacation.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-13-please-dont-call-me",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 13,
+      "title": "Please Don't Call Me",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "My new OOO",
+      "story": "",
+      "mp3": "mp3/uab-13-please-dont-call-me.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-14-silent-departure",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 14,
+      "title": "Silent Departure",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "More than once",
+      "story": "I'm not sure I'll change, but I'm at least thinking about it now",
+      "mp3": "mp3/uab-14-silent-departure.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-15-sleepwalking",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 15,
+      "title": "Sleepwalking",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "Still working on it and trying to decide how many songs to possibly break it into as I have too many thoughts on this one still coming up when I listen",
+      "mp3": "mp3/uab-15-sleepwalking.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-16-waking-up",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 16,
+      "title": "Waking Up",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "2020 lyrics still debating how I feel about the final song",
+      "mp3": "mp3/uab-16-waking-up.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-17-best-laid-plans",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 17,
+      "title": "Best Laid Plans",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "The extent of my plans that exist in a spreadsheet somewhere and then are never touched is embarrasing",
+      "mp3": "mp3/uab-17-best-laid-plans.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-18-breaking-free",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 18,
+      "title": "Breaking Free",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "2020 lyrics still debating how I feel about the final song",
+      "mp3": "mp3/uab-18-breaking-free.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-19-better-than-this",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 19,
+      "title": "Better Than This",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "2021 lyrics still debating how I feel about the final song",
+      "mp3": "mp3/uab-19-better-than-this.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-20-hey-you",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 20,
+      "title": "Hey You",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "2022 lyrics still debating how I feel about the final song",
+      "mp3": "mp3/uab-20-hey-you.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-21-20th-anniversary",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 21,
+      "title": "20th Anniversary",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "An earlier work during my \"write 7 minute long songs for photo slide shows\" era",
+      "mp3": "mp3/uab-21-20th-anniversary.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-22-analee",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 22,
+      "title": "Analee",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "I scratched this one out on a notepad while driving as I'd pull up to a stop and write down the lines going through my head.",
+      "mp3": "mp3/uab-22-analee.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-23-stuck-like-glue",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 23,
+      "title": "Stuck Like Glue",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/uab-23-stuck-like-glue.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-24-my-whole-world",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 24,
+      "title": "My Whole World",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/uab-24-my-whole-world.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-25-goodbye-i-love-you",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 25,
+      "title": "Goodbye, I Love You",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/uab-25-goodbye-i-love-you.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-26-my-dear-girl",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 26,
+      "title": "My dear girl",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/uab-26-my-dear-girl.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-27-simple-questions",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 27,
+      "title": "Simple Questions",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "I'm sorry if you've ever asked me",
+      "story": "I still don't know how to answer these. It is so dependent on who is asking. Sometimes it's s simple response, often it's a hesitation on my part that I'm sure is strange for someone expecting me to know the answer to something like \"oh, where are you from\" and I look like a deer in headlights. This is what's going through my head each time someone asks one of these \"simple questions\" that I assume most people don't think about because they have more straightforward answers than I do. Maybe it's just part of the Diplomat curse of always overanalyzing things and I need to just pick something and stick with it. But it's hard for me NOT to give what I consider a complete answer.",
+      "mp3": "mp3/uab-27-simple-questions.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-28-are-we-hiding",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 28,
+      "title": "Are We Hiding?",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "I'm so guilty of this",
+      "story": "This is entirely self-incriminating in any judgement",
+      "mp3": "mp3/uab-28-are-we-hiding.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-29-i-remember-the-90s",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 29,
+      "title": "I Remember the 90's",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "Perhaps never done",
+      "story": "Every time I listen to this I think of another arist or song I want to add, and maybe this will never be done if that's the case. I have really fond memories of music from the 90's and lyrics always seemed to be burned in my brain and resurface when someone would say something to trigger a phrase and make me smile. I'm usually able to contain myself from completing a song lyric someone has inadvertantly started, and that's problably kept me from being a total outcast at parties. So that could be the slight smile you saw creep across my face though if everyone is chatting away and I'm silently reminiscing about where I was and what I was doing when I first heard that line in a song.",
+      "mp3": "mp3/uab-29-i-remember-the-90s.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-30-icass-reform",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 30,
+      "title": "ICASS reform",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "From a presentation in class",
+      "mp3": "mp3/uab-30-icass-reform.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "jpete-31-the-stadium",
+      "album": "jpete",
+      "albumTitle": "Alexa, Volume 10",
+      "trackNumber": 31,
+      "title": "The Stadium",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-31-the-stadium.mp3",
+      "cover": "covers/Alexa.jpg",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
+    },
+    {
+      "id": "jpete-32-astral",
+      "album": "jpete",
+      "albumTitle": "Alexa, Volume 10",
+      "trackNumber": 32,
+      "title": "Astral",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-32-astral.mp3",
+      "cover": "covers/Alexa.jpg",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
+    },
+    {
+      "id": "jpete-33-conveyor-belt",
+      "album": "jpete",
+      "albumTitle": "Alexa, Volume 10",
+      "trackNumber": 33,
+      "title": "Conveyor Belt",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-33-conveyor-belt.mp3",
+      "cover": "covers/Alexa.jpg",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
+    },
+    {
+      "id": "jpete-34-waiting-room",
+      "album": "jpete",
+      "albumTitle": "Alexa, Volume 10",
+      "trackNumber": 34,
+      "title": "Waiting Room",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-34-waiting-room.mp3",
+      "cover": "covers/Alexa.jpg",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
+    },
+    {
+      "id": "jpete-35-twilight-stroll",
+      "album": "jpete",
+      "albumTitle": "Alexa, Volume 10",
+      "trackNumber": 35,
+      "title": "Twilight Stroll",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-35-twilight-stroll.mp3",
+      "cover": "covers/Alexa.jpg",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
+    },
+    {
+      "id": "jpete-36-toy-shop",
+      "album": "jpete",
+      "albumTitle": "Alexa, Volume 10",
+      "trackNumber": 36,
+      "title": "Toy Shop",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-36-toy-shop.mp3",
+      "cover": "covers/Alexa.jpg",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
+    },
+    {
+      "id": "jpete-38-deep",
+      "album": "jpete",
+      "albumTitle": "J:PETE (GarageBand LoFi)",
+      "trackNumber": 38,
+      "title": "Deep",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-38-deep.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
+    },
+    {
+      "id": "jpete-39-quarantine",
+      "album": "jpete",
+      "albumTitle": "J:PETE (GarageBand LoFi)",
+      "trackNumber": 39,
+      "title": "Quarantine",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-39-quarantine.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
+    },
+    {
+      "id": "jpete-40-split",
+      "album": "jpete",
+      "albumTitle": "J:PETE (GarageBand LoFi)",
+      "trackNumber": 40,
+      "title": "Split",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-40-split.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
     }
   ]
 }

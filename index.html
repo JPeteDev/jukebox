@@ -40,620 +40,284 @@
     a { color: var(--brass-light); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 20px 18px 64px;
-    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 18px 64px; }
 
     /* Header */
     .site-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px 20px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 10px 20px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
     }
     .brand {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      margin: 0;
-      color: var(--cream);
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem); font-weight: 700; margin: 0; color: var(--cream);
+      user-select: none;
     }
-    .brand span { color: var(--brass); }
-    .tagline {
-      margin: 2px 0 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-    .header-meta {
-      font-size: 0.8rem;
-      color: var(--subtle);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
+    .brand span { color: var(--brass); cursor: default; }
+    .tagline { margin: 2px 0 0; color: var(--muted); font-size: 0.94rem; }
+    .header-meta { font-size: 0.8rem; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.08em; }
 
     /* Guide DJ Strip */
     .dj-strip {
       background: linear-gradient(135deg, rgba(212,162,89,0.12), rgba(36,28,23,0.92));
       border: 1px solid rgba(212, 162, 89, 0.3);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 22px;
+      border-radius: var(--radius); padding: 16px 18px; margin-bottom: 18px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.25);
     }
-    .dj-header {
+    .dj-title {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--brass-light); font-weight: 700; margin-bottom: 6px;
+    }
+    .dj-prompt { margin: 0 0 12px; font-size: 0.94rem; color: var(--cream); }
+    .dj-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dj-pill {
+      appearance: none; border: 1px solid var(--border); background: var(--bg-elev);
+      color: var(--cream); padding: 8px 13px; border-radius: 999px; font-size: 0.84rem;
+      font-weight: 500; cursor: pointer; transition: all 0.16s ease;
+    }
+    .dj-pill:hover { border-color: var(--brass); background: var(--card-hover); transform: translateY(-1px); }
+    .dj-pill.active { background: var(--brass); color: #16110d; border-color: var(--brass-light); font-weight: 600; }
+    .dj-pill.secret { border-style: dashed; border-color: rgba(232,190,122,0.55); }
+
+    /* Collapsible Panels (Browse & Search, Stats) */
+    details.panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    details.panel summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--brass-light);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
+      user-select: none;
     }
-    .dj-title {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--brass-light);
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    details.panel summary::-webkit-details-marker { display: none; }
+    details.panel summary:hover { background: var(--card); }
+    .panel-body { padding: 4px 18px 18px; border-top: 1px solid var(--border); }
+
+    .search-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+    .search-input {
+      flex: 1 1 260px; background: var(--card); border: 1px solid var(--border);
+      color: var(--cream); padding: 10px 14px; border-radius: 10px; font-size: 0.92rem;
+      outline: none;
     }
-    .dj-prompt {
-      margin: 0 0 12px;
-      font-size: 0.96rem;
-      color: var(--cream);
+    .search-input:focus { border-color: var(--brass); }
+    .search-results {
+      max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
     }
-    .dj-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .sr-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 9px 12px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; cursor: pointer; transition: border-color 0.14s ease;
     }
-    .dj-pill {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
-      color: var(--cream);
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .dj-pill:hover {
-      border-color: var(--brass);
-      background: var(--card-hover);
-      transform: translateY(-1px);
-    }
-    .dj-pill.active {
-      background: var(--brass);
-      color: #16110d;
-      border-color: var(--brass-light);
-      font-weight: 600;
+    .sr-item:hover { border-color: var(--brass); }
+    .sr-title { font-size: 0.9rem; font-weight: 600; color: var(--cream); }
+    .sr-sub { font-size: 0.78rem; color: var(--muted); }
+    .sr-badge {
+      font-size: 0.7rem; padding: 3px 8px; border-radius: 999px;
+      background: var(--brass-dim); color: var(--brass-light); border: 1px solid rgba(212,162,89,0.35);
+      white-space: nowrap;
     }
 
-    /* Now Playing Two-Column Card */
+    /* Now Playing Card */
     .now-playing {
-      display: grid;
-      grid-template-columns: minmax(250px, 340px) 1fr;
-      gap: 26px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: calc(var(--radius) + 4px);
-      padding: 24px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
+      display: grid; grid-template-columns: minmax(250px, 340px) 1fr; gap: 26px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 4px); padding: 24px;
+      box-shadow: var(--shadow); margin-bottom: 22px;
     }
     @media (max-width: 780px) {
-      .now-playing {
-        grid-template-columns: 1fr;
-        padding: 18px;
-        gap: 18px;
-      }
+      .now-playing { grid-template-columns: 1fr; padding: 18px; gap: 18px; }
     }
-
     .cover-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 14px;
-      overflow: hidden;
-      background: linear-gradient(145deg, #2d2219, #130f0c);
-      border: 1px solid var(--border);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 14px;
+      overflow: hidden; background: linear-gradient(145deg, #2d2219, #130f0c);
+      border: 1px solid var(--border); box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      display: flex; align-items: center; justify-content: center;
     }
-    .cover-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .cover-fallback {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 20px;
       background:
         radial-gradient(circle at center, rgba(212,162,89,0.22) 0 14%, transparent 15%),
         repeating-radial-gradient(circle at center, #261e18 0 6px, #1a1410 6px 12px);
     }
     .cover-fallback .fb-album {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.25rem;
-      color: var(--brass-light);
-      font-weight: 700;
-      margin-bottom: 6px;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+      font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem;
+      color: var(--brass-light); font-weight: 700; margin-bottom: 6px;
     }
-    .cover-fallback .fb-sub {
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
+    .cover-fallback .fb-sub { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
-    .np-right {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-width: 0;
-    }
+    .np-right { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
     .np-kicker {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--brass);
-      font-weight: 600;
-      margin-bottom: 4px;
+      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--brass); font-weight: 600; margin-bottom: 4px;
     }
     .np-title {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
-      line-height: 1.18;
-      margin: 0 0 8px;
-      color: var(--cream);
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem); line-height: 1.18; margin: 0 0 8px;
     }
-    .np-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .np-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .chip {
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      color: var(--muted);
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+      background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted);
     }
-    .chip.gold {
-      background: var(--brass-dim);
-      border-color: rgba(212,162,89,0.4);
-      color: var(--brass-light);
-    }
+    .chip.gold { background: var(--brass-dim); border-color: rgba(212,162,89,0.4); color: var(--brass-light); }
 
-    /* Audio & Transport */
     .player-box {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 14px;
     }
-    audio {
-      width: 100%;
-      height: 40px;
-      margin-bottom: 10px;
-      border-radius: 8px;
-      filter: sepia(22%) saturate(90%) brightness(95%);
-    }
+    audio { width: 100%; height: 40px; margin-bottom: 10px; border-radius: 8px; filter: sepia(22%) saturate(90%) brightness(95%); }
     .audio-notice {
-      display: none;
-      font-size: 0.78rem;
-      color: var(--brass-light);
-      background: var(--brass-dim);
-      border: 1px solid rgba(212,162,89,0.28);
-      padding: 7px 10px;
-      border-radius: 8px;
-      margin-bottom: 10px;
+      display: none; font-size: 0.78rem; color: var(--brass-light); background: var(--brass-dim);
+      border: 1px solid rgba(212,162,89,0.28); padding: 7px 10px; border-radius: 8px; margin-bottom: 10px;
     }
     .audio-notice.visible { display: block; }
 
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .controls-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--cream);
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-      text-decoration: none;
+      appearance: none; border: 1px solid var(--border); background: var(--card); color: var(--cream);
+      padding: 8px 13px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.15s ease; text-decoration: none;
     }
-    .btn:hover {
-      background: var(--card-hover);
-      border-color: var(--brass);
-      text-decoration: none;
-    }
-    .btn.primary {
-      background: var(--brass);
-      color: #16110d;
-      border-color: var(--brass-light);
-    }
-    .btn.primary:hover {
-      background: var(--brass-light);
-    }
-    .btn.sm {
-      padding: 6px 10px;
-      font-size: 0.78rem;
-    }
+    .btn:hover { background: var(--card-hover); border-color: var(--brass); text-decoration: none; }
+    .btn.primary { background: var(--brass); color: #16110d; border-color: var(--brass-light); }
+    .btn.primary:hover { background: var(--brass-light); }
+    .btn.sm { padding: 6px 10px; font-size: 0.77rem; }
+    .btn.locked { opacity: 0.55; cursor: not-allowed; }
 
-    /* Descriptions */
-    .desc-block {
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-      margin-top: 4px;
-      font-size: 0.91rem;
-      color: var(--cream);
-    }
-    .desc-label {
-      font-size: 0.73rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--subtle);
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
+    /* Secret trigger inside prose — completely seamless */
+    .egg-trigger { cursor: pointer; display: inline; }
+    .egg-trigger:hover { color: var(--brass-light); }
+
+    .desc-block { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px; font-size: 0.91rem; }
+    .desc-label { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--subtle); font-weight: 700; margin-bottom: 4px; }
     .song-summary { margin: 0 0 8px; color: var(--cream); }
     .song-style { margin: 0 0 10px; font-size: 0.84rem; color: var(--muted); font-style: italic; }
     .playlist-desc {
-      background: rgba(20, 16, 13, 0.55);
-      border-left: 3px solid var(--brass);
-      padding: 10px 12px;
-      border-radius: 0 10px 10px 0;
-      font-size: 0.86rem;
-      color: var(--muted);
+      background: rgba(20, 16, 13, 0.55); border-left: 3px solid var(--brass);
+      padding: 10px 12px; border-radius: 0 10px 10px 0; font-size: 0.86rem; color: var(--muted);
     }
     .playlist-desc strong { color: var(--cream); }
     .expand-btn {
-      background: none;
-      border: none;
-      color: var(--brass-light);
-      font-size: 0.8rem;
-      cursor: pointer;
-      padding: 4px 0 0;
-      font-weight: 600;
+      background: none; border: none; color: var(--brass-light); font-size: 0.8rem;
+      cursor: pointer; padding: 4px 0 0; font-weight: 600;
     }
-    .expand-btn:hover { text-decoration: underline; }
 
-    /* Profile Links Bar */
     .links-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
     }
-    .links-bar .lbl {
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--subtle);
-      margin-right: 4px;
-    }
+    .links-bar .lbl { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--subtle); margin-right: 4px; }
     .link-pill {
-      font-size: 0.79rem;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      color: var(--cream);
-      transition: all 0.15s ease;
+      font-size: 0.79rem; padding: 5px 11px; border-radius: 999px;
+      background: var(--bg-elev); border: 1px solid var(--border); color: var(--cream);
     }
-    .link-pill:hover {
-      border-color: var(--brass);
-      color: var(--brass-light);
-      text-decoration: none;
-    }
+    .link-pill:hover { border-color: var(--brass); color: var(--brass-light); text-decoration: none; }
 
-    /* Queue panel */
+    /* Queue */
     .queue-card {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 26px;
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 18px; margin-bottom: 22px;
     }
-    .queue-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .queue-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.15rem;
-      margin: 0;
-    }
-    .queue-list {
-      max-height: 290px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding-right: 4px;
-    }
+    .queue-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .queue-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.15rem; margin: 0; }
+    .queue-list { max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 4px; }
     .queue-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 11px;
-      border-radius: 10px;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: background 0.14s ease;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 11px; border-radius: 10px; cursor: pointer; border: 1px solid transparent;
     }
     .queue-item:hover { background: var(--card); }
-    .queue-item.active {
-      background: var(--brass-dim);
-      border-color: rgba(212,162,89,0.45);
-    }
-    .qi-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-    .qi-num {
-      font-size: 0.78rem;
-      color: var(--subtle);
-      width: 24px;
-      text-align: right;
-      flex-shrink: 0;
-    }
+    .queue-item.active { background: var(--brass-dim); border-color: rgba(212,162,89,0.45); }
+    .qi-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .qi-num { font-size: 0.78rem; color: var(--subtle); width: 24px; text-align: right; flex-shrink: 0; }
     .queue-item.active .qi-num { color: var(--brass-light); font-weight: 700; }
     .qi-text { min-width: 0; }
-    .qi-title {
-      font-size: 0.9rem;
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .qi-sub {
-      font-size: 0.76rem;
-      color: var(--subtle);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .qi-right {
-      font-size: 0.78rem;
-      color: var(--subtle);
-      flex-shrink: 0;
-    }
+    .qi-title { font-size: 0.9rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .qi-sub { font-size: 0.76rem; color: var(--subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .qi-right { font-size: 0.78rem; color: var(--subtle); flex-shrink: 0; }
 
     /* Toggle & Grid */
-    .browse-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .segmented {
-      display: inline-flex;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px;
-    }
+    .browse-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .segmented { display: inline-flex; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 999px; padding: 4px; }
     .seg-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 8px 20px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
+      appearance: none; border: none; background: transparent; color: var(--muted);
+      padding: 8px 20px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
     }
-    .seg-btn.active {
-      background: var(--brass);
-      color: #16110d;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 16px;
-    }
+    .seg-btn.active { background: var(--brass); color: #16110d; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
     .tile {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
-    .tile:hover {
-      transform: translateY(-2px);
-      border-color: var(--brass);
-      background: var(--card-hover);
-    }
-    .tile.active {
-      border-color: var(--brass-light);
-      box-shadow: 0 0 0 1px var(--brass-light);
-    }
+    .tile:hover { transform: translateY(-2px); border-color: var(--brass); background: var(--card-hover); }
+    .tile.active { border-color: var(--brass-light); box-shadow: 0 0 0 1px var(--brass-light); }
     .tile-cover {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #1a1410;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
+      background: #1a1410; position: relative; display: flex; align-items: center; justify-content: center;
     }
-    .tile-cover img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .tile-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .tile h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.12rem; margin: 0 0 5px; }
+    .tile p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+    .tile-foot { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; color: var(--brass-light); font-weight: 600; }
+
+    /* Stats grid */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .stat-val { font-size: 1.4rem; font-weight: 700; color: var(--brass-light); }
+    .stat-lbl { font-size: 0.76rem; color: var(--muted); }
+    .stat-note { font-size: 0.78rem; color: var(--subtle); margin-top: 8px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #2b211a; color: var(--brass-light); border: 1px solid rgba(212,162,89,0.6);
+      padding: 10px 18px; border-radius: 999px; font-size: 0.86rem; font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.6); opacity: 0; pointer-events: none;
+      transition: all 0.25s ease; z-index: 2000;
     }
-    .tile h3 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.12rem;
-      margin: 0 0 5px;
-      color: var(--cream);
-    }
-    .tile p {
-      margin: 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .tile-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--brass-light);
-      font-weight: 600;
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* End-of-Playlist Modal */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 8, 6, 0.78);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 1000;
+      position: fixed; inset: 0; background: rgba(10, 8, 6, 0.78); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 1000;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%;
-      max-width: 680px;
-      background: var(--card);
-      border: 1px solid rgba(212,162,89,0.5);
-      border-radius: 20px;
-      padding: 24px;
+      width: 100%; max-width: 680px; background: var(--card);
+      border: 1px solid rgba(212,162,89,0.5); border-radius: 20px; padding: 24px;
       box-shadow: 0 24px 64px rgba(0,0,0,0.65);
     }
-    .modal h2 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.65rem;
-      margin: 0 0 6px;
-      color: var(--brass-light);
-    }
-    .modal-sub {
-      margin: 0 0 18px;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-    .rec-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    @media (max-width: 560px) {
-      .rec-grid { grid-template-columns: 1fr; }
-    }
+    .modal h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.65rem; margin: 0 0 6px; color: var(--brass-light); }
+    .modal-sub { margin: 0 0 18px; font-size: 0.92rem; color: var(--muted); }
+    .rec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 560px) { .rec-grid { grid-template-columns: 1fr; } }
     .rec-card {
-      text-align: left;
-      appearance: none;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      color: var(--cream);
-      cursor: pointer;
-      transition: all 0.15s ease;
+      text-align: left; appearance: none; background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; color: var(--cream); cursor: pointer;
     }
-    .rec-card:hover {
-      border-color: var(--brass-light);
-      background: var(--card-hover);
-      transform: translateY(-1px);
-    }
-    .rec-prompt {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--brass-light);
-      margin-bottom: 4px;
-    }
-    .rec-name {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.02rem;
-      margin-bottom: 4px;
-    }
-    .rec-desc {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 10px;
-    }
+    .rec-card:hover { border-color: var(--brass-light); background: var(--card-hover); }
+    .rec-prompt { font-size: 0.95rem; font-weight: 700; color: var(--brass-light); margin-bottom: 4px; }
+    .rec-name { font-family: 'Playfair Display', Georgia, serif; font-size: 1.02rem; margin-bottom: 4px; }
+    .rec-desc { font-size: 0.8rem; color: var(--muted); }
+    .modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
 
     footer {
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--subtle);
-      margin-top: 32px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+      text-align: center; font-size: 0.8rem; color: var(--subtle);
+      margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border);
     }
   </style>
 </head>
@@ -661,20 +325,33 @@
   <div class="container">
     <header class="site-header">
       <div>
-        <h1 class="brand">Embassy Life <span>Jukebox</span></h1>
-        <p class="tagline" id="site-tagline">Songs from inside the diplomatic life — honest, weird, bureaucratic, and occasionally joyful.</p>
+        <h1 class="brand">Embassy Life <span id="brand-jukebox" title="Embassy Life Jukebox">Jukebox</span></h1>
+        <p class="tagline" id="site-tagline"></p>
       </div>
-      <div class="header-meta" id="header-meta">5 Albums • 75 Tracks • 9 Playlists</div>
+      <div class="header-meta" id="header-meta"></div>
     </header>
 
-    <!-- Audience / Mood Tap-Through Guide DJ -->
+    <!-- Lounge DJ Guide -->
     <section class="dj-strip" aria-label="Guide DJ">
-      <div class="dj-header">
-        <div class="dj-title">🎙️ Lounge DJ Guide — Start Here</div>
-      </div>
-      <p class="dj-prompt" id="dj-prompt">Not sure where to drop the needle? Pick the mood that fits today:</p>
+      <div class="dj-title">🎙️ Lounge DJ Guide — Start Here</div>
+      <p class="dj-prompt">Not sure where to drop the needle? Pick the mood that fits today:</p>
       <div class="dj-pills" id="dj-pills"></div>
     </section>
+
+    <!-- Collapsible Browse & Search Widget (collapsed by default) -->
+    <details class="panel" id="search-panel">
+      <summary>
+        <span>🔍 Browse &amp; Search Songs, Descriptions &amp; Playlists</span>
+        <span style="font-size:0.78rem;color:var(--muted);">Click to expand</span>
+      </summary>
+      <div class="panel-body">
+        <div class="search-row">
+          <input type="search" id="search-input" class="search-input" placeholder="Search titles, descriptions, styles, singers, or playlists..." />
+          <button type="button" class="btn sm" id="btn-clear-search">Clear</button>
+        </div>
+        <div class="search-results" id="search-results"></div>
+      </div>
+    </details>
 
     <!-- Two-Column Now Playing Card -->
     <section class="now-playing" aria-label="Now Playing">
@@ -694,7 +371,7 @@
 
           <div class="player-box">
             <div class="audio-notice" id="audio-notice">
-              Audio file not found at this path yet — once MP3s are uploaded to <code>mp3/</code> on GitHub Pages, playback and downloads work automatically.
+              Audio file not found at this path yet — once uploaded to <code>mp3/</code> on GitHub Pages, playback and downloads work automatically.
             </div>
             <audio id="audio-player" controls preload="metadata"></audio>
             <div class="controls-row">
@@ -705,7 +382,8 @@
                 <button class="btn sm" id="btn-shuffle" type="button">🔀 Shuffle: Off</button>
               </div>
               <div class="btn-group">
-                <a class="btn sm" id="btn-download" href="#" download>⬇ Download MP3</a>
+                <a class="btn sm" id="btn-download" href="#" download>⬇ MP3</a>
+                <button class="btn sm" id="btn-share-song" type="button">🔗 Share Song</button>
                 <a class="btn sm" id="btn-yt" href="#" target="_blank" rel="noopener">▶ YouTube</a>
               </div>
             </div>
@@ -729,7 +407,8 @@
         <h3 class="queue-title" id="queue-title">Up Next</h3>
         <div class="btn-group">
           <span class="chip" id="queue-count">0 tracks</span>
-          <button class="btn sm" id="btn-test-end" type="button" title="Preview what pops up when a playlist finishes">Preview End-of-Playlist Popup</button>
+          <button class="btn sm" id="btn-share-playlist" type="button">🔗 Share Playlist</button>
+          <button class="btn sm" id="btn-test-end" type="button">Preview End Popup</button>
         </div>
       </div>
       <div class="queue-list" id="queue-list"></div>
@@ -747,12 +426,40 @@
       <div class="grid" id="browse-grid"></div>
     </section>
 
+    <!-- Collapsible Honest Stats Section (collapsed by default) -->
+    <details class="panel" id="stats-panel" style="margin-top:26px;">
+      <summary>
+        <span>📊 Listening &amp; Download Stats</span>
+        <span style="font-size:0.78rem;color:var(--muted);">Browser-local (configurable)</span>
+      </summary>
+      <div class="panel-body">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="stat-plays">0</div>
+            <div class="stat-lbl">Streams (this browser)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-downloads">0</div>
+            <div class="stat-lbl">Downloads (this browser)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-top-track">—</div>
+            <div class="stat-lbl">Most Played Track</div>
+          </div>
+        </div>
+        <div class="stat-note" id="stat-note">
+          Tracking locally in your browser via <code>localStorage</code>. To switch to global counts across all visitors, edit <code>STATS_CONFIG</code> near the top of <code>index.html</code> (supports <strong>GoatCounter</strong> or <strong>CounterAPI v1</strong> — no dead <code>countapi.xyz</code>).
+        </div>
+      </div>
+    </details>
+
     <footer>
-      Embassy Life Jukebox • Free MP3 streaming & downloads • Built for <strong>JPeteDev/Jukebox</strong>
+      Embassy Life Jukebox • Free MP3 streaming &amp; downloads • Built for <strong>JPeteDev/Jukebox</strong>
+      <span id="footer-egg" class="egg-trigger" title="© Jeremy Peterson"> · © 2026</span>
     </footer>
   </div>
 
-  <!-- End-of-Playlist 4 Random Recommendations Modal -->
+  <!-- End-of-Playlist Modal -->
   <div class="modal-backdrop" id="end-modal" role="dialog" aria-modal="true" aria-labelledby="end-modal-title">
     <div class="modal">
       <h2 id="end-modal-title">End of Playlist — What's Next?</h2>
@@ -765,17 +472,32 @@
     </div>
   </div>
 
+  <div class="toast" id="toast"></div>
+
   <script>
+    // =========================================================================
+    // OPTIONAL GLOBAL STATS HOOK (set provider to 'goatcounter' or 'counterapi')
+    // Leave provider as 'local' for honest browser-only tracking via localStorage.
+    // =========================================================================
+    const STATS_CONFIG = {
+      provider: 'local', // 'local' | 'goatcounter' | 'counterapi'
+      goatcounterUrl: '', // e.g. 'https://embassylife.goatcounter.com/count'
+      counterapiNamespace: '', // e.g. 'embassy-life-jukebox'
+    };
+
     const FALLBACK_DATA = {
   "meta": {
     "title": "Embassy Life Jukebox",
     "artist": "Jeremy Peterson (Embassy Life)",
     "tagline": "Songs from inside the diplomatic life — honest, weird, bureaucratic, and occasionally joyful.",
     "repo": "JPeteDev/Jukebox",
-    "generatedDate": "2026-12-19",
+    "version": "3.0",
+    "generatedDate": "2026-12-21",
     "totalAlbums": 5,
     "totalTracks": 75,
-    "totalPlaylists": 9
+    "totalUnpublishedTracks": 40,
+    "totalPlaylists": 9,
+    "totalHiddenPlaylists": 3
   },
   "links": {
     "spotify": "https://open.spotify.com/artist/3zRRkfnjNeurjYxfG54Tft",
@@ -812,7 +534,8 @@
         "origins-13-home-leave-this-is-america",
         "origins-14-remember-me-im-a-diplomat",
         "origins-15-end-or-begin"
-      ]
+      ],
+      "unpublished": false
     },
     {
       "id": "july",
@@ -837,7 +560,8 @@
         "july-12-sleep-when-im-dead-july",
         "july-13-i-love-state-july",
         "july-14-i-speak-state-july"
-      ]
+      ],
+      "unpublished": false
     },
     {
       "id": "mission-essential",
@@ -868,7 +592,8 @@
         "mission-essential-18-privacyhelp",
         "mission-essential-19-mgt",
         "mission-essential-20-dip-notes-been-served"
-      ]
+      ],
+      "unpublished": false
     },
     {
       "id": "sept",
@@ -892,7 +617,8 @@
         "sept-11-not-worth-meeting-sept",
         "sept-12-imposter-syndrome-sept",
         "sept-13-bridge-im-not-a-chameleon-sept"
-      ]
+      ],
+      "unpublished": false
     },
     {
       "id": "nov",
@@ -916,16 +642,83 @@
         "nov-11-remember-me-im-a-diplomat",
         "nov-12-embassy-life-my-f-s-life",
         "nov-13-maybe-i-am-a-chameleon"
-      ]
+      ],
+      "unpublished": false
+    },
+    {
+      "id": "uab",
+      "slug": "uab",
+      "title": "Unaccompanied Baggage (Bootlegs)",
+      "shortTitle": "UAB",
+      "cover": "covers/UAB.png",
+      "releaseOrder": 6,
+      "trackCount": 30,
+      "tracks": [
+        "uab-01-forestry-legion",
+        "uab-02-international-bureacrat",
+        "uab-03-diplomacy",
+        "uab-04-tower-of-babel",
+        "uab-05-go-america-do-what",
+        "uab-06-imposter-syndrom-ty-remix",
+        "uab-07-worth-the-price",
+        "uab-08-you-can-love-a-mountain",
+        "uab-09-3-point-25",
+        "uab-10-a-little-more-help",
+        "uab-11-5-01-im-done",
+        "uab-12-whats-a-vacation",
+        "uab-13-please-dont-call-me",
+        "uab-14-silent-departure",
+        "uab-15-sleepwalking",
+        "uab-16-waking-up",
+        "uab-17-best-laid-plans",
+        "uab-18-breaking-free",
+        "uab-19-better-than-this",
+        "uab-20-hey-you",
+        "uab-21-20th-anniversary",
+        "uab-22-analee",
+        "uab-23-stuck-like-glue",
+        "uab-24-my-whole-world",
+        "uab-25-goodbye-i-love-you",
+        "uab-26-my-dear-girl",
+        "uab-27-simple-questions",
+        "uab-28-are-we-hiding",
+        "uab-29-i-remember-the-90s",
+        "uab-30-icass-reform"
+      ],
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "jpete",
+      "slug": "jpete",
+      "title": "J:PETE (GarageBand LoFi)",
+      "shortTitle": "J:PETE",
+      "cover": "covers/UAB.png",
+      "releaseOrder": 7,
+      "trackCount": 10,
+      "tracks": [
+        "jpete-31-the-stadium",
+        "jpete-32-astral",
+        "jpete-33-conveyor-belt",
+        "jpete-34-waiting-room",
+        "jpete-35-twilight-stroll",
+        "jpete-36-toy-shop",
+        "jpete-37-cancun",
+        "jpete-38-deep",
+        "jpete-39-quarantine",
+        "jpete-40-split"
+      ],
+      "unpublished": true,
+      "unlockTier": 2
     }
   ],
   "playlists": [
     {
       "id": "most-popular",
-      "title": "Most Popular",
+      "title": "Most Popular 💯",
       "shortDescription": "The most played streamed or downloaded songs",
       "description": "This covers a variety of genres and singer types and emotions, whatever hit hardest for people that made them come back to listen again. It's a great primer for the variety that's here and decide what to dive further into.",
-      "buttonPrompt": "Listen to the top songs",
+      "buttonPrompt": "Top songs 💯",
       "playMode": "ordered",
       "trackCount": 12,
       "tracks": [
@@ -941,14 +734,15 @@
         "sept-01-culture-shock-sept",
         "nov-10-i-wouldnt-change-it",
         "origins-14-remember-me-im-a-diplomat"
-      ]
+      ],
+      "hidden": false
     },
     {
       "id": "marine-ball-playlist",
-      "title": "Marine Ball Playlist 🕺",
+      "title": "Marine Ball Playlist🕺",
       "shortDescription": "The upbeat dancable beats you can boogie to on the dance floor at the annual Marine ball, if you're invited.",
       "description": "It's for a dance party, what explanation is there?",
-      "buttonPrompt": "Get out on the dance floor",
+      "buttonPrompt": "Hit the dance floor🕺",
       "playMode": "ordered",
       "trackCount": 7,
       "tracks": [
@@ -959,14 +753,15 @@
         "nov-05-almost-every-day",
         "nov-12-embassy-life-my-f-s-life",
         "july-03-excited-and-scared-july"
-      ]
+      ],
+      "hidden": false
     },
     {
       "id": "the-not-so-fun-parts",
       "title": "The Not-So-Fun Parts 🥺",
       "shortDescription": "Peek behind the curtain to see more than the enviable instagram posts",
       "description": "",
-      "buttonPrompt": "Ponder the difficulties",
+      "buttonPrompt": "Ponder difficulties 🥺",
       "playMode": "ordered",
       "trackCount": 20,
       "tracks": [
@@ -990,14 +785,15 @@
         "nov-02-give-me-a-moment",
         "sept-11-not-worth-meeting-sept",
         "sept-08-msg-sept"
-      ]
+      ],
+      "hidden": false
     },
     {
       "id": "why-you-should-do-this-job",
       "title": "Why You Should Do This Job! 🥳",
       "shortDescription": "A mix of my initial reaction when starting out, along with my embracing this life for what it is 15 years into it.",
       "description": "Leaving out any doubts or sadness for another time so you can get pumped while riding the bus to work or jogging through town when done for the day. These songs are for the recruitment fare at college when you're telling young idealist why they should choose this life over something that pays better or is more familiar. Embrace the chaos and adventure of life in an Embassy community overseas.",
-      "buttonPrompt": "Go all in!",
+      "buttonPrompt": "Go all in!🥳",
       "playMode": "ordered",
       "trackCount": 13,
       "tracks": [
@@ -1014,21 +810,28 @@
         "nov-12-embassy-life-my-f-s-life",
         "july-07-grateful-july",
         "origins-13-home-leave-this-is-america"
-      ]
+      ],
+      "hidden": false
     },
     {
       "id": "bureaucratic-overload",
       "title": "Bureaucratic Overload 🗐",
       "shortDescription": "If you know, you know.",
       "description": "For the unfamiliar, these may sound like gibberish. We've got an overload of acronyms and an office for every problem, if you can only remember which one to ask and where on earth they are located amidst the Byzantine labyrinth of bureaucracy. Includes the first song I wrote to try and explain to people to ask someone else because it wasn't my job 😂",
-      "buttonPrompt": "Endless Offices",
+      "buttonPrompt": "Endless Offices 🗐",
       "playMode": "ordered",
-      "trackCount": 30,
+      "trackCount": 40,
       "tracks": [
+        "uab-01-forestry-legion",
+        "mission-essential-01-at-the-embassy",
         "mission-essential-02-clo",
         "mission-essential-03-dto",
         "mission-essential-04-go-ask-the-posho",
         "mission-essential-05-who-is-gso",
+        "uab-09-3-point-25",
+        "uab-10-a-little-more-help",
+        "uab-11-5-01-im-done",
+        "uab-12-whats-a-vacation",
         "mission-essential-06-housing",
         "mission-essential-07-motorpool",
         "mission-essential-08-procurement",
@@ -1048,6 +851,10 @@
         "mission-essential-15-travel-or-transport",
         "mission-essential-16-goaskallowances",
         "july-14-i-speak-state-july",
+        "uab-02-international-bureacrat",
+        "uab-03-diplomacy",
+        "sept-07-come-to-my-window-sept",
+        "uab-05-go-america-do-what",
         "sept-03-dont-be-an-exception-sept",
         "sept-05-cables-crossed-sept",
         "origins-10-fishbowl-embassy",
@@ -1055,16 +862,17 @@
         "mission-essential-18-privacyhelp",
         "mission-essential-19-mgt",
         "mission-essential-20-dip-notes-been-served"
-      ]
+      ],
+      "hidden": false
     },
     {
-      "id": "culture-shock-story-arc",
-      "title": "Culture Shock Story Arc",
-      "shortDescription": "It's starts out amazing, then the beauracratic grind and confusion hits and it gets you down, and eventually you level back out and realize on the whole it's an amazing life that still has some very tough parts.",
+      "id": "culture-shock",
+      "title": "Culture Shock 🥳😱👌",
+      "shortDescription": "It's starts out amazing, then the beauracratic grind and confusion hits, and eventually you level out and make peace with it all",
       "description": "This is a shortened playlist reduced to about 2 discs worth of the most poignant points beginning with relation of starting this all, realizing reality can beat that enjoyment out of you, and finding a way through to accept it all and persevere and perhaps love it in the end. An extended version exists I don't imagine too many will listen to all at once, but definitely has some more fun memorable hits about different aspects of this life.",
-      "buttonPrompt": "Ride the Culture Shock rollercoaster",
+      "buttonPrompt": "Culture Shock 🥳😱👌",
       "playMode": "ordered",
-      "trackCount": 28,
+      "trackCount": 29,
       "tracks": [
         "july-02-2-year-sprint-july",
         "july-03-excited-and-scared-july",
@@ -1081,6 +889,7 @@
         "origins-05-my-kids-might-hate-me",
         "origins-09-im-a-star-my-e-e-r",
         "sept-11-not-worth-meeting-sept",
+        "uab-14-silent-departure",
         "sept-08-msg-sept",
         "sept-12-imposter-syndrome-sept",
         "nov-02-give-me-a-moment",
@@ -1094,85 +903,15 @@
         "origins-14-remember-me-im-a-diplomat",
         "nov-12-embassy-life-my-f-s-life",
         "nov-13-maybe-i-am-a-chameleon"
-      ]
+      ],
+      "hidden": false
     },
     {
-      "id": "extended-culture-shock-arc",
-      "title": "Extended Culture Shock Arc",
-      "shortDescription": "4 albums worth of music with interludes covering the classic culture shock process",
-      "description": "Culture Shock is the theme of almost everything I've written about life in an Embassy. You are taught about it before going to your first post, and naively think you're stronger than that or the exception. In the beginning everything is amazing and you're riding a high of new everything, but it's a drug that wears off. It can be caused by anything. Here I've used an entire album worth of songs about different offices, some you will see are circular the same way it's hard to find who does what in a massive beauracracy. Whatever eventually rubs the shiny veneer of the new off eventually leads to you realizing there are plenty of problems in this new place you initially loved so much. It's not familiar and comfortable, friends and family are missing from your life, and you have plenty of time to overthink all your life choices and question them. Assuming it doesn't drive you to leave, you figure out some way to get through it. Maybe you find things you love that outweigh the tough parts, you might find enough meaning in the calling and work to decide you'll just deal with it, or you just embrace the craziness of life and commit to enjoying the ride for what it is. The albums are labeled to mirror a typical transfer to a new post in  July, the essential parts of the mission start to drag you down, and by September it can get pretty low. Hopefully you're back to solid ground by November and continue on with life. It's never that predictable or straightforward. It's also not limited to just each move. Your whole career sees a longer slower culture shock arc as you love the first few years/tours, get bogged down in the mid-level doldrums where you start to question your life choices and how they're affecting g family. Again, if you don't leave for other pursuits, you hopefully find a way to make it through and enjoy it enough to continue, and perhaps even embrace it and thrive. This playlist is decided to guide you through that and is largely 4 albums back to back, with some songs interspersed as they fit the arc and a few narrative guideposts reflecting on how they're process is going. It's a lot to take in and I'm not sure anyone is going to listen to this straight through.",
-      "buttonPrompt": "Extended deep dive tour through everything",
-      "playMode": "ordered",
-      "trackCount": 60,
-      "tracks": [
-        "july-01-f-s-life-is-complex-july",
-        "july-02-2-year-sprint-july",
-        "july-03-excited-and-scared-july",
-        "july-04-whats-that-july",
-        "july-05-m-a-r-c-h-just-the-basics-july",
-        "july-06-first-tour-july",
-        "july-07-grateful-july",
-        "july-08-duck-and-cover-july",
-        "july-09-sky-high-july",
-        "july-10-fire-inside-july",
-        "july-11-i-cost-constructed-july",
-        "july-12-sleep-when-im-dead-july",
-        "july-13-i-love-state-july",
-        "july-14-i-speak-state-july",
-        "mission-essential-01-at-the-embassy",
-        "mission-essential-02-clo",
-        "mission-essential-03-dto",
-        "mission-essential-04-go-ask-the-posho",
-        "mission-essential-05-who-is-gso",
-        "mission-essential-06-housing",
-        "mission-essential-07-motorpool",
-        "mission-essential-08-procurement",
-        "mission-essential-09-fmo",
-        "mission-essential-10-gso-or-facilities-2020",
-        "mission-essential-11-warehouse-or-facilities",
-        "mission-essential-12-visitors-and-conferences",
-        "mission-essential-13-shipping-and-customs",
-        "mission-essential-14-travel",
-        "mission-essential-15-travel-or-transport",
-        "mission-essential-16-goaskallowances",
-        "mission-essential-17-we-see-you",
-        "mission-essential-18-privacyhelp",
-        "mission-essential-19-mgt",
-        "mission-essential-20-dip-notes-been-served",
-        "sept-01-culture-shock-sept",
-        "sept-02-reconsidering-priorities-sept",
-        "sept-03-dont-be-an-exception-sept",
-        "sept-04-the-solution-i-fear-sept",
-        "sept-05-cables-crossed-sept",
-        "sept-06-waiting-on-a-handshake-sept",
-        "sept-07-come-to-my-window-sept",
-        "sept-08-msg-sept",
-        "sept-09-im-sensitive-but-unclassified-sept",
-        "sept-10-ive-got-questions-sept",
-        "sept-11-not-worth-meeting-sept",
-        "sept-12-imposter-syndrome-sept",
-        "sept-13-bridge-im-not-a-chameleon-sept",
-        "nov-01-whats-normal",
-        "nov-02-give-me-a-moment",
-        "nov-03-just-acting",
-        "nov-04-im-so-impressed",
-        "nov-05-almost-every-day",
-        "nov-06-yeah-i-wanna",
-        "nov-07-bugs",
-        "nov-08-coco-with-donuts",
-        "nov-09-where-im-at",
-        "nov-10-i-wouldnt-change-it",
-        "nov-11-remember-me-im-a-diplomat",
-        "nov-12-embassy-life-my-f-s-life",
-        "nov-13-maybe-i-am-a-chameleon"
-      ]
-    },
-    {
-      "id": "how-this-hits-for-family",
-      "title": "How this Hits for Family",
+      "id": "family-impact",
+      "title": "Family Impact👨‍👩‍👧‍👦",
       "shortDescription": "This career affects far more than the officer, not always in amazing ways.",
       "description": "The inital reaction anyone who hears about living overseas is that it's such an amazing opportunity for your kids and family. Just don't say that to them unless you're ready to duck a blow or icy stare. Yes, great parts are undenaiable, but there's a lot of difficulty families live through that most people don't experience in the same way.",
-      "buttonPrompt": "Hear from the families",
+      "buttonPrompt": "The Families 👨‍👩‍👧‍👦",
       "playMode": "ordered",
       "trackCount": 12,
       "tracks": [
@@ -1188,14 +927,15 @@
         "july-03-excited-and-scared-july",
         "sept-10-ive-got-questions-sept",
         "nov-02-give-me-a-moment"
-      ]
+      ],
+      "hidden": false
     },
     {
-      "id": "trivia-night-background-music",
-      "title": "Trivia night background music",
+      "id": "background-mode",
+      "title": "Background mode🎶",
       "shortDescription": "Shuffle mode through it all",
       "description": "Great as a background option for a gathering, CLO event, or trivia night. All the styles and moods in no order, discover your new favorite along with familiar friends.",
-      "buttonPrompt": "Shuffle everything",
+      "buttonPrompt": "Shuffle🎶🔀",
       "playMode": "shuffle",
       "trackCount": 75,
       "tracks": [
@@ -1274,7 +1014,96 @@
         "nov-11-remember-me-im-a-diplomat",
         "nov-12-embassy-life-my-f-s-life",
         "nov-13-maybe-i-am-a-chameleon"
-      ]
+      ],
+      "hidden": false
+    },
+    {
+      "id": "mid-level-life",
+      "title": "Mid-Level Life 😐",
+      "shortDescription": "Drifting from work into more general",
+      "description": "The genesis for a huge chunk of these was walking around Shanghai while on TDY during Covid in the evenings. I'd lived their 2 times and seen most of what I had any interest in specificly seeking out, but I enjoyed wandering aimlessly through the city for hours down back alleys and out of the way paths and started sketching out lyrics on my phone. They sat for years until I dug them out after finding suno and now I enjoy listening occasionally when I need to remind myself to stop wallowing and be more appreciative and active.",
+      "buttonPrompt": "Mid-Level Life 😐",
+      "playMode": "ordered",
+      "trackCount": 17,
+      "tracks": [
+        "uab-28-are-we-hiding",
+        "uab-15-sleepwalking",
+        "uab-16-waking-up",
+        "uab-17-best-laid-plans",
+        "uab-18-breaking-free",
+        "uab-19-better-than-this",
+        "uab-20-hey-you",
+        "uab-27-simple-questions",
+        "uab-29-i-remember-the-90s",
+        "nov-08-coco-with-donuts",
+        "nov-09-where-im-at",
+        "nov-10-i-wouldnt-change-it",
+        "nov-13-maybe-i-am-a-chameleon",
+        "july-02-2-year-sprint-july",
+        "july-09-sky-high-july",
+        "july-10-fire-inside-july",
+        "july-07-grateful-july"
+      ],
+      "hidden": false
+    },
+    {
+      "id": "hidden-fmo-list",
+      "title": "Hidden FMO list 💵",
+      "shortDescription": "Super niche",
+      "description": "Some truly obscure ones that may never get published or enjoyed beyond a handful of people in a classroom at a given moment.",
+      "buttonPrompt": "FMO 💵",
+      "playMode": "ordered",
+      "trackCount": 1,
+      "tracks": [
+        "uab-30-icass-reform"
+      ],
+      "hidden": true,
+      "unlockTier": 1,
+      "triggerNote": "! sign in the FMO song"
+    },
+    {
+      "id": "analee",
+      "title": "Analee 😘",
+      "shortDescription": "It's too hard to share shes as one-off mp3's that don't connect anywhere, but not sure anyone else wants to hear them enough to publish",
+      "description": "Now you don't have to search whatsapp for unnamed mp3 files anymore. I love you sweetheart",
+      "buttonPrompt": "Analee 😘",
+      "playMode": "ordered",
+      "trackCount": 6,
+      "tracks": [
+        "uab-22-analee",
+        "uab-21-20th-anniversary",
+        "uab-23-stuck-like-glue",
+        "uab-24-my-whole-world",
+        "uab-25-goodbye-i-love-you",
+        "uab-26-my-dear-girl"
+      ],
+      "hidden": true,
+      "unlockTier": 2,
+      "triggerNote": "😢emoji at the end of the description for the song 7200"
+    },
+    {
+      "id": "j-pete",
+      "title": "J:PETE",
+      "shortDescription": "LoFi Beats from Garage Band",
+      "description": "While driving my daughter an hour away to fencing practice it made no sense to drive home so I waited in the car while she stabbed people, and I discovered Garage Band and loops and had some creative fun during covid. I published it as J:PETE, but didn't pay the annual fee to keep it alive, so perhaps will republish with CDBaby at some point",
+      "buttonPrompt": "J:PETE",
+      "playMode": "ordered",
+      "trackCount": 10,
+      "tracks": [
+        "jpete-31-the-stadium",
+        "jpete-32-astral",
+        "jpete-33-conveyor-belt",
+        "jpete-34-waiting-room",
+        "jpete-35-twilight-stroll",
+        "jpete-36-toy-shop",
+        "jpete-37-cancun",
+        "jpete-38-deep",
+        "jpete-39-quarantine",
+        "jpete-40-split"
+      ],
+      "hidden": true,
+      "unlockTier": 2,
+      "triggerNote": "Triple click the word jukebox on the main title"
     }
   ],
   "tracks": [
@@ -1287,14 +1116,15 @@
       "isrc": "ushm82690448",
       "length": "3:24",
       "singer": "Helen Maude",
-      "style": "Dark asmr techno, honest and depressing and strong, about missing family while abraod, feeling unseen and not sure they miss her too",
+      "style": "Dark, honest, depressing, and strong",
       "video": "photo scenes of being overseas, dark and moody",
       "youtubeUrl": "https://music.youtube.com/watch?v=hTRu5-qVmIM&si=8NNKqUfeS7OeT4QC&drli=1",
       "summary": "Living overseas isn't only shiny instagram updates",
       "story": "",
       "mp3": "mp3/origins-01-hello-mom.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "01 - Hello Mom (Are you missing me_).wav"
+      "sourceWav": "01 - Hello Mom (Are you missing me_).wav",
+      "unpublished": false
     },
     {
       "id": "origins-02-rich-adjacent",
@@ -1305,14 +1135,15 @@
       "isrc": "ushm82690449",
       "length": "2:51",
       "singer": "Richard Jason",
-      "style": "2000s midwest rap, joyous and raucous about living next to rich people by staying in his parents basement on home leave",
+      "style": "Joyous and raucous hip hop",
       "video": "upbeat photo collage of being rich adjacent",
       "youtubeUrl": "https://music.youtube.com/watch?v=x0ULeIONMpw&si=MbQQiAd6FuyqLLFd&drli=1",
       "summary": "We definitely live well, next to some people that live exceptionally well",
       "story": "",
       "mp3": "mp3/origins-02-rich-adjacent.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "02 - Rich Adjacent.wav"
+      "sourceWav": "02 - Rich Adjacent.wav",
+      "unpublished": false
     },
     {
       "id": "origins-03-all-on-the-table",
@@ -1323,14 +1154,15 @@
       "isrc": "ushm82690450",
       "length": "3:29",
       "singer": "Jim Wilde",
-      "style": "earnest singer song writer with emotional guitar crushed by the thought he could go anywhere because he signed for world wide availabililty",
+      "style": "Emotional guitar",
       "video": "side by side changes of different places as they consider them, followed by swirling flags when overwhelmed",
       "youtubeUrl": "https://music.youtube.com/watch?v=7KnDsg5sFco&si=EyCp2_2bDWHp5z9b&drli=1",
       "summary": "It can be overwhelming trying to hold so many possiblities in your head at once",
       "story": "",
       "mp3": "mp3/origins-03-all-on-the-table.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "03 - All On the Table.wav"
+      "sourceWav": "03 - All On the Table.wav",
+      "unpublished": false
     },
     {
       "id": "origins-04-dont-make-me-move-again",
@@ -1341,14 +1173,15 @@
       "isrc": "ushm82690451",
       "length": "1:00",
       "singer": "Tina",
-      "style": "Whiny angsty teen rebelion pouting about not wanting to leave again",
+      "style": "Angsty teen punk",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=x55xfsxP0Q0&si=LifFnjJ6-g9jxLua&drli=1",
       "summary": "Whether spoken or not, this emotion is brought up by many members of most families",
       "story": "",
       "mp3": "mp3/origins-04-dont-make-me-move-again.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "04 - Don't Make Me Move Again.wav"
+      "sourceWav": "04 - Don't Make Me Move Again.wav",
+      "unpublished": false
     },
     {
       "id": "origins-05-my-kids-might-hate-me",
@@ -1359,14 +1192,15 @@
       "isrc": "ushm82690452",
       "length": "3:38",
       "singer": "Ana",
-      "style": "sad piano ballad with soaring emotional vocals about her kids hating her because she makes them move and leave friends",
+      "style": "Sad piano ballad with soaring emotional vocals",
       "video": "pics of woman at piano, then kids yelling at parents, then age prgressed and kids reconcile",
       "youtubeUrl": "https://music.youtube.com/watch?v=Wbr6seyKgrY&si=ZNqvy-Da1GLgir82&drli=1",
       "summary": "Love and hate are another example of the extremes common in this lifestyle",
       "story": "",
       "mp3": "mp3/origins-05-my-kids-might-hate-me.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "05 - My Kids Might Hate Me.wav"
+      "sourceWav": "05 - My Kids Might Hate Me.wav",
+      "unpublished": false
     },
     {
       "id": "origins-06-ill-try-t-c-k",
@@ -1377,14 +1211,15 @@
       "isrc": "ushm82690453",
       "length": "3:03",
       "singer": "Ty Hardy",
-      "style": "bent but not broken teen powering on with a solo guitar, sad to leave firends, but will keep trying",
+      "style": "Teen solo guitar",
       "video": "pics of kids struggling with changing to new country",
       "youtubeUrl": "https://music.youtube.com/watch?v=cmJSaEQ_bUo&si=tEYmuLy7rarX0-aB&drli=1",
       "summary": "There are some incredible kids who persevere through challenges in this life to become amazing people",
       "story": "",
       "mp3": "mp3/origins-06-ill-try-t-c-k.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "06 - I’ll try (Third Country Kid) (1).wav"
+      "sourceWav": "06 - I’ll try (Third Country Kid) (1).wav",
+      "unpublished": false
     },
     {
       "id": "origins-07-7200-lbs",
@@ -1395,14 +1230,15 @@
       "isrc": "ushm82690454",
       "length": "3:24",
       "singer": "",
-      "style": "more of a country singer like john cougar mellancamp about losing your stuff when it's packed and moved around the world all the time",
+      "style": "Melloncoly guitar song",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=8jK1blbc6M0&si=1OJttrJBeyPdAHKB&drli=1",
-      "summary": "Anyone who is attached to anything they own (everyone?) is going to experience some pain every few years",
+      "summary": "Anyone who is attached to anything they own (everyone?) is going to experience some pain every few years 😢",
       "story": "",
       "mp3": "mp3/origins-07-7200-lbs.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "07 - 7200 pounds.wav"
+      "sourceWav": "07 - 7200 pounds.wav",
+      "unpublished": false
     },
     {
       "id": "origins-08-everyday-emergency",
@@ -1412,15 +1248,16 @@
       "title": "Everyday Emergency",
       "isrc": "ushm82690455",
       "length": "2:35",
-      "singer": "ana",
-      "style": "",
+      "singer": "Ana",
+      "style": "Frusterated soaring piano ballad",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=Emxsg_wXKCc&si=2CMPWMHoVGXPaoIb&drli=1",
       "summary": "Being in a constant state of crises and emergency becomes  less urgent when it never lets up",
       "story": "",
       "mp3": "mp3/origins-08-everyday-emergency.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "08 - everyday emergency.wav"
+      "sourceWav": "08 - everyday emergency.wav",
+      "unpublished": false
     },
     {
       "id": "origins-09-im-a-star-my-e-e-r",
@@ -1431,14 +1268,15 @@
       "isrc": "ushm82690456",
       "length": "2:39",
       "singer": "Jim Wilde",
-      "style": "earnest singer song writer with emotional guitar giving up on life at times and frusterated by the annual review process",
+      "style": "Earnest and emotional guitar",
       "video": "shows EER process and everything the guys hates about it",
       "youtubeUrl": "https://music.youtube.com/watch?v=yL4nQFeZMVk&si=jK5krEB1NUFIlzbP&drli=1",
       "summary": "It's time for your annual performance review, that you have to write yourself",
       "story": "",
       "mp3": "mp3/origins-09-im-a-star-my-e-e-r.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "09 - Im a star - my eer.wav"
+      "sourceWav": "09 - Im a star - my eer.wav",
+      "unpublished": false
     },
     {
       "id": "origins-10-fishbowl-embassy",
@@ -1449,14 +1287,15 @@
       "isrc": "ushm82690457",
       "length": "3:11",
       "singer": "Frank",
-      "style": "funky pop with random beats and upbeat about how small the embassy community connections are and everyone sees you",
+      "style": "Funky upbeat pop",
       "video": "pans and zooms around an embassy in a fishbowl, claymation, no movement, but camera creates movement, shows different connections",
       "youtubeUrl": "https://music.youtube.com/watch?v=swg8BgQrqOc&si=kC3fIYizLqfoJXY0&drli=1",
       "summary": "This life is not for anyone who values their privacy or is trying to hide something",
       "story": "",
       "mp3": "mp3/origins-10-fishbowl-embassy.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "10 - Life in a Fishbowl.wav"
+      "sourceWav": "10 - Life in a Fishbowl.wav",
+      "unpublished": false
     },
     {
       "id": "origins-11-it-depends",
@@ -1467,14 +1306,15 @@
       "isrc": "ushm82690458",
       "length": "3:54",
       "singer": "",
-      "style": "mid range alternative guitar female singer talking about how diplomats never pick sides",
+      "style": "Pop/Punk/Rock/Alternative guitar female",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=KQssE0MS4Po&si=Nz53KLzOwy3_RsEJ&drli=1",
       "summary": "The official unofficial motto and irritating answer you will hear to almost any difficult question",
       "story": "",
       "mp3": "mp3/origins-11-it-depends.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "11 - It Depends.wav"
+      "sourceWav": "11 - It Depends.wav",
+      "unpublished": false
     },
     {
       "id": "origins-12-hola-n-f-a-t-c-goodbye-f-s-i",
@@ -1485,14 +1325,15 @@
       "isrc": "ushm82690459",
       "length": "1:09",
       "singer": "Jammin JP",
-      "style": "silly saying goodbye in upbeat hip hop to office that changes names",
+      "style": "Silly upbeat hip hop",
       "video": "words only",
       "youtubeUrl": "https://music.youtube.com/watch?v=Thkt_zzFvhM&si=HjS1Iq_5HfgRcCq7&drli=1",
       "summary": "Name changes happen all the time, learn to love it",
       "story": "",
       "mp3": "mp3/origins-12-hola-n-f-a-t-c-goodbye-f-s-i.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "12 - Hola NFATC - Goodbye FSI.wav"
+      "sourceWav": "12 - Hola NFATC - Goodbye FSI.wav",
+      "unpublished": false
     },
     {
       "id": "origins-13-home-leave-this-is-america",
@@ -1503,14 +1344,15 @@
       "isrc": "ushm82690460",
       "length": "2:59",
       "singer": "Walt Houze",
-      "style": "joyous country trap song about loving america on home leave",
+      "style": "Joyous country trap",
       "video": "real pics and clips of america and wild outdoors",
       "youtubeUrl": "https://music.youtube.com/watch?v=uAFQwlBXwuw&si=s8EkmSWqKZQFinb-&drli=1",
       "summary": "A super odd phenomenom you will hate parts of and never be able to explain to family or friends",
       "story": "",
       "mp3": "mp3/origins-13-home-leave-this-is-america.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "13 - Home Leave (This is America).wav"
+      "sourceWav": "13 - Home Leave (This is America).wav",
+      "unpublished": false
     },
     {
       "id": "origins-14-remember-me-im-a-diplomat",
@@ -1520,15 +1362,16 @@
       "title": "Remember Me (I'm a Diplomat)",
       "isrc": "ushm82690461",
       "length": "3:38",
-      "singer": "Me",
-      "style": "90's power ballad about unabashadly being a diplomat, helping people, and wanting people to know what we do, while living an absurd life where I lived in a van for a year and was on the corner during a driveby",
+      "singer": "",
+      "style": "90's alternative power ballad",
       "video": "dark background, large bold words",
       "youtubeUrl": "https://music.youtube.com/watch?v=0YlbpnqXHGA&si=mjsvh5-pAaOX-J_O&drli=1",
       "summary": "Perhaps the most personal reflection about a particular year of my life",
       "story": "",
       "mp3": "mp3/origins-14-remember-me-im-a-diplomat.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "14 - Remember Me (I'm a Diplomat).wav"
+      "sourceWav": "14 - Remember Me (I'm a Diplomat).wav",
+      "unpublished": false
     },
     {
       "id": "origins-15-end-or-begin",
@@ -1539,14 +1382,15 @@
       "isrc": "ushm82690462",
       "length": "0:49",
       "singer": "Chill Rick",
-      "style": "flippant hip hop stream of consciousness rhyme about having so much in my mind i can't stop wrighting and this is the just the beginning",
+      "style": "flippant hip hop stream of consciousness",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=sxCNKGo3aDY&si=lOQ_YrlvmD4ksGD1&drli=1",
       "summary": "After publishing the first album I wasn't sure if I'd written everything on my mind and perhaps would move on and be done",
       "story": "",
       "mp3": "mp3/origins-15-end-or-begin.mp3",
       "cover": "covers/origins.jpg",
-      "sourceWav": "15 - End or Begin.wav"
+      "sourceWav": "15 - End or Begin.wav",
+      "unpublished": false
     },
     {
       "id": "july-01-f-s-life-is-complex-july",
@@ -1557,14 +1401,15 @@
       "isrc": "",
       "length": "1:19",
       "singer": "Jammin JP",
-      "style": "upbeat hip hop verse about how this life is weird and hard to explain and if you don't get it then i won't see you at my next post",
+      "style": "upbeat hip hop verse",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=8Kd0vcFTXDY&si=BMXff87i3gcIpPJx&drli=1",
       "summary": "Introduction to the frantic craziness and oddities of moving abraod so often",
       "story": "",
       "mp3": "mp3/july-01-f-s-life-is-complex-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "01-Life is Complex.wav"
+      "sourceWav": "01-Life is Complex.wav",
+      "unpublished": false
     },
     {
       "id": "july-02-2-year-sprint-july",
@@ -1575,14 +1420,15 @@
       "isrc": "",
       "length": "2:31",
       "singer": "Walt Houze",
-      "style": "upbeat punk anthem about running out every day into the great excitement that is a new post and doing it all",
+      "style": "upbeat frantic anthem",
       "video": "sped up fast motion live footage of me going out door in morning and doing everything in chisinau and then collapsing on couch at end",
       "youtubeUrl": "https://youtube.com/shorts/OoORHUzKkC8?si=Kw3vpOwOeqhUOFkY",
       "summary": "If only this emotion could last forever",
       "story": "",
       "mp3": "mp3/july-02-2-year-sprint-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "02-Two Year Sprint.wav"
+      "sourceWav": "02-Two Year Sprint.wav",
+      "unpublished": false
     },
     {
       "id": "july-03-excited-and-scared-july",
@@ -1593,14 +1439,15 @@
       "isrc": "",
       "length": "3:22",
       "singer": "",
-      "style": "dance beat, repeats refrain a lot of being excited and scared, ready but not prepared, woman singer",
+      "style": "dance beat",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=2WcFJ8y7dU8&si=hfK1HFxEm282zKaS&drli=1",
       "summary": "Definitely a good definition of how you'll hold multiple emotions within yourself about one thing",
       "story": "",
       "mp3": "mp3/july-03-excited-and-scared-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "03-Excited and Scared.wav"
+      "sourceWav": "03-Excited and Scared.wav",
+      "unpublished": false
     },
     {
       "id": "july-04-whats-that-july",
@@ -1611,14 +1458,15 @@
       "isrc": "",
       "length": "1:53",
       "singer": "Tina",
-      "style": "angsty teen saying she won't eat food and then asks for the recipe in the end, punk style and fast",
+      "style": "angsty punk teen",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=vq0izeXEfWg&si=tQs2sTHedJjzG49U&drli=1",
       "summary": "If only all food troubles were solved so easily",
       "story": "",
       "mp3": "mp3/july-04-whats-that-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "04-What's that_!.wav"
+      "sourceWav": "04-What's that_!.wav",
+      "unpublished": false
     },
     {
       "id": "july-05-m-a-r-c-h-just-the-basics-july",
@@ -1629,14 +1477,15 @@
       "isrc": "",
       "length": "1:32",
       "singer": "",
-      "style": "shouted rap song with trumpets about how to do field expedient first aide to the acronym MARCH",
+      "style": "shouted rap song with trumpets",
       "video": "lego guy slide show doing the procedures",
       "youtubeUrl": "https://music.youtube.com/watch?v=Ur62f0tZ414&si=RExN0GRCQ5bFuW2K&drli=1",
       "summary": "Learn how to save a life by learning the MARCH acronym",
       "story": "",
       "mp3": "mp3/july-05-m-a-r-c-h-just-the-basics-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "05-MARCH (Just the Basics).wav"
+      "sourceWav": "05-MARCH (Just the Basics).wav",
+      "unpublished": false
     },
     {
       "id": "july-06-first-tour-july",
@@ -1647,14 +1496,15 @@
       "isrc": "",
       "length": "1:52",
       "singer": "Ty Hardy",
-      "style": "Overwhelemed and timid first tour officer in awe of it all and finally finding his place",
+      "style": "Overwhelemed and timid soulful guitar",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=BXABF33z9ts&si=xoEC4M230kQB2mUy&drli=1",
       "summary": "It's time to begin and ship off to your first tour",
       "story": "",
       "mp3": "mp3/july-06-first-tour-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "06-First Tour.wav"
+      "sourceWav": "06-First Tour.wav",
+      "unpublished": false
     },
     {
       "id": "july-07-grateful-july",
@@ -1664,15 +1514,16 @@
       "title": "Grateful (July)",
       "isrc": "",
       "length": "2:33",
-      "singer": "Mack",
-      "style": "joyous anthem with gospel sung chorus backing a male rapper talking about how grateful he is for what he has and is still fighting",
+      "singer": "",
+      "style": "joyous anthem with gospel chorus",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=-O0I-DkSQHY&si=1PKAbAlnDkaYKwsF&drli=1",
       "summary": "This is how you'll feel on your best days",
       "story": "",
       "mp3": "mp3/july-07-grateful-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "07-Grateful.wav"
+      "sourceWav": "07-Grateful.wav",
+      "unpublished": false
     },
     {
       "id": "july-08-duck-and-cover-july",
@@ -1683,14 +1534,15 @@
       "isrc": "",
       "length": "3:01",
       "singer": "Richard Jason",
-      "style": "southern dance hip hop about ducking and covering for an embassy drill, very dancable",
+      "style": "southern hiphop dance hit",
       "video": "did green army guys, it was ok but wish now I'd made them lifesize, kind of a chaotic fiml",
       "youtubeUrl": "https://music.youtube.com/watch?v=aNbhxtWgrA4&si=rCkBfA7gUAYP-nwE&drli=1",
       "summary": "The PA system will never be this fun to dance to",
       "story": "",
       "mp3": "mp3/july-08-duck-and-cover-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "08-Duck and Cover.wav"
+      "sourceWav": "08-Duck and Cover.wav",
+      "unpublished": false
     },
     {
       "id": "july-09-sky-high-july",
@@ -1701,14 +1553,15 @@
       "isrc": "",
       "length": "2:39",
       "singer": "",
-      "style": "chill hip hop free flow about staying high above everything and floating blissfully by",
+      "style": "chill hip hop free flow",
       "video": "none, maybe just clouds and beautiful zoomed out scenes with words",
       "youtubeUrl": "https://music.youtube.com/watch?v=KNxK6dUCFWk&si=yDCZGkYeBfsIE8aI&drli=1",
       "summary": "For the days when it's all coming together and nothing can bring you down",
       "story": "",
       "mp3": "mp3/july-09-sky-high-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "09-Sky High.wav"
+      "sourceWav": "09-Sky High.wav",
+      "unpublished": false
     },
     {
       "id": "july-10-fire-inside-july",
@@ -1719,14 +1572,15 @@
       "isrc": "",
       "length": "3:00",
       "singer": "Walt Houze",
-      "style": "Dance beat about having fire inside and being ready to blaze, building drums",
+      "style": "Dance beat with drums",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=egubbLg55Gs&si=BJ-3UYERXot0DivY&drli=1",
       "summary": "Whether it's a big win or just finishing a to-do list, it feels good to celebrate sometimes",
       "story": "",
       "mp3": "mp3/july-10-fire-inside-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "10-Fire Inside.wav"
+      "sourceWav": "10-Fire Inside.wav",
+      "unpublished": false
     },
     {
       "id": "july-11-i-cost-constructed-july",
@@ -1737,14 +1591,15 @@
       "isrc": "",
       "length": "2:04",
       "singer": "",
-      "style": "girl r&B power anthem about cost constructing and getting burned by the process",
+      "style": "Female R&B power anthem",
       "video": "photo realistic slideshow of the lounge, and then a turn to things being horrible",
       "youtubeUrl": "https://music.youtube.com/watch?v=GV15yaayYJg&si=Yk1Lso1qHKiI4KI-&drli=1",
       "summary": "Things can go gloriously, or they can crash and burn when you cost construct and get creative",
       "story": "",
       "mp3": "mp3/july-11-i-cost-constructed-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "11-I Cost Constructed.wav"
+      "sourceWav": "11-I Cost Constructed.wav",
+      "unpublished": false
     },
     {
       "id": "july-12-sleep-when-im-dead-july",
@@ -1755,14 +1610,15 @@
       "isrc": "",
       "length": "1:39",
       "singer": "",
-      "style": "punk anthem about not needing sleep and how everyone says you can sleep when you're dead, work all day and report to DC at night",
+      "style": "Punk anthem",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=PqmRVOq4K3o&si=2jW6cC-xwpEakVa_&drli=1",
       "summary": "Who needs sleep? There's too much to do in this life",
       "story": "",
       "mp3": "mp3/july-12-sleep-when-im-dead-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "12-Sleep’s for the weak.wav"
+      "sourceWav": "12-Sleep’s for the weak.wav",
+      "unpublished": false
     },
     {
       "id": "july-13-i-love-state-july",
@@ -1773,14 +1629,15 @@
       "isrc": "",
       "length": "2:18",
       "singer": "",
-      "style": "ironic song sung tongue in cheek too ernestly",
+      "style": "Angsty punk irony",
       "video": "eager face?",
       "youtubeUrl": "https://music.youtube.com/watch?v=BjCTC8K9tlc&si=hHBlMkvL1nft-_B_&drli=1",
       "summary": "Perhaps a little hard to sing this believable always, and the veneer is starting to crack",
       "story": "",
       "mp3": "mp3/july-13-i-love-state-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "13-I love State!.wav"
+      "sourceWav": "13-I love State!.wav",
+      "unpublished": false
     },
     {
       "id": "july-14-i-speak-state-july",
@@ -1791,14 +1648,15 @@
       "isrc": "",
       "length": "2:36",
       "singer": "Adam",
-      "style": "fun song about the weird acronyms we use at state and speaking it fluently",
+      "style": "Upbeat pop",
       "video": "solid background with words and definitons underneath?",
       "youtubeUrl": "https://music.youtube.com/watch?v=-9E0-xZcdEM&si=lSrjs6jLocxNuTJz&drli=1",
       "summary": "Don't drown in the sea of acronyms",
       "story": "",
       "mp3": "mp3/july-14-i-speak-state-july.mp3",
       "cover": "covers/july.jpg",
-      "sourceWav": "14-I Speak State.wav"
+      "sourceWav": "14-I Speak State.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-01-at-the-embassy",
@@ -1809,14 +1667,15 @@
       "isrc": "",
       "length": "",
       "singer": "",
-      "style": "",
+      "style": "90's lighthearted hip hop",
       "video": "",
       "youtubeUrl": "https://youtu.be/YmHaQr6fHRA?si=YKRmW8fP4xc0SxKX",
       "summary": "Welcome to the Embassy and a brief overview",
       "story": "",
       "mp3": "mp3/mission-essential-01-at-the-embassy.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "01 - At the Embassy.wav"
+      "sourceWav": "01 - At the Embassy.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-02-clo",
@@ -1827,14 +1686,15 @@
       "isrc": "",
       "length": "",
       "singer": "",
-      "style": "",
+      "style": "80's synth pop",
       "video": "",
       "youtubeUrl": "https://youtu.be/_8cpgtmms0o?si=VvoYVdNDJYqNbQBw",
       "summary": "An officer responsible for liasoning with the community you say? Tell me more!",
       "story": "",
       "mp3": "mp3/mission-essential-02-clo.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "02 - CLO.wav"
+      "sourceWav": "02 - CLO.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-03-dto",
@@ -1852,7 +1712,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-03-dto.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "03 - DTO.wav"
+      "sourceWav": "03 - DTO.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-04-go-ask-the-posho",
@@ -1863,14 +1724,15 @@
       "isrc": "",
       "length": "",
       "singer": "",
-      "style": "",
+      "style": "Indie Folk",
       "video": "",
       "youtubeUrl": "https://youtu.be/lgCzGCeSxcA?si=tgqaoNuQvzasLJou",
       "summary": "Don't try to figure it out yourself, just go ask for help if it's about safety",
       "story": "",
       "mp3": "mp3/mission-essential-04-go-ask-the-posho.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "04 - Go Ask the POSHO.wav"
+      "sourceWav": "04 - Go Ask the POSHO.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-05-who-is-gso",
@@ -1881,14 +1743,15 @@
       "isrc": "",
       "length": "",
       "singer": "",
-      "style": "",
+      "style": "Alternative Rap Rock",
       "video": "",
       "youtubeUrl": "https://youtu.be/U40TD_lC6rw?si=q38Hl3mHovcjxxrI",
       "summary": "What is this office of general services and what do they do?",
       "story": "",
       "mp3": "mp3/mission-essential-05-who-is-gso.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "05 - Who is GSO_.wav"
+      "sourceWav": "05 - Who is GSO_.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-06-housing",
@@ -1899,14 +1762,15 @@
       "isrc": "",
       "length": "",
       "singer": "",
-      "style": "",
+      "style": "2020's Girl punk",
       "video": "",
       "youtubeUrl": "https://youtu.be/30qO-79oG_I?si=jmIK2GXcpPrwbx7H",
       "summary": "I get free housing?! oh, let me tell you exactly what I want",
       "story": "",
       "mp3": "mp3/mission-essential-06-housing.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "06 - Housing.wav"
+      "sourceWav": "06 - Housing.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-07-motorpool",
@@ -1924,7 +1788,8 @@
       "story": "",
       "mp3": "mp3/mission-essential-07-motorpool.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "07 - MotorPool KM.wav"
+      "sourceWav": "07 - MotorPool KM.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-08-procurement",
@@ -1934,15 +1799,16 @@
       "title": "Procurement",
       "isrc": "",
       "length": "",
-      "singer": "Jammin JP",
-      "style": "",
+      "singer": "",
+      "style": "Country pop",
       "video": "",
       "youtubeUrl": "https://youtu.be/Q2XwlND1gjs?si=sCqIQOKcxSh9sOhb",
       "summary": "I need something to get our office work done, who's gonna help me?",
       "story": "",
       "mp3": "mp3/mission-essential-08-procurement.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "08 - Procurement.wav"
+      "sourceWav": "08 - Procurement.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-09-fmo",
@@ -1953,14 +1819,15 @@
       "isrc": "",
       "length": "",
       "singer": "",
-      "style": "",
+      "style": "80's synth pop",
       "video": "",
       "youtubeUrl": "https://youtu.be/h465NHUpFEc?si=TLho9cHMK1VNN6TR",
-      "summary": "So who approves all the amazing ideas I have...and finances them?",
+      "summary": "So who approves all the amazing ideas I have...and finances them? Massive shoutout to my FMO instructors for encouraging me to share these songs more widely!",
       "story": "",
       "mp3": "mp3/mission-essential-09-fmo.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "09 - FMO.wav"
+      "sourceWav": "09 - FMO.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-10-gso-or-facilities-2020",
@@ -1971,14 +1838,15 @@
       "isrc": "",
       "length": "",
       "singer": "Me",
-      "style": "made with garage band and my voice, pretty bad, but really an ear worm and spread around the world to maybe 5000 views, and people remember it years later",
+      "style": "Garage band on my phone",
       "video": "powerpoint, randome phone clips and text overlays to main points",
       "youtubeUrl": "https://youtu.be/IhEiNcVpoi0?si=wNkjZ1srGnAaGpgR",
       "summary": "Who helps me with stuff I need help with?",
       "story": "",
       "mp3": "mp3/mission-essential-10-gso-or-facilities-2020.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "10 - GSO or Facilities (2020).wav"
+      "sourceWav": "10 - GSO or Facilities (2020).wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-11-warehouse-or-facilities",
@@ -1989,14 +1857,15 @@
       "isrc": "",
       "length": "",
       "singer": "Walt Houze",
-      "style": "",
+      "style": "Pop rock with funk influences",
       "video": "",
       "youtubeUrl": "https://youtu.be/ZvFTs3JRfFs?si=50pVHNcCVY_xqZlU",
       "summary": "Everyone here is so helpful but i don't know who does what!",
       "story": "",
       "mp3": "mp3/mission-essential-11-warehouse-or-facilities.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "11 - Warehouse or Facilities.wav"
+      "sourceWav": "11 - Warehouse or Facilities.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-12-visitors-and-conferences",
@@ -2007,14 +1876,15 @@
       "isrc": "",
       "length": "",
       "singer": "",
-      "style": "",
+      "style": "Cinematic soul pop",
       "video": "",
       "youtubeUrl": "https://youtu.be/h1g2y3J2SX4?si=rH2jOli9xehhk3Bo",
       "summary": "How do I host my special event?",
       "story": "",
       "mp3": "mp3/mission-essential-12-visitors-and-conferences.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "12 - Visitors and Conferences.wav"
+      "sourceWav": "12 - Visitors and Conferences.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-13-shipping-and-customs",
@@ -2025,14 +1895,15 @@
       "isrc": "",
       "length": "",
       "singer": "Walt Houze",
-      "style": "",
+      "style": "90's hip hop",
       "video": "",
       "youtubeUrl": "https://youtu.be/96Zc3obUt2Y?si=Ff24Cf4iQCDX9y4E",
       "summary": "Where are all my things?",
       "story": "",
       "mp3": "mp3/mission-essential-13-shipping-and-customs.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "13 - Shipping & Customs.wav"
+      "sourceWav": "13 - Shipping & Customs.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-14-travel",
@@ -2043,14 +1914,15 @@
       "isrc": "",
       "length": "",
       "singer": "",
-      "style": "",
+      "style": "Anthemic indie pop",
       "video": "",
       "youtubeUrl": "https://youtu.be/ZwUE5zRM2u4?si=q12kp5RtSuk0bBAq",
       "summary": "I need to get out of here",
       "story": "",
       "mp3": "mp3/mission-essential-14-travel.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "14 - Travel office.wav"
+      "sourceWav": "14 - Travel office.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-15-travel-or-transport",
@@ -2061,14 +1933,15 @@
       "isrc": "",
       "length": "",
       "singer": "",
-      "style": "",
+      "style": "Country pop",
       "video": "",
       "youtubeUrl": "https://youtu.be/-kpcsruq8Q0?si=nw4HI2i4IVZ_vf54",
       "summary": "Who exactly helps me with moving or shipping?",
       "story": "",
       "mp3": "mp3/mission-essential-15-travel-or-transport.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "15 - Transport or Travel.wav"
+      "sourceWav": "15 - Transport or Travel.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-16-goaskallowances",
@@ -2079,14 +1952,15 @@
       "isrc": "",
       "length": "",
       "singer": "",
-      "style": "",
+      "style": "Upbeat contemporary folk-pop",
       "video": "",
       "youtubeUrl": "https://youtu.be/s9FqupVFbvE?si=NHs4dpUbdskXmQVh",
       "summary": "I know there are some benfits I'm missing out on",
       "story": "",
       "mp3": "mp3/mission-essential-16-goaskallowances.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "16 - GoAskAllowances.wav"
+      "sourceWav": "16 - GoAskAllowances.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-17-we-see-you",
@@ -2097,14 +1971,15 @@
       "isrc": "",
       "length": "",
       "singer": "",
-      "style": "",
+      "style": "Reflective R&B hip hop",
       "video": "",
       "youtubeUrl": "https://youtu.be/lB6uE2Um0J8?si=T7fRn6u4FVGifXPN",
       "summary": "Maybe nobody will notice if I....",
       "story": "",
       "mp3": "mp3/mission-essential-17-we-see-you.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "16 - We See You.wav"
+      "sourceWav": "16 - We See You.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-18-privacyhelp",
@@ -2115,14 +1990,15 @@
       "isrc": "",
       "length": "",
       "singer": "",
-      "style": "",
+      "style": "Acoustic folk",
       "video": "",
       "youtubeUrl": "https://youtu.be/o5uVX077SN0?si=mSsgqz0wtwcdh1Bk",
       "summary": "What do I do with Personally Identifiable Information?",
       "story": "",
       "mp3": "mp3/mission-essential-18-privacyhelp.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "17 - PrivacyHelp.wav"
+      "sourceWav": "17 - PrivacyHelp.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-19-mgt",
@@ -2133,14 +2009,15 @@
       "isrc": "",
       "length": "",
       "singer": "",
-      "style": "",
+      "style": "Upbeat acoustic folk-rock",
       "video": "",
       "youtubeUrl": "https://youtu.be/BlEMSJ5LxHo?si=Hp771-_iWBEBqxDU",
       "summary": "Isn't there like one place I can go to just solve everything?",
       "story": "",
       "mp3": "mp3/mission-essential-19-mgt.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "19 - MGT.wav"
+      "sourceWav": "19 - MGT.wav",
+      "unpublished": false
     },
     {
       "id": "mission-essential-20-dip-notes-been-served",
@@ -2151,14 +2028,15 @@
       "isrc": "",
       "length": "",
       "singer": "",
-      "style": "",
+      "style": "woodshed acostic",
       "video": "",
       "youtubeUrl": "https://youtu.be/e6rA2zXA4aA?si=otDgH6IWCSlkI-Lv",
       "summary": "Holy cow, those offices were rude!",
       "story": "",
       "mp3": "mp3/mission-essential-20-dip-notes-been-served.mp3",
       "cover": "covers/mission-essential.jpg",
-      "sourceWav": "20 - Outro - dip Note's been served.wav"
+      "sourceWav": "20 - Outro - dip Note's been served.wav",
+      "unpublished": false
     },
     {
       "id": "sept-01-culture-shock-sept",
@@ -2169,14 +2047,15 @@
       "isrc": "",
       "length": "",
       "singer": "Shawn",
-      "style": "Hard hitting funeral durge with deep melancholy slow vocals about not fining any joy in life and culture shock finally knocking you down like he was told it would, and not knowing waht to do",
+      "style": "funeral durge",
       "video": "black rain images, with raining words",
       "youtubeUrl": "https://music.youtube.com/watch?v=I6c4SYhojIA&si=FmLlp2s6wORSOeVc&drli=1",
       "summary": "I'm not sure about this anymore",
       "story": "",
       "mp3": "mp3/sept-01-culture-shock-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "01-Culture Shock.wav"
+      "sourceWav": "01-Culture Shock.wav",
+      "unpublished": false
     },
     {
       "id": "sept-02-reconsidering-priorities-sept",
@@ -2186,15 +2065,16 @@
       "title": "Reconsidering Priorities (SEPT)",
       "isrc": "",
       "length": "",
-      "singer": "Duet",
-      "style": "Duet singing about how this life isn't all they thought and are now reconsidering whether to stay in it",
+      "singer": "",
+      "style": "Mellow sad acoustic song",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=pNjNsHnNVQY&si=S3OPR0wqAK1ccYhH&drli=1",
       "summary": "What are our options at this point?",
       "story": "",
       "mp3": "mp3/sept-02-reconsidering-priorities-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "02-Reconsidering Priorities.wav"
+      "sourceWav": "02-Reconsidering Priorities.wav",
+      "unpublished": false
     },
     {
       "id": "sept-03-dont-be-an-exception-sept",
@@ -2205,14 +2085,15 @@
       "isrc": "",
       "length": "",
       "singer": "Jim Wilde",
-      "style": "mellow song about realizxing familty doesn't love this life anymore and not knowing what to do",
+      "style": "Harder driving acoustic guitar",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=KSHDgH0Sa8E&si=C8as0Y06Fj3047gf&drli=1",
       "summary": "Can't someone grant me an exception because of my special circumstances?",
       "story": "",
       "mp3": "mp3/sept-03-dont-be-an-exception-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "03-Don't be an exception.wav"
+      "sourceWav": "03-Don't be an exception.wav",
+      "unpublished": false
     },
     {
       "id": "sept-04-the-solution-i-fear-sept",
@@ -2223,14 +2104,15 @@
       "isrc": "",
       "length": "",
       "singer": "",
-      "style": "Warning not to be an exception since it will leave you hurt and the beauracry doesn't care about you",
+      "style": "Sad acoustic solo",
       "video": "",
       "youtubeUrl": "https://youtu.be/O-PULpr-K0M?si=4TLSaY0mOtu9F9Au",
       "summary": "What if I don't want to go live in [Random Post Overseas]?",
       "story": "",
       "mp3": "mp3/sept-04-the-solution-i-fear-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "04-The Solution I Fear.wav"
+      "sourceWav": "04-The Solution I Fear.wav",
+      "unpublished": false
     },
     {
       "id": "sept-05-cables-crossed-sept",
@@ -2240,15 +2122,16 @@
       "title": "Cables Crossed (SEPT)",
       "isrc": "",
       "length": "",
-      "singer": "Duet",
-      "style": "tandem couple morning the difficulty of finding a posting together",
+      "singer": "",
+      "style": "Melancholy Duet",
       "video": "couple on split screen trying to get together",
       "youtubeUrl": "https://youtu.be/W6yTjjcP-Mo?si=cMe1UzKmmg6V_xaA",
       "summary": "I bet the State Department would save a ton of money if my spouse worked here too!",
       "story": "",
       "mp3": "mp3/sept-05-cables-crossed-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "05-Cables Crossed.wav"
+      "sourceWav": "05-Cables Crossed.wav",
+      "unpublished": false
     },
     {
       "id": "sept-06-waiting-on-a-handshake-sept",
@@ -2259,14 +2142,15 @@
       "isrc": "",
       "length": "",
       "singer": "Walt Houze",
-      "style": "hard angry song in rock anthem style about waiting to hear on a job, and talking smack about a friend to try and get it",
+      "style": "Angry rock anthem",
       "video": "nervous anticipation slowly fade in and out of restlessly being in different areas of the same room",
       "youtubeUrl": "https://youtu.be/lx1aJl-AZKg?si=1kWu2hpJXIGDUnTF",
       "summary": "I thought I already went through a grueling process to get hired into this job.",
       "story": "",
       "mp3": "mp3/sept-06-waiting-on-a-handshake-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "06-Waiting On A Handshake ft Walt Houze.wav"
+      "sourceWav": "06-Waiting On A Handshake ft Walt Houze.wav",
+      "unpublished": false
     },
     {
       "id": "sept-07-come-to-my-window-sept",
@@ -2277,14 +2161,15 @@
       "isrc": "",
       "length": "",
       "singer": "Ana",
-      "style": "emotional break up song about not knowing if someone will come back, that's really about interviewing consular applicants wondering if they'll travel appropriately and return home",
+      "style": "emotional piano ballad",
       "video": "ai image of a consular window and longing for connection",
       "youtubeUrl": "https://youtu.be/iAjTPnh2LIY?si=zvNnS6RpJTgG2qOc",
       "summary": "How do I know if they're lying to me?",
       "story": "",
       "mp3": "mp3/sept-07-come-to-my-window-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "07-Come To My Window.wav"
+      "sourceWav": "07-Come To My Window.wav",
+      "unpublished": false
     },
     {
       "id": "sept-08-msg-sept",
@@ -2295,14 +2180,15 @@
       "isrc": "",
       "length": "",
       "singer": "Ty Hardy",
-      "style": "slow song about not wanting to be a socail butterfly and talk to other people, referenceing the marking sensitive but unclassified used in state department",
+      "style": "Melancholic acoustic folk",
       "video": "",
       "youtubeUrl": "https://youtu.be/DDf-ys61hsU?si=EwzDpeip0LmhQhtM",
       "summary": "How is the door opening before I even swipe my badge?",
       "story": "",
       "mp3": "mp3/sept-08-msg-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "08 - MSG.wav"
+      "sourceWav": "08 - MSG.wav",
+      "unpublished": false
     },
     {
       "id": "sept-09-im-sensitive-but-unclassified-sept",
@@ -2313,14 +2199,15 @@
       "isrc": "",
       "length": "",
       "singer": "Ana",
-      "style": "Slow dirgy song about how if you aren't sticking around you aren't worth meeting since we all rotate so quickly",
+      "style": "Intimate chamber pop",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=-3VtrxlHhTc&si=s1bDC2REbPXrUDSw&drli=1",
       "summary": "What if I tatooed my classification on my forehead?",
       "story": "",
       "mp3": "mp3/sept-09-im-sensitive-but-unclassified-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "09-I'm Sensitive (But Unclassified) ft Helen.wav"
+      "sourceWav": "09-I'm Sensitive (But Unclassified) ft Helen.wav",
+      "unpublished": false
     },
     {
       "id": "sept-10-ive-got-questions-sept",
@@ -2331,14 +2218,15 @@
       "isrc": "",
       "length": "",
       "singer": "Jim Wilde",
-      "style": "vulnerable young state employee singing about feeling like an imposter but ending with saying we all belong",
+      "style": "introspective acoustic ballad",
       "video": "",
       "youtubeUrl": "https://youtu.be/i-vrEenAwU0?si=jWSYAXnhMODKmXhM",
       "summary": "Who do I ask my real questions to?",
       "story": "",
       "mp3": "mp3/sept-10-ive-got-questions-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "10 - I've Got Questions.wav"
+      "sourceWav": "10 - I've Got Questions.wav",
+      "unpublished": false
     },
     {
       "id": "sept-11-not-worth-meeting-sept",
@@ -2349,14 +2237,15 @@
       "isrc": "",
       "length": "",
       "singer": "Shawn",
-      "style": "chill hip hop stream of consciousness about me having lots of sides and I'll keep singing them unless people stop listening",
+      "style": "dark folk grunge",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=qpXIkNcnBnY&si=KJ7ATkpYcYwhf1YJ&drli=1",
       "summary": "How am I going to keep track of everyone I just met here?",
       "story": "",
       "mp3": "mp3/sept-11-not-worth-meeting-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "11-Are You Worth Meeting ft Shawn Curtis.wav"
+      "sourceWav": "11-Are You Worth Meeting ft Shawn Curtis.wav",
+      "unpublished": false
     },
     {
       "id": "sept-12-imposter-syndrome-sept",
@@ -2367,14 +2256,15 @@
       "isrc": "",
       "length": "",
       "singer": "Ty Hardy",
-      "style": "",
+      "style": "Sad acoustic, vulnerable",
       "video": "",
       "youtubeUrl": "https://youtu.be/bRaZldJrSOQ?si=c0KydpTl1-dDAZcB",
       "summary": "I didn't feel this early on, and then was surprised to get sidestruck with it later in my career.",
       "story": "",
       "mp3": "mp3/sept-12-imposter-syndrome-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "12 - Imposter Syndrome.wav"
+      "sourceWav": "12 - Imposter Syndrome.wav",
+      "unpublished": false
     },
     {
       "id": "sept-13-bridge-im-not-a-chameleon-sept",
@@ -2385,14 +2275,15 @@
       "isrc": "",
       "length": "",
       "singer": "Chill Rick",
-      "style": "",
+      "style": "Chill hip hop stream of consciousness",
       "video": "",
       "youtubeUrl": "https://youtu.be/eiCtWF130rc?si=qe2qr1U_PM4pyusk",
       "summary": "Each of these songs reflect my sliver of who I am.",
       "story": "",
       "mp3": "mp3/sept-13-bridge-im-not-a-chameleon-sept.mp3",
       "cover": "covers/sept.jpg",
-      "sourceWav": "13-Bridge (Not a Chameleon).wav"
+      "sourceWav": "13-Bridge (Not a Chameleon).wav",
+      "unpublished": false
     },
     {
       "id": "nov-01-whats-normal",
@@ -2403,14 +2294,15 @@
       "isrc": "",
       "length": "",
       "singer": "",
-      "style": "",
+      "style": "cinematic hip-hop",
       "video": "",
       "youtubeUrl": "https://youtu.be/lWCt3F-wdkM?si=LYOLUBviPmJImv2R",
       "summary": "So if I quit who's going to hire me with this work experience?",
       "story": "",
       "mp3": "mp3/nov-01-whats-normal.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "what's normal_.wav"
+      "sourceWav": "what's normal_.wav",
+      "unpublished": false
     },
     {
       "id": "nov-02-give-me-a-moment",
@@ -2424,11 +2316,12 @@
       "style": "Gritty confession that I'm not ok, but I will be if you give me a moment, and I don't need suggestions, just some time",
       "video": "",
       "youtubeUrl": "https://music.youtube.com/watch?v=bopU8e55GyA&si=hX-wQYH7mMv-wvKY&drli=1",
-      "summary": "When asked if they were ok with something difficult that had just happened, someone I admire deeply said \"I will be\" as they walked away",
+      "summary": "When asked if they were ok with something difficult that had just happened, someone I admire deeply said \"I will be\" as they walked away. More general songs 😐",
       "story": "",
       "mp3": "mp3/nov-02-give-me-a-moment.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "01-Give Me a Moment.wav"
+      "sourceWav": "01-Give Me a Moment.wav",
+      "unpublished": false
     },
     {
       "id": "nov-03-just-acting",
@@ -2439,14 +2332,15 @@
       "isrc": "",
       "length": "",
       "singer": "Ty Hardy",
-      "style": "poppy jest about serving in a bosses role for a little while and considering leaving but admitting would never do it",
+      "style": "poppy barbershop quartet",
       "video": "",
       "youtubeUrl": "https://youtu.be/wfEvL6cZOt8?si=fFipZoTcCrmZ4Q8U",
       "summary": "Training to do your bosses job? What for?",
       "story": "",
       "mp3": "mp3/nov-03-just-acting.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "02-Just Acting ft Ty Hardy.wav"
+      "sourceWav": "02-Just Acting ft Ty Hardy.wav",
+      "unpublished": false
     },
     {
       "id": "nov-04-im-so-impressed",
@@ -2457,14 +2351,15 @@
       "isrc": "",
       "length": "",
       "singer": "Chill Rick",
-      "style": "flippant stream of consiousness person at party trying uncessefully to convince people there that he's so impressed with everything about them, and finally begs to be allowed to leave",
+      "style": "flippant stream of consiousness",
       "video": "",
       "youtubeUrl": "https://youtu.be/MM4IzYPwQ50?si=RDT0WMukmAwIoo96",
       "summary": "I may no longer be invited to parties if everyone heard what song I sing in my head while there",
       "story": "",
       "mp3": "mp3/nov-04-im-so-impressed.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "04-I'm So Impressed.wav"
+      "sourceWav": "04-I'm So Impressed.wav",
+      "unpublished": false
     },
     {
       "id": "nov-05-almost-every-day",
@@ -2482,7 +2377,8 @@
       "story": "",
       "mp3": "mp3/nov-05-almost-every-day.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "03-Almost Every Day (Walt).wav"
+      "sourceWav": "03-Almost Every Day (Walt).wav",
+      "unpublished": false
     },
     {
       "id": "nov-06-yeah-i-wanna",
@@ -2493,14 +2389,15 @@
       "isrc": "",
       "length": "",
       "singer": "Wally Walker",
-      "style": "fun upbeat person who starts talking about leaving the grey behind, to find a new experience, and ends up eating iguana",
+      "style": "uplifting pop",
       "video": "claymation or some type of animation poppy style",
       "youtubeUrl": "https://youtu.be/HdprYqVqDOo?si=FcefnOc5klhy5FGp",
       "summary": "Food consistantly brings me joy in this life, and sometimes it comes in unexpected ways",
       "story": "",
       "mp3": "mp3/nov-06-yeah-i-wanna.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "05-Yeah, I Wanna (NOV).wav"
+      "sourceWav": "05-Yeah, I Wanna (NOV).wav",
+      "unpublished": false
     },
     {
       "id": "nov-07-bugs",
@@ -2511,14 +2408,15 @@
       "isrc": "",
       "length": "",
       "singer": "Trey Withers",
-      "style": "amazing upbeat anthem with sung vocals about hating bugs all around me, until I gave up and ate up and put them in cookies and other examples where I ate them",
+      "style": "reflective hip hop",
       "video": "real images of gross bugs and the ones I ate overseas",
       "youtubeUrl": "https://youtu.be/lWCt3F-wdkM?si=LYOLUBviPmJImv2R",
       "summary": "If you can't beat them, join them, or something like that",
       "story": "",
       "mp3": "mp3/nov-07-bugs.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "06-Bugs ft Trey Withers.wav"
+      "sourceWav": "06-Bugs ft Trey Withers.wav",
+      "unpublished": false
     },
     {
       "id": "nov-08-coco-with-donuts",
@@ -2529,14 +2427,15 @@
       "isrc": "",
       "length": "",
       "singer": "Walt Houze",
-      "style": "country trap man in 40s talking about how great it was to meet a friend from a long time ago over coco and donuts",
+      "style": "Country trap fusion",
       "video": "",
       "youtubeUrl": "https://youtu.be/lnvhBNloTpM?si=i7ZD6H0m4iz_YSn2",
       "summary": "I wrote this for a friend on a Saturday morning after meeting them unexpectadly",
       "story": "",
       "mp3": "mp3/nov-08-coco-with-donuts.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "07-Coco with Donuts.wav"
+      "sourceWav": "07-Coco with Donuts.wav",
+      "unpublished": false
     },
     {
       "id": "nov-09-where-im-at",
@@ -2547,14 +2446,15 @@
       "isrc": "",
       "length": "",
       "singer": "",
-      "style": "",
+      "style": "Indie folk ambient electronica",
       "video": "",
       "youtubeUrl": "https://youtu.be/Rr_wg35C3U8?si=_b3-WXCNq4vLMPBo",
       "summary": "I've been accused of being a robot with no feelings because I wasn't currently emotionally devestated by a move, and this was my reply",
       "story": "",
       "mp3": "mp3/nov-09-where-im-at.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "Where I'm At.wav"
+      "sourceWav": "Where I'm At.wav",
+      "unpublished": false
     },
     {
       "id": "nov-10-i-wouldnt-change-it",
@@ -2565,14 +2465,15 @@
       "isrc": "",
       "length": "",
       "singer": "",
-      "style": "",
+      "style": "Indie folk pop",
       "video": "",
       "youtubeUrl": "https://youtu.be/lWCt3F-wdkM?si=LYOLUBviPmJImv2R",
       "summary": "I'm not one to dwell on imagining what could have been different in the past, and try to just accept it and move forward",
       "story": "",
       "mp3": "mp3/nov-10-i-wouldnt-change-it.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "I Wouldn't Change It (1).wav"
+      "sourceWav": "I Wouldn't Change It (1).wav",
+      "unpublished": false
     },
     {
       "id": "nov-11-remember-me-im-a-diplomat",
@@ -2582,15 +2483,16 @@
       "title": "Remember Me (I'm a Diplomat)",
       "isrc": "ushm82690461",
       "length": "",
-      "singer": "Me",
-      "style": "90's power ballad about unabashadly being a diplomat, helping people, and wanting people to know what we do, while living an absurd life where I lived in a van for a year and was on the corner during a driveby",
+      "singer": "",
+      "style": "90's power ballad",
       "video": "bold words on dark background",
       "youtubeUrl": "https://youtu.be/0YlbpnqXHGA?si=LWdZMD9xxcG39t8Z",
       "summary": "Perhaps the most personal reflection about a particular year of my life",
       "story": "",
       "mp3": "mp3/nov-11-remember-me-im-a-diplomat.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "08-Remember Me (I'm a Diplomat).wav"
+      "sourceWav": "08-Remember Me (I'm a Diplomat).wav",
+      "unpublished": false
     },
     {
       "id": "nov-12-embassy-life-my-f-s-life",
@@ -2601,14 +2503,15 @@
       "isrc": "",
       "length": "",
       "singer": "Adam",
-      "style": "Joyous declaration in stadium chant style about despite the ups and downs, I'd never trade the FS life and we love it",
+      "style": "Anthemic indie pop",
       "video": "",
       "youtubeUrl": "https://youtu.be/i7zx6uzrw5k?si=u2w9nwqTJMnRDZhp",
       "summary": "Written for a friend becoming an officer who was already married to an officer going through onboarding and reflecting on how crazy things were",
       "story": "",
       "mp3": "mp3/nov-12-embassy-life-my-f-s-life.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "09-Embassy Life (My F.S. Life).wav"
+      "sourceWav": "09-Embassy Life (My F.S. Life).wav",
+      "unpublished": false
     },
     {
       "id": "nov-13-maybe-i-am-a-chameleon",
@@ -2619,14 +2522,815 @@
       "isrc": "",
       "length": "",
       "singer": "Chill Rick",
-      "style": "stream of consiousness song about how we conceal our feelings but maybe we could share them more and let it out, and how I think we can do better",
+      "style": "stream of consiousness",
       "video": "",
       "youtubeUrl": "https://youtu.be/Wtvmit9Qxbk?si=PYa3qVTkrZVPXgP4",
       "summary": "This sums up why I bother sharing these songs after writing them, I've been humbled by the shared emotion from near strangers reaching out living these same things across the world.",
       "story": "",
       "mp3": "mp3/nov-13-maybe-i-am-a-chameleon.mp3",
       "cover": "covers/nov.jpg",
-      "sourceWav": "10-Outro (Maybe I am a Chameleon).wav"
+      "sourceWav": "10-Outro (Maybe I am a Chameleon).wav",
+      "unpublished": false
+    },
+    {
+      "id": "uab-01-forestry-legion",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 1,
+      "title": "Forestry Legion",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "[Me] 😁 [You] 🤔🤷‍♂️",
+      "story": "I still don't have a great way to answer this question the first time someone asks. So much depends on who's asking and my guess of how familiar they may be with the Foreign Service. Often I default to saying I work at the Embassy, but in invariably leads to more questions...",
+      "mp3": "mp3/uab-01-forestry-legion.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-02-international-bureacrat",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 2,
+      "title": "International Bureacrat",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "Management Coned Foreign Service Officer Generalist, technically",
+      "story": "My job is not entirely internal and I do interact with the local government officials on some matters, however the main focus of what I do is managing all the support we provide to everyone at the embassy with an external facing mission. If they weren't there, there'd be no reason for me to be.",
+      "mp3": "mp3/uab-02-international-bureacrat.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-03-diplomacy",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 3,
+      "title": "Diplomacy",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "Someone has to keep everyone from fighting",
+      "story": "\"A diplomat is a person who can tell you to go to hell in such a way that you actually look forward to the trip.\" - Popularized by American writer Caskie Stinnett. NOT Winston Churchill apparantly.",
+      "mp3": "mp3/uab-03-diplomacy.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-04-tower-of-babel",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 4,
+      "title": "Tower of Babel",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "Maybe too soon",
+      "story": "Events can resembled circuses during planning and then be executed flawlessly, and they can be exhausting.",
+      "mp3": "mp3/uab-04-tower-of-babel.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-05-go-america-do-what",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 5,
+      "title": "Go America Do What",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "Simple opening line...",
+      "story": "...that leads to infinite interesting interviews, and some crazy tales as well.",
+      "mp3": "mp3/uab-05-go-america-do-what.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-06-imposter-syndrom-ty-remix",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 6,
+      "title": "Imposter Syndrom (Ty Remix)",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "[Darker Remix]",
+      "story": "I think I like this version better as I ultimately don't like wallowing too long and feel like this has a stronger finish to it. But the acoustic version fit the album better at that time. I originally wrote it thinking about a fellow classmate who had a ton of experience and was amazingly poised to be a great foreign service officer, but confided they felt like an imposter since they didn't have what they thought of as the \"typical\" background. I didn't understand very well at the time, or relate to the feeling, until I was asked to fill a role I felt completely unqualified for surrounded by people FAR more experienced, and now it's become a lot more relateable to me personally.",
+      "mp3": "mp3/uab-06-imposter-syndrom-ty-remix.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-07-worth-the-price",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 7,
+      "title": "Worth the Price?",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "It seems whenever I'm alone, especially when traveling alone, the songs lean more introspective. That was certainly the case on this one where I was taking a slower cheaper option to get somewhere on a train and could look around and see more than clouds outside a plane window. It also came on the end of multiple trips where I would have preferred to be home rather than traveling alone again.",
+      "mp3": "mp3/uab-07-worth-the-price.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-08-you-can-love-a-mountain",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 8,
+      "title": "You Can Love a Mountain",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "Not my quote, reshared at a conference",
+      "story": "Candidate for the initial onboarding class to appropriately set expectations",
+      "mp3": "mp3/uab-08-you-can-love-a-mountain.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-09-3-point-25",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 9,
+      "title": "3 point 25",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "2027 EER update",
+      "story": "Never a dull moment as we power through some long needed changes",
+      "mp3": "mp3/uab-09-3-point-25.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-10-a-little-more-help",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 10,
+      "title": "A Little More Help",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "by request",
+      "story": "Arose from an email exchange after which a colleague flippantly joked I should write a song about it.",
+      "mp3": "mp3/uab-10-a-little-more-help.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-11-5-01-im-done",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 11,
+      "title": "5:01 (I'm done)",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "Perhaps aspirational, but we all gotta have goals, right?",
+      "story": "Work/life balance has varied widely across different positions I've held. At one post this literally was me to the point when I stepped into my boss's office at 5:02 to ask a question one day their immediate response was \"What are you still doing here?\"",
+      "mp3": "mp3/uab-11-5-01-im-done.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-12-whats-a-vacation",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 12,
+      "title": "What's a Vacation?",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "100% real",
+      "story": "Daughter listening said \"Oh, that's sad\" and then \"oh, was that when we went to [X]?\" so must have nailed it 🫤",
+      "mp3": "mp3/uab-12-whats-a-vacation.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-13-please-dont-call-me",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 13,
+      "title": "Please Don't Call Me",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "My new OOO",
+      "story": "",
+      "mp3": "mp3/uab-13-please-dont-call-me.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-14-silent-departure",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 14,
+      "title": "Silent Departure",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "More than once",
+      "story": "I'm not sure I'll change, but I'm at least thinking about it now",
+      "mp3": "mp3/uab-14-silent-departure.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-15-sleepwalking",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 15,
+      "title": "Sleepwalking",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "Still working on it and trying to decide how many songs to possibly break it into as I have too many thoughts on this one still coming up when I listen",
+      "mp3": "mp3/uab-15-sleepwalking.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-16-waking-up",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 16,
+      "title": "Waking Up",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "2020 lyrics still debating how I feel about the final song",
+      "mp3": "mp3/uab-16-waking-up.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-17-best-laid-plans",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 17,
+      "title": "Best Laid Plans",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "The extent of my plans that exist in a spreadsheet somewhere and then are never touched is embarrasing",
+      "mp3": "mp3/uab-17-best-laid-plans.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-18-breaking-free",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 18,
+      "title": "Breaking Free",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "2020 lyrics still debating how I feel about the final song",
+      "mp3": "mp3/uab-18-breaking-free.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-19-better-than-this",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 19,
+      "title": "Better Than This",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "2021 lyrics still debating how I feel about the final song",
+      "mp3": "mp3/uab-19-better-than-this.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-20-hey-you",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 20,
+      "title": "Hey You",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "2022 lyrics still debating how I feel about the final song",
+      "mp3": "mp3/uab-20-hey-you.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-21-20th-anniversary",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 21,
+      "title": "20th Anniversary",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "An earlier work during my \"write 7 minute long songs for photo slide shows\" era",
+      "mp3": "mp3/uab-21-20th-anniversary.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-22-analee",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 22,
+      "title": "Analee",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "I scratched this one out on a notepad while driving as I'd pull up to a stop and write down the lines going through my head.",
+      "mp3": "mp3/uab-22-analee.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-23-stuck-like-glue",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 23,
+      "title": "Stuck Like Glue",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/uab-23-stuck-like-glue.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-24-my-whole-world",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 24,
+      "title": "My Whole World",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/uab-24-my-whole-world.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-25-goodbye-i-love-you",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 25,
+      "title": "Goodbye, I Love You",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/uab-25-goodbye-i-love-you.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-26-my-dear-girl",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 26,
+      "title": "My dear girl",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/uab-26-my-dear-girl.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-27-simple-questions",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 27,
+      "title": "Simple Questions",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "I'm sorry if you've ever asked me",
+      "story": "I still don't know how to answer these. It is so dependent on who is asking. Sometimes it's s simple response, often it's a hesitation on my part that I'm sure is strange for someone expecting me to know the answer to something like \"oh, where are you from\" and I look like a deer in headlights. This is what's going through my head each time someone asks one of these \"simple questions\" that I assume most people don't think about because they have more straightforward answers than I do. Maybe it's just part of the Diplomat curse of always overanalyzing things and I need to just pick something and stick with it. But it's hard for me NOT to give what I consider a complete answer.",
+      "mp3": "mp3/uab-27-simple-questions.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-28-are-we-hiding",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 28,
+      "title": "Are We Hiding?",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "I'm so guilty of this",
+      "story": "This is entirely self-incriminating in any judgement",
+      "mp3": "mp3/uab-28-are-we-hiding.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-29-i-remember-the-90s",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 29,
+      "title": "I Remember the 90's",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "Perhaps never done",
+      "story": "Every time I listen to this I think of another arist or song I want to add, and maybe this will never be done if that's the case. I have really fond memories of music from the 90's and lyrics always seemed to be burned in my brain and resurface when someone would say something to trigger a phrase and make me smile. I'm usually able to contain myself from completing a song lyric someone has inadvertantly started, and that's problably kept me from being a total outcast at parties. So that could be the slight smile you saw creep across my face though if everyone is chatting away and I'm silently reminiscing about where I was and what I was doing when I first heard that line in a song.",
+      "mp3": "mp3/uab-29-i-remember-the-90s.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "uab-30-icass-reform",
+      "album": "uab",
+      "albumTitle": "Unaccompanied Baggage (Bootlegs)",
+      "trackNumber": 30,
+      "title": "ICASS reform",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "From a presentation in class",
+      "mp3": "mp3/uab-30-icass-reform.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 1
+    },
+    {
+      "id": "jpete-31-the-stadium",
+      "album": "jpete",
+      "albumTitle": "Alexa, Volume 10",
+      "trackNumber": 31,
+      "title": "The Stadium",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-31-the-stadium.mp3",
+      "cover": "covers/Alexa.jpg",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
+    },
+    {
+      "id": "jpete-32-astral",
+      "album": "jpete",
+      "albumTitle": "Alexa, Volume 10",
+      "trackNumber": 32,
+      "title": "Astral",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-32-astral.mp3",
+      "cover": "covers/Alexa.jpg",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
+    },
+    {
+      "id": "jpete-33-conveyor-belt",
+      "album": "jpete",
+      "albumTitle": "Alexa, Volume 10",
+      "trackNumber": 33,
+      "title": "Conveyor Belt",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-33-conveyor-belt.mp3",
+      "cover": "covers/Alexa.jpg",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
+    },
+    {
+      "id": "jpete-34-waiting-room",
+      "album": "jpete",
+      "albumTitle": "Alexa, Volume 10",
+      "trackNumber": 34,
+      "title": "Waiting Room",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-34-waiting-room.mp3",
+      "cover": "covers/Alexa.jpg",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
+    },
+    {
+      "id": "jpete-35-twilight-stroll",
+      "album": "jpete",
+      "albumTitle": "Alexa, Volume 10",
+      "trackNumber": 35,
+      "title": "Twilight Stroll",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-35-twilight-stroll.mp3",
+      "cover": "covers/Alexa.jpg",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
+    },
+    {
+      "id": "jpete-36-toy-shop",
+      "album": "jpete",
+      "albumTitle": "Alexa, Volume 10",
+      "trackNumber": 36,
+      "title": "Toy Shop",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-36-toy-shop.mp3",
+      "cover": "covers/Alexa.jpg",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
+    },
+    {
+      "id": "jpete-37-cancun",
+      "album": "jpete",
+      "albumTitle": "J:PETE (GarageBand LoFi)",
+      "trackNumber": 37,
+      "title": "Cancun",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-37-cancun.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
+    },
+    {
+      "id": "jpete-38-deep",
+      "album": "jpete",
+      "albumTitle": "J:PETE (GarageBand LoFi)",
+      "trackNumber": 38,
+      "title": "Deep",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-38-deep.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
+    },
+    {
+      "id": "jpete-39-quarantine",
+      "album": "jpete",
+      "albumTitle": "J:PETE (GarageBand LoFi)",
+      "trackNumber": 39,
+      "title": "Quarantine",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-39-quarantine.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
+    },
+    {
+      "id": "jpete-40-split",
+      "album": "jpete",
+      "albumTitle": "J:PETE (GarageBand LoFi)",
+      "trackNumber": 40,
+      "title": "Split",
+      "isrc": "",
+      "length": "",
+      "singer": "",
+      "style": "",
+      "video": "",
+      "youtubeUrl": "",
+      "summary": "",
+      "story": "",
+      "mp3": "mp3/jpete-40-split.mp3",
+      "cover": "covers/UAB.png",
+      "sourceWav": "",
+      "unpublished": true,
+      "unlockTier": 2
     }
   ]
 };
@@ -2636,27 +3340,113 @@
     let albumById = {};
     let playlistById = {};
 
+    const LS_UNLOCK_T1 = 'elj_unlock_tier1';
+    const LS_UNLOCK_T2 = 'elj_unlock_tier2';
+    const LS_STATS = 'elj_stats_v1';
+
     let state = {
-      view: 'playlists',        // 'playlists' | 'albums'
-      activeType: 'playlist',   // 'playlist' | 'album'
+      view: 'playlists',
+      activeType: 'playlist',
       activeId: null,
       queue: [],
       queueIndex: 0,
       shuffle: false,
       showFullContextDesc: false,
+      unlockTier1: readLS(LS_UNLOCK_T1) === '1',
+      unlockTier2: readLS(LS_UNLOCK_T2) === '1',
+      lastCountedTrackId: null,
     };
 
     const el = (id) => document.getElementById(id);
     const audio = el('audio-player');
 
+    function readLS(k) { try { return localStorage.getItem(k); } catch { return null; } }
+    function writeLS(k, v) { try { localStorage.setItem(k, v); } catch {} }
+
+    function showToast(msg) {
+      const t = el('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function unlockTier(tier, msg) {
+      if (tier === 1 && !state.unlockTier1) {
+        state.unlockTier1 = true;
+        writeLS(LS_UNLOCK_T1, '1');
+        showToast(msg || '🔓 Vault Tier 1 unlocked: unpublished songs & downloads enabled!');
+      } else if (tier === 2 && !state.unlockTier2) {
+        state.unlockTier1 = true;
+        state.unlockTier2 = true;
+        writeLS(LS_UNLOCK_T1, '1');
+        writeLS(LS_UNLOCK_T2, '1');
+        showToast(msg || '🔓 Vault Tier 2 unlocked: secret playlists & all downloads enabled!');
+      } else {
+        showToast(tier === 2 ? 'Vault Tier 2 is already unlocked.' : 'Vault Tier 1 is already unlocked.');
+      }
+      renderHeaderAndLinks();
+      renderDjGuide();
+      renderBrowseGrid();
+      renderSearchResults();
+      renderTrack(false);
+    }
+
+    function loadStats() {
+      try { return JSON.parse(readLS(LS_STATS) || '{"plays":0,"downloads":0,"tracks":{}}'); }
+      catch { return { plays: 0, downloads: 0, tracks: {} }; }
+    }
+    function recordEvent(kind, track) {
+      const s = loadStats();
+      if (kind === 'play') {
+        s.plays = (s.plays || 0) + 1;
+        s.tracks[track.id] = (s.tracks[track.id] || 0) + 1;
+      } else if (kind === 'download') {
+        s.downloads = (s.downloads || 0) + 1;
+      }
+      writeLS(LS_STATS, JSON.stringify(s));
+      renderStats();
+
+      // Optional remote ping
+      try {
+        if (STATS_CONFIG.provider === 'goatcounter' && STATS_CONFIG.goatcounterUrl) {
+          const path = encodeURIComponent(`/${kind}/${track.id}`);
+          fetch(`${STATS_CONFIG.goatcounterUrl}?p=${path}&t=${encodeURIComponent(track.title)}&rnd=${Math.random()}`, { mode: 'no-cors' }).catch(() => {});
+        } else if (STATS_CONFIG.provider === 'counterapi' && STATS_CONFIG.counterapiNamespace) {
+          fetch(`https://api.counterapi.dev/v1/${encodeURIComponent(STATS_CONFIG.counterapiNamespace)}/${kind}-${encodeURIComponent(track.id)}/up`).catch(() => {});
+        }
+      } catch {}
+    }
+    function renderStats() {
+      const s = loadStats();
+      el('stat-plays').textContent = s.plays || 0;
+      el('stat-downloads').textContent = s.downloads || 0;
+      let topId = null, topVal = 0;
+      Object.entries(s.tracks || {}).forEach(([id, v]) => { if (v > topVal) { topVal = v; topId = id; } });
+      el('stat-top-track').textContent = topId && trackById[topId] ? `${trackById[topId].title} (${topVal})` : '—';
+    }
+
     function indexData(data) {
       DATA = data;
-      trackById = {};
-      albumById = {};
-      playlistById = {};
+      trackById = {}; albumById = {}; playlistById = {};
       data.tracks.forEach(t => { trackById[t.id] = t; });
       data.albums.forEach(a => { albumById[a.id] = a; });
       data.playlists.forEach(p => { playlistById[p.id] = p; });
+    }
+
+    function visiblePlaylists() {
+      return DATA.playlists.filter(p => {
+        if (!p.hidden) return true;
+        if (p.unlockTier === 1) return state.unlockTier1;
+        return state.unlockTier2;
+      });
+    }
+    function visibleAlbums() {
+      return DATA.albums.filter(a => {
+        if (!a.unpublished) return true;
+        if (a.unlockTier === 1) return state.unlockTier1;
+        return state.unlockTier2;
+      });
     }
 
     function shuffleCopy(arr) {
@@ -2668,20 +3458,22 @@
       return a;
     }
 
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
     function renderHeaderAndLinks() {
       el('site-tagline').textContent = DATA.meta.tagline || '';
+      const unpubMsg = state.unlockTier1 ? ` • 🔓 Vault Open` : '';
       el('header-meta').textContent =
-        `${DATA.meta.totalAlbums} Albums • ${DATA.meta.totalTracks} Tracks • ${DATA.meta.totalPlaylists} Playlists`;
+        `${DATA.meta.totalAlbums} Albums • ${DATA.meta.totalTracks} Tracks • ${visiblePlaylists().length} Playlists${unpubMsg}`;
 
       const linkDefs = [
-        ['spotify', 'Spotify'],
-        ['appleMusic', 'Apple Music'],
-        ['itunes', 'iTunes'],
-        ['amazonMusic', 'Amazon Music'],
-        ['pandora', 'Pandora'],
-        ['youtubeMusic', 'YouTube Music'],
-        ['youtubeVideos', 'YouTube Videos'],
-        ['facebook', 'Facebook'],
+        ['spotify', 'Spotify'], ['appleMusic', 'Apple Music'], ['itunes', 'iTunes'],
+        ['amazonMusic', 'Amazon Music'], ['pandora', 'Pandora'],
+        ['youtubeMusic', 'YouTube Music'], ['youtubeVideos', 'YouTube Videos'], ['facebook', 'Facebook'],
       ];
       const bar = el('links-bar');
       bar.innerHTML = '<span class="lbl">Listen everywhere:</span>';
@@ -2689,11 +3481,7 @@
         const url = DATA.links && DATA.links[key];
         if (!url) return;
         const a = document.createElement('a');
-        a.className = 'link-pill';
-        a.href = url;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.textContent = label;
+        a.className = 'link-pill'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label;
         bar.appendChild(a);
       });
     }
@@ -2701,10 +3489,12 @@
     function renderDjGuide() {
       const pills = el('dj-pills');
       pills.innerHTML = '';
-      DATA.playlists.forEach(pl => {
+      visiblePlaylists().forEach(pl => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'dj-pill' + (state.activeType === 'playlist' && state.activeId === pl.id ? ' active' : '');
+        btn.className = 'dj-pill'
+          + (state.activeType === 'playlist' && state.activeId === pl.id ? ' active' : '')
+          + (pl.hidden ? ' secret' : '');
         btn.textContent = pl.buttonPrompt || pl.title;
         btn.title = pl.title + (pl.shortDescription ? ' — ' + pl.shortDescription : '');
         btn.addEventListener('click', () => loadCollection('playlist', pl.id, true));
@@ -2712,7 +3502,7 @@
       });
     }
 
-    function loadCollection(type, id, autoPlay = false) {
+    function loadCollection(type, id, autoPlay = false, targetTrackId = null) {
       state.activeType = type;
       state.activeId = id;
       state.showFullContextDesc = false;
@@ -2721,7 +3511,7 @@
         const pl = playlistById[id];
         if (!pl) return;
         const tracks = pl.tracks.slice();
-        state.shuffle = pl.playMode === 'shuffle';
+        state.shuffle = pl.playMode === 'shuffle' && !targetTrackId;
         state.queue = state.shuffle ? shuffleCopy(tracks) : tracks;
       } else {
         const alb = albumById[id];
@@ -2729,7 +3519,7 @@
         state.shuffle = false;
         state.queue = alb.tracks.slice();
       }
-      state.queueIndex = 0;
+      state.queueIndex = targetTrackId ? Math.max(0, state.queue.indexOf(targetTrackId)) : 0;
       el('btn-shuffle').textContent = `🔀 Shuffle: ${state.shuffle ? 'On' : 'Off'}`;
       renderDjGuide();
       renderBrowseGrid();
@@ -2737,10 +3527,46 @@
       renderQueue();
     }
 
+    function renderSongSummaryWithTriggers(container, t) {
+      container.innerHTML = '';
+      const text = t.summary || (t.story ? '' : 'No track summary added yet.');
+      // Trigger 1: buried '!' in FMO description
+      if (t.id === 'mission-essential-09-fmo' && text.includes('!')) {
+        const parts = text.split('!');
+        container.appendChild(document.createTextNode(parts.slice(0, -1).join('!')));
+        const span = document.createElement('span');
+        span.className = 'egg-trigger';
+        span.textContent = '!';
+        span.addEventListener('click', () => unlockTier(1, '🔓 FMO Secret Unlocked! Unpublished tracks & downloads are now open.'));
+        container.appendChild(span);
+        container.appendChild(document.createTextNode(parts[parts.length - 1]));
+      } else if (t.id === 'origins-07-7200-lbs' && text.includes('😢')) {
+        const parts = text.split('😢');
+        container.appendChild(document.createTextNode(parts[0]));
+        const span = document.createElement('span');
+        span.className = 'egg-trigger';
+        span.textContent = '😢';
+        span.addEventListener('click', () => unlockTier(2, '🔓 Secret playlist "Analee 😘" & full vault unlocked!'));
+        container.appendChild(span);
+        container.appendChild(document.createTextNode(parts.slice(1).join('😢')));
+      } else {
+        container.textContent = text;
+      }
+      if (t.story) {
+        const st = document.createElement('div');
+        st.style.marginTop = '6px';
+        st.style.color = '#b8aa98';
+        st.style.fontSize = '0.86rem';
+        st.textContent = t.story;
+        container.appendChild(st);
+      }
+    }
+
     function renderTrack(autoPlay = false) {
       const tid = state.queue[state.queueIndex];
       const t = trackById[tid];
       if (!t) return;
+      state.lastCountedTrackId = null;
 
       const ctxObj = state.activeType === 'playlist' ? playlistById[state.activeId] : albumById[state.activeId];
       el('np-kicker').textContent = ctxObj
@@ -2748,58 +3574,52 @@
         : `Track ${t.trackNumber}`;
       el('np-title').textContent = t.title;
 
-      // Cover art with graceful fallback
+      // Cover art
       el('fb-album').textContent = t.albumTitle;
       const img = el('np-cover');
       el('cover-fallback').style.display = 'flex';
       img.style.opacity = '0';
-      img.onload = () => {
-        img.style.opacity = '1';
-        el('cover-fallback').style.display = 'none';
-      };
-      img.onerror = () => {
-        img.style.opacity = '0';
-        el('cover-fallback').style.display = 'flex';
-      };
-      img.src = t.cover;
-      img.alt = `${t.albumTitle} cover`;
+      img.onload = () => { img.style.opacity = '1'; el('cover-fallback').style.display = 'none'; };
+      img.onerror = () => { img.style.opacity = '0'; el('cover-fallback').style.display = 'flex'; };
+      img.src = t.cover; img.alt = `${t.albumTitle} cover`;
 
-      // Meta chips
-      const meta = el('np-meta');
-      meta.innerHTML = '';
+      // Chips
+      const meta = el('np-meta'); meta.innerHTML = '';
       const addChip = (txt, gold = false) => {
         if (!txt) return;
-        const span = document.createElement('span');
-        span.className = 'chip' + (gold ? ' gold' : '');
-        span.textContent = txt;
-        meta.appendChild(span);
+        const s = document.createElement('span');
+        s.className = 'chip' + (gold ? ' gold' : ''); s.textContent = txt; meta.appendChild(s);
       };
       addChip(t.albumTitle, true);
+      if (t.unpublished) addChip('Bootleg / Unpublished', true);
       if (t.singer) addChip(`Vocals: ${t.singer}`);
       if (t.length) addChip(t.length);
-      addChip(`#${String(t.trackNumber).padStart(2, '0')}`);
 
-      // Audio source & download
+      // Audio & Download lock
       el('audio-notice').classList.remove('visible');
       audio.src = t.mp3;
       const dl = el('btn-download');
-      dl.href = t.mp3;
-      dl.setAttribute('download', t.mp3.split('/').pop());
-
-      const yt = el('btn-yt');
-      if (t.youtubeUrl) {
-        yt.href = t.youtubeUrl;
-        yt.style.display = 'inline-flex';
+      const isLocked = t.unpublished && !state.unlockTier1;
+      if (isLocked) {
+        dl.removeAttribute('href');
+        dl.removeAttribute('download');
+        dl.classList.add('locked');
+        dl.textContent = '🔒 Download Locked';
       } else {
-        yt.style.display = 'none';
+        dl.href = t.mp3;
+        dl.setAttribute('download', t.mp3.split('/').pop());
+        dl.classList.remove('locked');
+        dl.textContent = '⬇ MP3';
       }
 
-      // Descriptions
-      el('np-summary').textContent = t.summary || 'No track summary added yet.';
+      const yt = el('btn-yt');
+      if (t.youtubeUrl) { yt.href = t.youtubeUrl; yt.style.display = 'inline-flex'; }
+      else { yt.style.display = 'none'; }
+
+      renderSongSummaryWithTriggers(el('np-summary'), t);
       el('np-style').textContent = t.style ? `Vibe: ${t.style}` : '';
 
-      const ctxEl = el('np-context-desc');
-      ctxEl.innerHTML = '';
+      const ctxEl = el('np-context-desc'); ctxEl.innerHTML = '';
       if (state.activeType === 'playlist' && ctxObj) {
         const shortText = ctxObj.shortDescription || '';
         const longText = ctxObj.description || '';
@@ -2808,64 +3628,40 @@
         ctxEl.appendChild(p);
         if (longText && longText !== shortText) {
           const tog = document.createElement('button');
-          tog.type = 'button';
-          tog.className = 'expand-btn';
+          tog.type = 'button'; tog.className = 'expand-btn';
           tog.textContent = state.showFullContextDesc ? 'Show less' : 'Read full playlist story';
-          tog.addEventListener('click', () => {
-            state.showFullContextDesc = !state.showFullContextDesc;
-            renderTrack(false);
-          });
+          tog.addEventListener('click', () => { state.showFullContextDesc = !state.showFullContextDesc; renderTrack(false); });
           ctxEl.appendChild(tog);
         }
       } else if (state.activeType === 'album' && ctxObj) {
         ctxEl.innerHTML = `<strong>Album:</strong> ${escapeHtml(ctxObj.title)} (${ctxObj.trackCount} tracks)`;
       }
 
-      if (autoPlay) {
-        audio.play().catch(() => {
-          // Autoplay may be blocked by browser or missing MP3 in preview
-        });
-      }
+      if (autoPlay) audio.play().catch(() => {});
       updatePlayBtn();
     }
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[s]));
-    }
-
-    function updatePlayBtn() {
-      el('btn-play').textContent = audio.paused ? '▶ Play' : '⏸ Pause';
-    }
+    function updatePlayBtn() { el('btn-play').textContent = audio.paused ? '▶ Play' : '⏸ Pause'; }
 
     function renderQueue() {
       const ctxObj = state.activeType === 'playlist' ? playlistById[state.activeId] : albumById[state.activeId];
       el('queue-title').textContent = ctxObj ? ctxObj.title : 'Up Next';
       el('queue-count').textContent = `${state.queue.length} tracks`;
-
-      const list = el('queue-list');
-      list.innerHTML = '';
+      const list = el('queue-list'); list.innerHTML = '';
       state.queue.forEach((tid, idx) => {
-        const t = trackById[tid];
-        if (!t) return;
+        const t = trackById[tid]; if (!t) return;
         const row = document.createElement('div');
         row.className = 'queue-item' + (idx === state.queueIndex ? ' active' : '');
         row.innerHTML = `
           <div class="qi-left">
             <div class="qi-num">${idx === state.queueIndex ? '▶' : idx + 1}</div>
             <div class="qi-text">
-              <div class="qi-title">${escapeHtml(t.title)}</div>
+              <div class="qi-title">${escapeHtml(t.title)}${t.unpublished ? ' <span style="font-size:0.7rem;color:#d4a259;">(unpub)</span>' : ''}</div>
               <div class="qi-sub">${escapeHtml(t.albumTitle)}${t.singer ? ' • ' + escapeHtml(t.singer) : ''}</div>
             </div>
           </div>
-          <div class="qi-right">${escapeHtml(t.length || '')}</div>
-        `;
-        row.addEventListener('click', () => {
-          state.queueIndex = idx;
-          renderTrack(true);
-          renderQueue();
-        });
+          <div class="qi-right">${escapeHtml(t.length || '')}</div>`;
+        row.addEventListener('click', () => { state.queueIndex = idx; renderTrack(true); renderQueue(); });
         list.appendChild(row);
       });
     }
@@ -2873,15 +3669,12 @@
     function renderBrowseGrid() {
       const isPl = state.view === 'playlists';
       el('tab-playlists').classList.toggle('active', isPl);
-      el('tab-playlists').setAttribute('aria-selected', String(isPl));
       el('tab-albums').classList.toggle('active', !isPl);
-      el('tab-albums').setAttribute('aria-selected', String(!isPl));
-
-      const grid = el('browse-grid');
-      grid.innerHTML = '';
+      const grid = el('browse-grid'); grid.innerHTML = '';
       if (isPl) {
-        el('browse-summary').textContent = `${DATA.playlists.length} curated playlists`;
-        DATA.playlists.forEach(pl => {
+        const pls = visiblePlaylists();
+        el('browse-summary').textContent = `${pls.length} playlists`;
+        pls.forEach(pl => {
           const tile = document.createElement('div');
           tile.className = 'tile' + (state.activeType === 'playlist' && state.activeId === pl.id ? ' active' : '');
           tile.innerHTML = `
@@ -2892,17 +3685,14 @@
             <div class="tile-foot">
               <span>${pl.trackCount} tracks</span>
               <span>${escapeHtml(pl.buttonPrompt || 'Play')} →</span>
-            </div>
-          `;
-          tile.addEventListener('click', () => {
-            loadCollection('playlist', pl.id, true);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          });
+            </div>`;
+          tile.addEventListener('click', () => { loadCollection('playlist', pl.id, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
           grid.appendChild(tile);
         });
       } else {
-        el('browse-summary').textContent = `${DATA.albums.length} published albums`;
-        DATA.albums.forEach(alb => {
+        const albs = visibleAlbums();
+        el('browse-summary').textContent = `${albs.length} albums`;
+        albs.forEach(alb => {
           const tile = document.createElement('div');
           tile.className = 'tile' + (state.activeType === 'album' && state.activeId === alb.id ? ' active' : '');
           tile.innerHTML = `
@@ -2912,72 +3702,105 @@
                 <img src="${escapeHtml(alb.cover)}" alt="${escapeHtml(alb.title)}" style="position:absolute;inset:0;opacity:0;" onload="this.style.opacity='1';" onerror="this.remove();" />
               </div>
               <h3 style="margin-top:12px;">${escapeHtml(alb.title)}</h3>
-              <p>Release #${alb.releaseOrder} • ${alb.trackCount} tracks</p>
+              <p>${alb.unpublished ? 'Vault Bootlegs' : 'Release #' + alb.releaseOrder} • ${alb.trackCount} tracks</p>
             </div>
-            <div class="tile-foot">
-              <span>Play album</span>
-              <span>→</span>
-            </div>
-          `;
-          tile.addEventListener('click', () => {
-            loadCollection('album', alb.id, true);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          });
+            <div class="tile-foot"><span>Play album</span><span>→</span></div>`;
+          tile.addEventListener('click', () => { loadCollection('album', alb.id, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
           grid.appendChild(tile);
         });
       }
     }
 
+    function renderSearchResults() {
+      const q = (el('search-input').value || '').trim().toLowerCase();
+      const box = el('search-results'); box.innerHTML = '';
+      if (!q) {
+        box.innerHTML = '<div style="font-size:0.84rem;color:var(--subtle);padding:6px 0;">Type to search across songs, styles, descriptions, and playlists.</div>';
+        return;
+      }
+      const matches = [];
+      visiblePlaylists().forEach(pl => {
+        const blob = `${pl.title} ${pl.shortDescription} ${pl.description} ${pl.buttonPrompt}`.toLowerCase();
+        if (blob.includes(q)) {
+          matches.push({ kind: 'playlist', item: pl });
+        }
+      });
+      DATA.tracks.forEach(t => {
+        if (t.unpublished && !state.unlockTier1) return;
+        const blob = `${t.title} ${t.albumTitle} ${t.singer} ${t.style} ${t.summary} ${t.story}`.toLowerCase();
+        if (blob.includes(q)) {
+          matches.push({ kind: 'track', item: t });
+        }
+      });
+
+      if (!matches.length) {
+        box.innerHTML = '<div style="font-size:0.84rem;color:var(--subtle);padding:6px 0;">No matches found.</div>';
+        return;
+      }
+      matches.slice(0, 30).forEach(m => {
+        const row = document.createElement('div');
+        row.className = 'sr-item';
+        if (m.kind === 'playlist') {
+          row.innerHTML = `<div><div class="sr-title">${escapeHtml(m.item.title)}</div><div class="sr-sub">${escapeHtml(m.item.shortDescription || '')}</div></div><span class="sr-badge">Playlist</span>`;
+          row.addEventListener('click', () => { loadCollection('playlist', m.item.id, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        } else {
+          const t = m.item;
+          row.innerHTML = `<div><div class="sr-title">${escapeHtml(t.title)}</div><div class="sr-sub">${escapeHtml(t.albumTitle)}${t.summary ? ' — ' + escapeHtml(t.summary.slice(0, 70)) : ''}</div></div><span class="sr-badge">${t.unpublished ? 'Bootleg' : 'Track'}</span>`;
+          row.addEventListener('click', () => {
+            loadCollection('album', t.album, true, t.id);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+        box.appendChild(row);
+      });
+    }
+
+    function copyShareUrl(params) {
+      const url = new URL(window.location.href);
+      url.search = '';
+      Object.entries(params).forEach(([k, v]) => { if (v) url.searchParams.set(k, v); });
+      const str = url.toString();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(() => showToast('🔗 Share link copied!')).catch(() => fallbackCopy(str));
+      } else {
+        fallbackCopy(str);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('🔗 Share link copied!'); }
+      catch { showToast('Copy URL manually: ' + text); }
+      document.body.removeChild(ta);
+    }
+
     function openEndOfPlaylistModal() {
-      const others = DATA.playlists.filter(pl => !(state.activeType === 'playlist' && pl.id === state.activeId));
+      const others = visiblePlaylists().filter(pl => !(state.activeType === 'playlist' && pl.id === state.activeId));
       const picks = shuffleCopy(others).slice(0, 4);
-      const grid = el('rec-grid');
-      grid.innerHTML = '';
+      const grid = el('rec-grid'); grid.innerHTML = '';
       picks.forEach(pl => {
         const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'rec-card';
+        btn.type = 'button'; btn.className = 'rec-card';
         btn.innerHTML = `
           <div class="rec-prompt">${escapeHtml(pl.buttonPrompt || pl.title)}</div>
           <div class="rec-name">${escapeHtml(pl.title)}</div>
-          <div class="rec-desc">${escapeHtml(pl.shortDescription || '')}</div>
-        `;
-        btn.addEventListener('click', () => {
-          closeModal();
-          loadCollection('playlist', pl.id, true);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+          <div class="rec-desc">${escapeHtml(pl.shortDescription || '')}</div>`;
+        btn.addEventListener('click', () => { closeModal(); loadCollection('playlist', pl.id, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
         grid.appendChild(btn);
       });
       const current = state.activeType === 'playlist' ? playlistById[state.activeId] : albumById[state.activeId];
-      el('end-modal-sub').textContent = current
-        ? `You finished "${current.title}." Ready for another vibe?`
-        : 'Ready for another playlist?';
+      el('end-modal-sub').textContent = current ? `You finished "${current.title}." Ready for another vibe?` : 'Ready for another playlist?';
       el('end-modal').classList.add('open');
     }
-
-    function closeModal() {
-      el('end-modal').classList.remove('open');
-    }
-
+    function closeModal() { el('end-modal').classList.remove('open'); }
     function nextTrack() {
-      if (state.queueIndex + 1 < state.queue.length) {
-        state.queueIndex += 1;
-        renderTrack(true);
-        renderQueue();
-      } else {
-        openEndOfPlaylistModal();
-      }
+      if (state.queueIndex + 1 < state.queue.length) { state.queueIndex += 1; renderTrack(true); renderQueue(); }
+      else { openEndOfPlaylistModal(); }
     }
-
     function prevTrack() {
-      if (state.queueIndex > 0) {
-        state.queueIndex -= 1;
-        renderTrack(true);
-        renderQueue();
-      } else {
-        audio.currentTime = 0;
-      }
+      if (state.queueIndex > 0) { state.queueIndex -= 1; renderTrack(true); renderQueue(); }
+      else { audio.currentTime = 0; }
     }
 
     // Wire events
@@ -2991,39 +3814,73 @@
       state.shuffle = !state.shuffle;
       el('btn-shuffle').textContent = `🔀 Shuffle: ${state.shuffle ? 'On' : 'Off'}`;
       const currentId = state.queue[state.queueIndex];
-      const base = state.activeType === 'playlist'
-        ? playlistById[state.activeId].tracks.slice()
-        : albumById[state.activeId].tracks.slice();
+      const base = state.activeType === 'playlist' ? playlistById[state.activeId].tracks.slice() : albumById[state.activeId].tracks.slice();
       if (state.shuffle) {
         const rest = shuffleCopy(base.filter(id => id !== currentId));
-        state.queue = currentId ? [currentId, ...rest] : rest;
-        state.queueIndex = 0;
+        state.queue = currentId ? [currentId, ...rest] : rest; state.queueIndex = 0;
       } else {
-        state.queue = base;
-        state.queueIndex = Math.max(0, state.queue.indexOf(currentId));
+        state.queue = base; state.queueIndex = Math.max(0, state.queue.indexOf(currentId));
       }
       renderQueue();
     });
 
-    audio.addEventListener('play', updatePlayBtn);
+    el('btn-download').addEventListener('click', (e) => {
+      const t = trackById[state.queue[state.queueIndex]];
+      if (!t) return;
+      if (t.unpublished && !state.unlockTier1) {
+        e.preventDefault();
+        showToast('🔒 Bootleg downloads are locked — keep exploring the Lounge to unlock!');
+        return;
+      }
+      recordEvent('download', t);
+    });
+
+    el('btn-share-song').addEventListener('click', () => {
+      const tid = state.queue[state.queueIndex];
+      const pParam = state.activeType === 'playlist' ? state.activeId : null;
+      copyShareUrl({ p: pParam, t: tid });
+    });
+    el('btn-share-playlist').addEventListener('click', () => {
+      copyShareUrl(state.activeType === 'playlist' ? { p: state.activeId } : { a: state.activeId });
+    });
+
+    audio.addEventListener('play', () => {
+      updatePlayBtn();
+      const t = trackById[state.queue[state.queueIndex]];
+      if (t && state.lastCountedTrackId !== t.id) {
+        state.lastCountedTrackId = t.id;
+        recordEvent('play', t);
+      }
+    });
     audio.addEventListener('pause', updatePlayBtn);
     audio.addEventListener('ended', nextTrack);
-    audio.addEventListener('error', () => {
-      el('audio-notice').classList.add('visible');
-    });
+    audio.addEventListener('error', () => el('audio-notice').classList.add('visible'));
 
     el('tab-playlists').addEventListener('click', () => { state.view = 'playlists'; renderBrowseGrid(); });
     el('tab-albums').addEventListener('click', () => { state.view = 'albums'; renderBrowseGrid(); });
     el('btn-test-end').addEventListener('click', openEndOfPlaylistModal);
     el('btn-close-modal').addEventListener('click', closeModal);
-    el('btn-replay').addEventListener('click', () => {
-      closeModal();
-      state.queueIndex = 0;
-      renderTrack(true);
-      renderQueue();
+    el('btn-replay').addEventListener('click', () => { closeModal(); state.queueIndex = 0; renderTrack(true); renderQueue(); });
+    el('end-modal').addEventListener('click', (e) => { if (e.target === el('end-modal')) closeModal(); });
+
+    el('search-input').addEventListener('input', renderSearchResults);
+    el('btn-clear-search').addEventListener('click', () => { el('search-input').value = ''; renderSearchResults(); });
+
+    // Trigger 2: quiet copyright element in footer (tier 2 unlock hook)
+    el('footer-egg').addEventListener('click', () => {
+      unlockTier(2, '🔓 Secret Vault Unlocked! Hidden playlists & all bootleg downloads enabled.');
     });
-    el('end-modal').addEventListener('click', (e) => {
-      if (e.target === el('end-modal')) closeModal();
+
+    // Bonus matching Hidden Playlists tab: triple-click word "Jukebox" in header
+    let jkClicks = 0, jkTimer = null;
+    el('brand-jukebox').addEventListener('click', () => {
+      jkClicks += 1;
+      clearTimeout(jkTimer);
+      jkTimer = setTimeout(() => { jkClicks = 0; }, 900);
+      if (jkClicks >= 3) {
+        jkClicks = 0;
+        unlockTier(2, '🔓 J:PETE LoFi & full Vault unlocked!');
+      }
     });
 
     async function init() {
@@ -3031,12 +3888,24 @@
       try {
         const res = await fetch('./tracks.json', { cache: 'no-store' });
         if (res.ok) loaded = await res.json();
-      } catch (err) {
-        // Use embedded fallback when previewing standalone / file://
-      }
+      } catch (err) {}
       indexData(loaded);
       renderHeaderAndLinks();
-      if (DATA.playlists.length > 0) {
+      renderSearchResults();
+      renderStats();
+
+      // Handle share URL query parameters (?p=..., ?a=..., ?t=...)
+      const params = new URLSearchParams(window.location.search);
+      const pId = params.get('p');
+      const aId = params.get('a');
+      const tId = params.get('t');
+      if (pId && playlistById[pId]) {
+        loadCollection('playlist', pId, false, tId);
+      } else if (aId && albumById[aId]) {
+        loadCollection('album', aId, false, tId);
+      } else if (tId && trackById[tId]) {
+        loadCollection('album', trackById[tId].album, false, tId);
+      } else if (DATA.playlists.length > 0) {
         loadCollection('playlist', DATA.playlists[0].id, false);
       }
     }
